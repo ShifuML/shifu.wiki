@@ -3,7 +3,7 @@
 |Framework| Neural Network| Logistic Regression|Decision Tree   | Support Vector Machine | 
 |--------|--------|--------|-------|-------|
 | [Encog](http://www.heatonresearch.com/encog) | Yes with multiple optimizations|Yes | Yes in C#,coming soon for Java version|Yes, use libsvm|
-|[WEKA](http://www.cs.waikato.ac.nz/ml/weka/)|Yes|Yes |Yes with seleveral variants|Yes|
+|[WEKA](http://www.cs.waikato.ac.nz/ml/weka/)|Yes|Yes |Yes with several variants|Yes|
 |[Mahout](https://mahout.apache.org/users/basics/algorithms.html)|Yes|Yes|Random Forest|Yes |
 |[Spark](http://spark.apache.org/docs/latest/mllib-guide.html)|No|Yes|Yes|Yes|
 |[H2o](http://docs.0xdata.com/resources/algoroadmap.html)|No|Yes|Random Forest|No|
