@@ -78,3 +78,4 @@ H2o is licensed under the Apache License Version 2.0.
 ### Machine Learning Tutorials
 [Unsupervised Feature Learning and Deep Learning](http://ufldl.stanford.edu/wiki/index.php/UFLDL_Tutorial)
 ### Input Datasets
+[UCI Machine Learning Dataset](http://archive.ics.uci.edu/ml/datasets.html)
