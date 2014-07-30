@@ -1,4 +1,7 @@
 ### Spark Overview
+
+[Spark Overview Presentation Slides](http://www.slideshare.net/LisaHua/spark-overview-37479609)
+
 * a fast and general-purpose cluster computing system
 * supports a set of higher-level tools including MLlib for machine learning
 * resilient distributed dataset (RDD) is a collection of elements partitioned across cluster nodes 
