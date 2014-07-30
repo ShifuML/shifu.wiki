@@ -8,7 +8,7 @@
 
 2. [BasicNetwork EG file](http://www.heatonresearch.com/wiki/BasicNetwork_EG_File) and [Feedforward Structure](http://www.heatonresearch.com/wiki/Weight#Feedforward_Structure)
   
-![Feedforward Structure](http://www.heatonresearch.com/wiki/File:Method-ff-2.png)
+![Feedforward Structure](http://www.heatonresearch.com/w/images/0/05/Method-ff-2.png)
 
                                                     
 * [PMML Neural Network](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork)
