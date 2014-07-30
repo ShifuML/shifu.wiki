@@ -2,7 +2,7 @@
 
                                                
 ### 1. PMML Neural Network Model
-#### 1.1 [PMML Neural Network Skeleton](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
+#### [PMML Neural Network Skeleton](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
            <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
                <DataDictionary numberOfFields="32">
@@ -77,8 +77,24 @@
                </NeuralNetwork>
            </PMML>
 
+### 2. PMML Logistic Regression Model
 
-#### 1.2 Neural Network Function Name: The difference of setting it to ```classification``` and ```regression```
+              <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
+                 <DataDictionary>...</DataDictionary>
+                 <RegressionModel functionName="regression" targetFieldName="diagnosis" normalizationMethod="logit">
+                    <MiningSchema>...</MiningSchema>
+                    <ModelStats></ModelStats>
+                    <Targets>...</Targets>
+                    <LocalTransformatins>...</LocalTransformatins>
+                    <RegressionTable intercept="0.0">
+                       <NumericPredictor name="mean_radiusT" coefficient="0.42003812725775186"/>...
+                       <NumericPredictor name=“bias” coefficient="0.42003812725775186"/>
+                    </RegressionTable>
+                 </RegressionModel>
+              </PMML>
+           
+
+### 3. PMML model function Name: The difference of setting it to ```classification``` and ```regression```
 
 ||regression|classificaton|notes|
 |-----|------|--------|------|
@@ -141,12 +157,8 @@ Here is an example for using NeuralNetwork Evaluator
                }
 
 
-### 2. PMML Logistic Regression Model
-
-
-
+### PMML Testing
 [Shifu-plugin Presentation Slides](http://www.slideshare.net/LisaHua/shifu-plugintrainer-andpmmladapter)
 
 It describes how the logistic regression model and neural network model is trained in Shifu-plugin-*, and how they are converted to PMML, and vice versa.
-
 
