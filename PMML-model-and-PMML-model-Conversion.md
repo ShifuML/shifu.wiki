@@ -87,7 +87,7 @@
                     <Targets>...</Targets>
                     <LocalTransformatins>...</LocalTransformatins>
                     <RegressionTable intercept="0.0">
-                       <NumericPredictor name="mean_radiusT" coefficient="0.42003812725775186"/>...
+                       <NumericPredictor name="mean_radius_transformed" coefficient="0.42003812725775186"/>...
                        <NumericPredictor name=“bias” coefficient="0.42003812725775186"/>
                     </RegressionTable>
                  </RegressionModel>
