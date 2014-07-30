@@ -1,4 +1,38 @@
-### Notice
+### Encog EG file format
+
+1. [EG file](http://www.heatonresearch.com/wiki/EG_File) 
+
+  By default, Encog models are stored in the format of EG file. **Depending on different versions of Encog, some  changes are needed** to load the EG file using ```PersistBasicNetwork```:
+  * Remove the first line: e.g., encog,BasicNetwork,java,3.1.0,1,1328887171549
+  * Append multiple lines of weights into one line and remove some : e.g. ```weights=##0    ##double#3511  ..##end``` should be changed to ```weights=   -0.7086695506,....``` 
+
+2. [BasicNetwork EG file](http://www.heatonresearch.com/wiki/BasicNetwork_EG_File) and [Feedforward Structure](http://www.heatonresearch.com/wiki/Weight#Feedforward_Structure)
+  
+![Feedforward Structure](http://www.heatonresearch.com/wiki/File:Method-ff-2.png)
+
+                                                    
+* [PMML Neural Network](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork)
+  Skeleton
+                            
+           <NeuralNetwork functionName=”regression”> (models)
+            <MiningSchema></MiningSchema> (how to use the input data)
+            <LocalTransformation></LocalTransformation> (specify derived field)
+            <NeuralInput></NeuralInput> (Input layer, which field should be used)
+            <NeuralLayers> (Layers,not include input layer and output layer)
+             <NeuralLayer activationFunction=”logistic”>
+              <Neuron id=”X,Y” bias=”0.0”>
+               <Con from=”X-1,Y” weight=””> 
+              </Neuron>
+             </NeuralLayer>
+            </NeuralLayers>
+            <NeuralOutputs numberOfOutputs="1">
+             <NeuralOutput outputNeuron="3,0"></NeuralOutput >
+            </NeuralOutputs>
+           </NeuralNetwork>
+
+
+
+
 1. setWeight()
 
 ```
