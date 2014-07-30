@@ -49,8 +49,8 @@
  * The neural layers in Encog   ```NeuralNetwork```   class are listed in a reversed order. 
 
 
-### 3. Encog NeuralNetwork conversion
-#### 3.1  Convert from Encog NeuralNetwork model to PMML
+### 2. Encog NeuralNetwork conversion
+#### 2.1  Convert from Encog NeuralNetwork model to PMML
            public class PMMLEncogNeuralNetworkModel  implements ModelToPMMLBuilder<org.dmg.pmml.NeuralNetwork, org.encog.neural.networks.BasicNetwork> {
            	private FlatNetwork network;
            	public org.dmg.pmml.NeuralNetwork adaptMLModelToPMML(org.encog.neural.networks.BasicNetwork bNetwork, org.dmg.pmml.NeuralNetwork pmmlModel) {
@@ -81,7 +81,7 @@
 
 
 
-#### 3.2 Convert from PMML to Encog NeuralNetwork model
+#### 2.2 Convert from PMML to Encog NeuralNetwork model
          
            public class EncogNeuralNetworkBuilder implements
            		PMMLToModelBuilder<BasicNetwork, NeuralNetwork> {
