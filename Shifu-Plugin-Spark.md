@@ -78,6 +78,22 @@ Refer to the code snippet
         weightsWithIntercept
  }
 ```
+### PMML Conversion
+#### Convert Spark Logistic Regression Model to PMML
+
+            public class PMMLSparkLogisticRegressionModel implements PMMLModelBuilder<org.dmg.pmml.RegressionModel, org.apache.spark.mllib.classification.LogisticRegressionModel> {
+           
+             public org.dmg.pmml.RegressionModel adaptMLModelToPMML(
+                 org.apache.spark.mllib.classification.LogisticRegressionModel lrModel,
+                 org.dmg.pmml.RegressionModel pmmlModel) {
+               double[] weights = lrModel.weights().toArray();
+               double intercept = weights[0];// lrModel.intercept();
+               return PMMLAdapterCommonUtil.getRegressionTable(weights, intercept,
+                   pmmlModel);
+             }
+           }
+
+
 
 ### Spark Overview
 
