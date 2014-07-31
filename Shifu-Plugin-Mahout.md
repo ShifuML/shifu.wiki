@@ -28,7 +28,7 @@
 		pmml.getModels().set(0, pmmlNN);
 	}
 ##### Validate the score calculated by PMML evaluator with the score calculated by Mahout
-	private void evaluate(EncogTestDataGenerator evalInput) {
+	private void evaluate(MahoutTestDataGenerator evalInput) {
 		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
 			double[] data = evalInput.normalizeData(context);
 			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.getOutput(new DenseVector(data)).get(0), DELTA);
@@ -51,7 +51,7 @@
 		pmml.getModels().set(0, pmmlLR);
 	}
 ##### Validate the score calculated by PMML evaluator with the score calculated by Mahout
-	private void evaluate(EncogTestDataGenerator evalInput) {
+	private void evaluate(MahoutTestDataGenerator evalInput) {
 		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
 			double[] data = evalInput.normalizeData(context);
 			Assert.assertEquals(getPMMLEvaluatorResult(map),lrModel.classifyScalar(new DenseVector(data)), DELTA);
@@ -122,8 +122,7 @@
 #### Convert Logistic Regression Model to PMML Regression Model
            public class MahoutLogisticRegressionToPMMLModel implements
            		ModelToPMML<org.dmg.pmml.RegressionModel, org.apache.mahout.classifier.sgd.OnlineLogisticRegression> {
-           	public RegressionModel adaptMLModelToPMML(org.apache.mahout.classifier.sgd.OnlineLogisticRegression lrModel,
-           			org.dmg.pmml.RegressionModel pmmlModel) {
+           	public RegressionModel adaptMLModelToPMML(org.apache.mahout.classifier.sgd.OnlineLogisticRegression lrModel, org.dmg.pmml.RegressionModel pmmlModel) {
            		Matrix matrix = lrModel.getBeta();
            		int count = matrix.getNumNondefaultElements()[0];
            		double[] weights = new double[count];
@@ -132,7 +131,6 @@
            		return PMMLAdapterCommonUtil.getRegressionTable(weights, 0, pmmlModel);
            	}
            }
-
 
 #### Convert Mahout model from PMML
 ##### Convert from PMML to Mahout Logistic Regression Model
