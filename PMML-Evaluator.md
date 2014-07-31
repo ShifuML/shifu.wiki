@@ -1,5 +1,4 @@
-### PMML Evaluator
-Table of Content
+### Table of Content
 
 [The name of Mining Fields and Local Transformation Derived Fields](the-name-of-mining-fields-and-local-transformation-derived-fields)
 
