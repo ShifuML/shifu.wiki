@@ -1,3 +1,13 @@
+### Table of Content
+
+* [Example of using Shifu-plugin-Mahout](#example-of-using-shifu-plugin-mahout)
+
+* [Adapt Mahout model to PMML model](#adapt-mahout-model-to-pmml-model)
+
+* [More about Mahout Model](#more-about-mahout-model)
+
+* [PMML Conversion](#pmml-conversion)
+
 ### Example of using Shifu-plugin-Mahout
 #### Neural Network
 ##### Initialize Mahout Neural Network model and PMML model with stats and transformations.
@@ -50,8 +60,8 @@
 	}
 
 
-#### More about Mahout Model
-##### Neural Network
+### More about Mahout Model
+#### Neural Network
 
 1.In Mahout, the ```bias=1``` comes as the first neuron in each layer that has bias neuron. Refer to the function ```trainByInstanceGradientDescent``` in the class ```org.apache.mahout.classifier.mlp.NeuralNetwork```. 
 
