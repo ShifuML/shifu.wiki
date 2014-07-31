@@ -135,7 +135,7 @@ Notes:
 
 Here is an example for using NeuralNetwork Evaluator
 
-           public NeuralNetworkEvaluator createEvaluator() throws Exception {
+           public void testEvaluator() throws Exception {
                    PMML pmml = loadPMML(getClass());
                    NeuralNetworkEvaluator evaluator = new NeuralNetworkEvaluator(pmml);
                    InputStream is = getClass().getResourceAsStream("/pmml/wdbc.train");
@@ -155,7 +155,6 @@ Here is an example for using NeuralNetwork Evaluator
                                        System.out.println(index++ + "," + entry.getValue() * 1000);
                        }
                    }
-                   return evaluator;
                }
 
 
