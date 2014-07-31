@@ -1,3 +1,11 @@
+### Table of Content
+
+* [Example of Using Shifu-plugin-Spark](#example-of-using-shifu-plugin-spark)
+
+* [More about Spark Logistic Regression Model](#more-about-spark-logistic-regression-model)
+
+* [PMML Conversion](#pmml-conversion)
+
 ### Example of Using Shifu-plugin-Spark
 #### Spark Logistic Regression Model
 ##### Initialize Spark model and PMML model with stats and transformations.
@@ -49,7 +57,7 @@
 
 
 
-#### More about Spark Logistic Regression Model
+### More about Spark Logistic Regression Model
 ##### Clear threshold (```mlModel.clearThreshold()```) 
 The threshold is 0.5 by default, to clear the threshold can change the function type from _classification_ to _regression_, that is, change the output from 0 or 1 to a score. 
 Refer to the source code in LogisticRegressionModel class
