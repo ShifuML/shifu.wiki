@@ -108,7 +108,7 @@
            		return mlModel;
            	}
       
-           	private void initNNLayer() {
+           	private void initMLModelStructure() {
            		List<NeuralLayer> layerList = pmmlModel.getNeuralLayers();
            		for (NeuralLayer layer : layerList) {
            			mlModel.addLayer(new BasicLayer(transformActivationFunction(layer.getActivationFunction()), true, layer.getNeurons().size()));
@@ -116,7 +116,7 @@
            		mlModel.getStructure().finalizeStructure();
            	}
            
-           	private void setWeight() {
+           	private void setModelWeight() {
            		List<NeuralLayer> layerList = pmmlModel.getNeuralLayers();
            		HashMap<String, Integer> prevNameLocMap;
            		int lenLayer = layerList.size();
