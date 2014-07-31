@@ -32,7 +32,8 @@ class ExpressionUtil {
 ```
 #### Normalize data
 * Example of normalizing data in SparkLogisticRegressionToPMMLTest
-  Sample code in SparkLogisticRegressionToPMMLTest
+ 
+ Sample code in SparkLogisticRegressionToPMMLTest
 ```
 	private void evaluateInputs(SparkTestDataGenerator evalInput) {
 		for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
