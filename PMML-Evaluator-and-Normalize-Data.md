@@ -1,8 +1,11 @@
 ### PMML Evaluator
 Table of Content
 
+[Discussion of PMML model function Name ](#discussion-of-pmml-model-function-name)
 
+[The name of Mining Fields and Local Transformation Derived Fields](the-name-of-mining-fields-and-local-transformation-derived-fields)
 
+[Normalize data](normalize-data)
 
 #### Discussion of PMML model function Name 
 
