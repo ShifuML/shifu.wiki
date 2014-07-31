@@ -89,7 +89,7 @@ Refer to the code snippet
 ### PMML Conversion
 #### Convert Spark Logistic Regression Model to PMML
 
-            public class PMMLSparkLogisticRegressionModel implements PMMLModelBuilder<org.dmg.pmml.RegressionModel, org.apache.spark.mllib.classification.LogisticRegressionModel> {
+            public class SparkLogisticRegressionToPMML implements ModelToPMML<org.dmg.pmml.RegressionModel, org.apache.spark.mllib.classification.LogisticRegressionModel> {
            
              public org.dmg.pmml.RegressionModel adaptMLModelToPMML(
                  org.apache.spark.mllib.classification.LogisticRegressionModel lrModel,
