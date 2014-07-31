@@ -1,8 +1,4 @@
-## PMML Adapter
-
-                                               
-### 1. PMML Neural Network Model
-#### [PMML Neural Network Skeleton](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
+### 1. [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
            <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
                <DataDictionary numberOfFields="32">
@@ -27,13 +23,19 @@
                    </Targets>
                    <LocalTransformations>
                        <DerivedField name="diagnosis_transformed" optype="categorical" dataType="string">
-                           <MapValues outputColumn="1">
-                               <FieldColumnPair field="diagnosis" column="0"/>
-                               <InlineTable>
-                                   <row>M 1</row>
-                                   <row>B 0</row>
-                               </InlineTable>
-                           </MapValues>
+                           <MapValues outputColumn="transformed">
+                                <FieldColumnPair field="diagnosis" column="origin"/>
+                                <InlineTable>
+                                    <row>
+                                        <origin xmlns:ns2="http://www.dmg.org/PMML-4_2" xmlns="">M</origin>
+                                        <transformed xmlns:ns2="http://www.dmg.org/PMML-4_2" xmlns="">1</transformed>
+                                   </row>
+                                   <row>
+                                        <origin xmlns:ns2="http://www.dmg.org/PMML-4_2" xmlns="">B</origin>
+                                        <transformed xmlns:ns2="http://www.dmg.org/PMML-4_2" xmlns="">0</transformed>
+                                   </row>
+                                </InlineTable>
+                             </MapValues>
                        </DerivedField>
                        <DerivedField name="mean_radius_transformed" optype="continuous" dataType="double">
                            <NormContinuous field="mean_radius">
@@ -161,4 +163,3 @@ Here is an example for using NeuralNetwork Evaluator
 [Shifu-plugin Presentation Slides](http://www.slideshare.net/LisaHua/shifu-plugintrainer-andpmmladapter)
 
 It describes how the logistic regression model and neural network model is trained in Shifu-plugin-*, and how they are converted to PMML, and vice versa.
-
