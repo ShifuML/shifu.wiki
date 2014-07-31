@@ -14,8 +14,8 @@
 
 |Framework|model|class name|parent class/interface|Training method|retrieve training result|evalution method|Basic Data Structure|Notes|
 |----|----|---|----|----|----|---|----|----|---|
-|Encog|Neural Network|BasicNetork|NeuralNetwork|compute (MLDataSet data)|getWeights():double[]|compute()|MLData: Double[], MLDataSet: Set<Double[]>|Various training and propagation methods|
-|Encog|Logistic Regression|BasicNetork|NeuralNetwork|compute (MLDataSet data)|getWeights():double[]|compute()||
+|Encog|Neural Network|BasicNetwork|NeuralNetwork|compute (MLDataSet data)|getWeights():double[]|compute()|MLData: Double[], MLDataSet: Set<Double[]>|Various training and propagation methods|
+|Encog|Logistic Regression|BasicNetwork|NeuralNetwork|compute (MLDataSet data)|getWeights():double[]|compute()||
 |Spark|Logistic Regression|LogisticRegressionModel|GeneralLinearModel, ClassificationModel|train(RDD data)|weights():double[]|predict(RDD<Vector>):RDD<Double>|RDD: Resilient Distributed Dataset|weights: intercept followed by weight list|
 |Mahout|Neural Network|MultilayerPerceptron|NeuralNetwork|trainOnline(Vector instance)|getWeightMatrices():Matrix|getOutput(Vector):Vector|Vector, Matrix: List <Vector> |1.inputVector:inputFields followed by actualValues <br />2.bias=1 comes as the first neuron in each non-final layer|
 |Mahout|Logistic Regression|OnlineLogisticRegression|AbstractOnlineLogisticRegression|train(Vector actual, Vector instance)|getBeta(): Matrix|classifyScalar(Vector instance):double||
