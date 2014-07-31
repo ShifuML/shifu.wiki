@@ -1,6 +1,25 @@
-### 1. Encog EG file format
+### Example of using Shifu-plugin-encog
+##### Initialize Encog model and PMML model with stats and transformations.
+	protected void initMLModel() {
+			pmml = PMMLUtils.loadPMML(initPmmlPath);
+			mlModel = (BasicNetwork) new PersistBasicNetwork().read(new FileInputStream(mlModelPath));
+	}
+##### Adapt Encog model to PMML model 
+	protected void adaptModelToPMML() {
+		NeuralNetwork pmmlNN = (NeuralNetwork) pmml.getModels().get(0);
+		pmmlNN = new EncogNeuralNetworkToPMMLModel().adaptModelToPMML(mlModel,pmmlNN);
+		pmml.getModels().set(0, pmmlNN);
+	}
+##### Validate the score calculated by PMML evaluator with the score calculated by Encog
+	private void evaluateInputs(EncogTestDataGenerator evalInput) {
+		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
+			MLData data = evalInput.normalizeData(context);
+			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.compute(data).getData(0), DELTA);
+	}
 
-#### 1.1 [EG file](http://www.heatonresearch.com/wiki/EG_File) 
+### Encog EG file format
+
+#### [EG file](http://www.heatonresearch.com/wiki/EG_File) 
            
            encog,BasicNetwork,java,3.1.0,1,1328887171549
            [BASIC]
@@ -31,27 +50,19 @@
 
   By default, Encog models are stored in the format of EG file. **Depending on different Encog neural network structure, some  changes are needed** to load the EG file using ```PersistBasicNetwork```:
 
-           PersistBasicNetwork networkReader = new PersistBasicNetwork();
-		try {
-			mlModel = (BasicNetwork) networkReader.read(new FileInputStream(modelPath));
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
-
-
   * Remove the first line: e.g.,   ```encog,BasicNetwork,java,3.1.0,1,1328887171549```
   * If the length of the weight list is less than 2048, Encog will write it to multiple lines, we should append multiple lines of weights into one line and remove some fields: e.g. ```weights=##0    ##double#3511  ..##end``` should be changed to ```weights=   -0.7086695506,....``` 
 
-#### 1.2 [BasicNetwork EG file](http://www.heatonresearch.com/wiki/BasicNetwork_EG_File) and [Feedforward Structure](http://www.heatonresearch.com/wiki/Weight#Feedforward_Structure)
+#### [BasicNetwork EG file](http://www.heatonresearch.com/wiki/BasicNetwork_EG_File) and [Feedforward Structure](http://www.heatonresearch.com/wiki/Weight#Feedforward_Structure)
 
 ![Feedforward Structure](http://www.heatonresearch.com/w/images/0/05/Method-ff-2.png)
 
  * The neural layers in Encog   ```NeuralNetwork```   class are listed in a reversed order. 
 
 
-### 2. Encog NeuralNetwork conversion
-#### 2.1  Convert from Encog NeuralNetwork model to PMML
-           public class PMMLEncogNeuralNetworkModel  implements ModelToPMMLBuilder<org.dmg.pmml.NeuralNetwork, org.encog.neural.networks.BasicNetwork> {
+###  Encog NeuralNetwork conversion
+####  Convert from Encog NeuralNetwork model to PMML
+           public class EncogNeuralNetworkToPMMLModel  implements ModelToPMMLBuilder<org.dmg.pmml.NeuralNetwork, org.encog.neural.networks.BasicNetwork> {
            	private FlatNetwork network;
            	public org.dmg.pmml.NeuralNetwork adaptMLModelToPMML(org.encog.neural.networks.BasicNetwork bNetwork, org.dmg.pmml.NeuralNetwork pmmlModel) {
            		pmmlModel = new NeuralNetworkModelIntegrator().adaptPMMLStatsModel(pmmlModel);
@@ -81,7 +92,7 @@
 
 
 
-#### 2.2 Convert from PMML to Encog NeuralNetwork model
+####  Convert from PMML to Encog NeuralNetwork model
          
            public class EncogNeuralNetworkBuilder implements
            		PMMLToModelBuilder<BasicNetwork, NeuralNetwork> {
