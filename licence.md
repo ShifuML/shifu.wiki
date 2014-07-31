@@ -1,4 +1,3 @@
-
 #### Machine Learning Libraries
 
 |Framework| License | 
@@ -16,4 +15,7 @@
 |--------|--------|
 |[Akka](http://akka.io)|Apache License 2.0|
 |[Jackson JSON Processor](http://jackson.codehaus.org)|Apache License 2.0|
+|[Pig](http://pig.apache.org)|Apache License 2.0|
+|[Guava](https://code.google.com/p/guava-libraries/)|Apache License 2.0|
+|[Guice](https://github.com/google/guice)|Apache License 2.0|
 | [jpmml-model](https://github.com/jpmml/jpmml-model) | BSD 3-Clause License. | 
