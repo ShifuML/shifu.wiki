@@ -1,3 +1,10 @@
+Table of Content
+
+[1. PMML Neural Network Model](#1-pmml-neural-network-model)
+[2. PMML Logistic Regression Model](#2-pmml-logistic-regression-model)
+[Discussion of PMML model function Name]()
+[PMML-plugin Presentation]()
+
 ### 1. [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
            <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
@@ -96,7 +103,9 @@
               </PMML>
            
 
-### 3. PMML model function Name: The difference of setting it to ```classification``` and ```regression```
+#### PMML model function Name 
+
+The difference of setting it to ```classification``` and ```regression```
 
 ||regression|classificaton|notes|
 |-----|------|--------|------|
@@ -158,7 +167,7 @@ Here is an example for using NeuralNetwork Evaluator
                }
 
 
-### PMML Testing
+### PMML-plugin Presentation
 [Shifu-plugin Presentation Slides](http://www.slideshare.net/LisaHua/shifu-plugintrainer-andpmmladapter)
 
 It describes how the logistic regression model and neural network model is trained in Shifu-plugin-*, and how they are converted to PMML, and vice versa.
