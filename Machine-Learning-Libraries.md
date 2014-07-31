@@ -19,7 +19,7 @@
 
 ###  The usage of different models
 
-![Summary of machine learning models](https://drive.google.com/file/d/0B2-TbgSLW-UnMFBZeFFLZE9GNWc/edit?usp=sharing)
+<iframe src="//www.slideshare.net/slideshow/embed_code/37553621" width="427" height="356" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/LisaHua/machine-learning-models" title="Machine learning models" target="_blank">Machine learning models</a> </strong> from <strong><a href="http://www.slideshare.net/LisaHua" target="_blank">Lisa Hua</a></strong> </div>
 
 |Framework|model|class name|parent class/interface|Training method|retrieve training result|evalution method|Basic Data Structure|Notes|
 |----|----|---|----|----|----|---|----|----|---|
