@@ -97,7 +97,7 @@ class ExpressionUtil {
  
  Sample code in SparkLogisticRegressionToPMMLTest
 ```
-	private void evaluateInputs(SparkTestDataGenerator evalInput) {
+	private void evaluate(SparkTestDataGenerator evalInput) {
 		for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
 			ModelEvaluationContext context = new ModelEvaluationContext(null, evaluator);
 			context.declareAll(map);
