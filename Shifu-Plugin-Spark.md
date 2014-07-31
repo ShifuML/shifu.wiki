@@ -153,6 +153,6 @@ Refer to the code snippet
             */
             LogisticRegressionModel lrModel = LogisticRegressionWithSGD.train(data, iterations,stepSize,miniBatchFraction);
 
-**Notice that the train errors are printed out via log for the the last 10 iterations only. **
+* Notes: only the last 10 training errors are printed out in log when Spark LogisticRegressionModelDSGD trains the model.
 
 5. 
