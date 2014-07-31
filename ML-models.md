@@ -51,7 +51,7 @@ MLlib is mainly developed via Scala.
  
 It support Random Forest, regression and classification algorithms such as Gradient Boosted Trees and Generalized linear model, K-means clustering, and deep learning.
 
-### [Apatch Hama](https://hama.apache.org)
+### [Hama](https://hama.apache.org)
  
  Apache Hama is another project that does advanced analytics beyond MapReduce. Hama uses Bulk Synchronous Parallel model on the top of Hadoop, which can be more effective than "plain" MapReduce.
  
