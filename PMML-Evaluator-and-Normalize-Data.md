@@ -1,56 +1,73 @@
 ### PMML Evaluator
+Table of Content
 
-#### Example of PMMLEncogNNAdapter
 
-1. PMMLEncogNNAdapterTest
 
-              private void evaluateInputs(EncogTestDataGenerator evalInput) {
-		log.info(" evaluate Encog LR adapter with " + evalInput.getEvaluatorInput().size()
-				+ " inputs");
-		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
-				 ModelEvaluationContext context = new ModelEvaluationContext(null,
-				 evaluator);
-				 context.declareAll(map);
-				 MLData data = evalInput.normalizeData(context);
-               
-			Assert.assertEquals(
-					getPMMLEvaluatorResult(map),
-					mlModel.compute(data).getData(0), DELTA);
-		         }
-	       }
- 
-	
-	       private double getPMMLEvaluatorResult(Map<FieldName, String> inputData) {
-		@SuppressWarnings("unchecked")
-		Map<FieldName, Double> evalMap = (Map<FieldName, Double>) evaluator
-				.evaluate(inputData);
-		for (Map.Entry<FieldName, Double> entry : evalMap.entrySet()) {
-			return entry.getValue();
-		}
-		return 0;
-	       }
 
-2. Normalize data via EncogTestDataGenerator
+#### Discussion of PMML model function Name 
 
-          
-	        public MLData normalizeData(ModelEvaluationContext context) {
-		Model model = pmml.getModels().get(0);
-		List<DerivedField> derivedFields = model.getLocalTransformations()
-				.getDerivedFields();
+The difference of setting it to ```classification``` and ```regression```
 
-		List<Double> transformed = new ArrayList<Double>();
-		for (DerivedField df : derivedFields) {
-			if (df.getExpression() instanceof NormContinuous) {
-				NormContinuous norm = (NormContinuous) df.getExpression();
-				transformed.add(Double.parseDouble(NormalizationUtil
-						.normalize(norm, context.getField(norm.getField()))
-						.getValue().toString()));
-			}
-		}
-		return getEncogMLDataSet(transformed);
-	   }
+||regression|classificaton|notes|
+|-----|------|--------|------|
+|Specify function name|```<NeuralNetwork modelName="demoModel" functionName="regression">```|```<NeuralNetwork modelName="demoModel" functionName="classification">```|
+|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/><NormDiscrete field="diagnosis_transformed" value="B"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
+|PMML evaluator|``` Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);```|```  Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);```|
+                
+ * Example: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
 
-#### How to retrieve field value
+                   <NeuralOutputs numberOfOutputs="1">
+                       <NeuralOutput outputNeuron="2,0">
+                           <DerivedField optype="continuous" dataType="double">
+                               <FieldRef field="diagnosis"/>
+                           </DerivedField>
+                       </NeuralOutput>
+                   </NeuralOutputs>
+    
+ * Example: classification ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
+
+           <NeuralOutputs numberOfOutputs="2">
+            <NeuralOutput outputNeuron="2,0">
+                <DerivedField optype="continuous" dataType="double">
+                    <NormDiscrete field="diagnosis_transformed" value="M"/>
+                </DerivedField>
+            </NeuralOutput>
+            <NeuralOutput outputNeuron="2,1">
+                <DerivedField optype="continuous" dataType="double">
+                    <NormDiscrete field="diagnosis_transformed" value="B"/>
+                </DerivedField>
+            </NeuralOutput>
+           </NeuralOutputs>
+
+Notes: 
+* The computed activation of the output neurons is compared with the normalized values of the corresponding target fields;The difference between the neuron's activation and the normalized target field determines the prediction error. 
+* For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
+
+Here is an example for using NeuralNetwork Evaluator
+
+           public void testEvaluator() throws Exception {
+                   PMML pmml = loadPMML(getClass());
+                   NeuralNetworkEvaluator evaluator = new NeuralNetworkEvaluator(pmml);
+                   InputStream is = getClass().getResourceAsStream("/pmml/wdbc.train");
+                   List<Map<FieldName, String>> input = CsvUtil.load(is);
+                   int index = 0;
+                   for (Map<FieldName, String> maps : input) {
+                       switch (evaluator.getModel().getFunctionName()) {
+                           case REGRESSION:
+                               Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);
+                               for (Double value : regressionTerm.values())
+                                   System.out.println(index++ + "," + value * 1000);
+                               break;
+                           case CLASSIFICATION:
+                               Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);
+                               for (ClassificationMap<String> cMap : classificationTerm.values())
+                                   for (Map.Entry<String, Double> entry : cMap.entrySet())
+                                       System.out.println(index++ + "," + entry.getValue() * 1000);
+                       }
+                   }
+               }
+
+#### The name of Mining Fields and Local Transformation Derived Fields
 1. PMML Evaluator will first check whether the field is an input field, if the field is an input, it will return the value directly. 
 2. If the field is not an input field, it will check the local derived fields in local transformation and returns the value after the transforamtion, that is, the normalized data.
 
@@ -71,56 +88,39 @@ class ExpressionUtil {
 		return entry.getValue();
 	}
 }
-
-class ModelEvaluationContext {
-	// how to retrieve local derived fields
-	public DerivedField resolveDerivedField(FieldName name){
-		ModelEvaluator<?> modelEvaluator = getModelEvaluator();
-		DerivedField derivedField = modelEvaluator.getLocalDerivedField(name);
-		if(derivedField == null){
-			ModelEvaluationContext parent = getParent();
-			if(parent != null){
-				return parent.resolveDerivedField(name);
-			}
-			return modelEvaluator.getDerivedField(name);
+```
+#### Normalize data
+* Example of normalizing data in SparkLogisticRegressionToPMMLTest
+  Sample code in SparkLogisticRegressionToPMMLTest
+```
+	private void evaluateInputs(SparkTestDataGenerator evalInput) {
+		for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
+			ModelEvaluationContext context = new ModelEvaluationContext(null, evaluator);
+			context.declareAll(map);
+			Vector vector = new DenseVector(evalInput.normalizeData(context));
+			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.predict(vector), DELTA);
 		}
-		return derivedField;
 	}
-}
+```
+
+Sample code in SparkTestDataGenerator
 
 ```
-### How to normalize data
-
-```
-    private double transform(DerivedField derivedField, Object origin) {
-        Expression expression = derivedField.getExpression();
-        // TODO: finish the list
-        if (expression instanceof NormContinuous) {
-            return NormalizationUtil.normalize((NormContinuous) expression,
-                    Double.parseDouble(origin.toString()));
-        } else if (expression instanceof Discretize) {
-            return Double.parseDouble(DiscretizationUtil.discretize(
-                    (Discretize) expression,
-                    Double.parseDouble(origin.toString())));
-        } else {
-            throw new RuntimeException("Invalid Expression(Field: "
-                    + derivedField.getName().getValue() + ")");
-        }
-    }
-    //example, use the normalized data and construct the input for the Encog Framework
-    public MLData normalizeData(ModelEvaluationContext context) {
-        Model model = pmml.getModels().get(0);
-        List<String> selectedFields = PMMLAdapterCommonUtil
-                .getSchemaSelectedFields(model.getMiningSchema());
-        List<DerivedField> derivedFields = model.getLocalTransformations()
-                .getDerivedFields();
-        List<Double> transformed = new ArrayList<Double>();
-        for (DerivedField df : derivedFields) {
-            if (selectedFields.contains(df.getName().getValue())) {
-                transformed.add(transform(df,
-                        context.getFields().get(df.getName()).getValue()));
-            }
-        }
-        return getEncogMLDataSet(transformed);
-    }
+   	public double[] normalizeData(ModelEvaluationContext context) {
+		Model model = pmml.getModels().get(0);
+		List<DerivedField> derivedFields = model.getLocalTransformations().getDerivedFields();
+		List<Double> transformed = new ArrayList<Double>();
+		for (DerivedField df : derivedFields) {
+			if (df.getExpression() instanceof NormContinuous) {
+				NormContinuous norm = (NormContinuous) df.getExpression();
+				transformed.add(Double.parseDouble(NormalizationUtil.normalize(norm, context.getField(norm.getField())).getValue().toString()));
+			}
+                   ...
+		}
+		int len = transformed.size();
+		double[] result = new double[len];
+		for (int i = 0; i < len; i++)
+			result[i] = transformed.get(i);
+		return result;
+	}
 ```
