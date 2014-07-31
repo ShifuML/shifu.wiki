@@ -109,23 +109,21 @@ Notes:
 Here is an example for using NeuralNetwork Evaluator
 
            public void testEvaluator() throws Exception {
-                   PMML pmml = loadPMML(getClass());
+                   PMML pmml = PMMLUtil.loadPMML(PMMLFILEPATH);
                    NeuralNetworkEvaluator evaluator = new NeuralNetworkEvaluator(pmml);
-                   InputStream is = getClass().getResourceAsStream("/pmml/wdbc.train");
-                   List<Map<FieldName, String>> input = CsvUtil.load(is);
-                   int index = 0;
+                   List<Map<FieldName, String>> input = CsvUtil.load(EVALUATIONDATASET);
                    for (Map<FieldName, String> maps : input) {
                        switch (evaluator.getModel().getFunctionName()) {
                            case REGRESSION:
                                Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);
                                for (Double value : regressionTerm.values())
-                                   System.out.println(index++ + "," + value * 1000);
+                                   System.out.println(value * 1000);
                                break;
                            case CLASSIFICATION:
                                Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);
                                for (ClassificationMap<String> cMap : classificationTerm.values())
                                    for (Map.Entry<String, Double> entry : cMap.entrySet())
-                                       System.out.println(index++ + "," + entry.getValue() * 1000);
+                                       System.out.println(entry.getValue() * 1000);
                        }
                    }
                }
