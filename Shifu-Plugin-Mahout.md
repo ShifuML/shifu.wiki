@@ -130,8 +130,8 @@
            	}
            }
 
-#### Convert Mahout model from PMML
-##### Convert from PMML to Mahout Logistic Regression Model
+#### Convert PMML to Mahout model
+##### Convert PMML to Mahout Logistic Regression Model
 
            public class MahoutLogisticRegressionFromPMML implements PMMLToModel<OnlineLogisticRegression, RegressionModel> {
              @Override
