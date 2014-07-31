@@ -17,9 +17,7 @@
 |[Hama](https://hama.apache.org)|Yes|Yes|No|No|
 
 
-###  The usage of different models
-
-<iframe src="//www.slideshare.net/slideshow/embed_code/37553621" width="427" height="356" frameborder="0" marginwidth="0" marginheight="0" scrolling="no" style="border:1px solid #CCC; border-width:1px; margin-bottom:5px; max-width: 100%;" allowfullscreen> </iframe> <div style="margin-bottom:5px"> <strong> <a href="https://www.slideshare.net/LisaHua/machine-learning-models" title="Machine learning models" target="_blank">Machine learning models</a> </strong> from <strong><a href="http://www.slideshare.net/LisaHua" target="_blank">Lisa Hua</a></strong> </div>
+###  [The usage of different models](https://www.slideshare.net/LisaHua/machine-learning-models)
 
 |Framework|model|class name|parent class/interface|Training method|retrieve training result|evalution method|Basic Data Structure|Notes|
 |----|----|---|----|----|----|---|----|----|---|
