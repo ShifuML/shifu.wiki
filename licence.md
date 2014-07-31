@@ -1,11 +1,5 @@
-## Third party software used in PMMLAdapter
 
-|Software| License| 
-|--------|--------|
-| [jpmml-model](https://github.com/jpmml/jpmml-model) | BSD 3-Clause License. | 
-
-## ML Frameworks 
-
+#### Machine Learning Libraries
 
 |Framework| License | 
 |--------|--------|--------|-------|-------|
@@ -15,3 +9,11 @@
 |[Spark](http://spark.apache.org/faq.html)|Apache License 2.0|
 |[H2o](http://docs.0xdata.com/misc/license.html)|Apache License 2.0|
 |[Hama](https://hama.apache.org/index.html)|Apache License 2.0|
+
+#### Third party software used in Shifu-core
+
+|Software| License| 
+|--------|--------|
+|[Akka](http://akka.io)|Apache License 2.0|
+|[Jackson JSON Processor](http://jackson.codehaus.org)|Apache License 2.0|
+| [jpmml-model](https://github.com/jpmml/jpmml-model) | BSD 3-Clause License. | 
