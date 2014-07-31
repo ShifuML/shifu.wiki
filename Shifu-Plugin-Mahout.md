@@ -2,8 +2,6 @@
 
 * [Example of using Shifu-plugin-Mahout](#example-of-using-shifu-plugin-mahout)
 
-* [Adapt Mahout model to PMML model](#adapt-mahout-model-to-pmml-model)
-
 * [More about Mahout Model](#more-about-mahout-model)
 
 * [PMML Conversion](#pmml-conversion)
