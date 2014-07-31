@@ -1,9 +1,7 @@
 ### Table of Content
 
 * [Example of using Shifu-plugin-encog](#example-of-using-shifu-plugin-encog)
-
 * [Encog EG file format](#encog-eg-file-format)
-
 * [PMML conversion](#pmml-conversion)
 
 
