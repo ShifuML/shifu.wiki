@@ -1,10 +1,9 @@
 ### Table of Content
 
 * [Example of Using Shifu-plugin-Spark](#example-of-using-shifu-plugin-spark)
-
 * [More about Spark Logistic Regression Model](#more-about-spark-logistic-regression-model)
-
 * [PMML Conversion](#pmml-conversion)
+* [More about Spark](#more-about-spark)
 
 ### Example of Using Shifu-plugin-Spark
 #### Spark Logistic Regression Model
