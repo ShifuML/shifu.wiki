@@ -1,11 +1,71 @@
 ### PMML Evaluator
 Table of Content
 
-[Discussion of the functionName attribute for PMML model](#discussion-of-the-functionname-attribute-for-pmml-model)
-
 [The name of Mining Fields and Local Transformation Derived Fields](the-name-of-mining-fields-and-local-transformation-derived-fields)
 
 [Normalize data](normalize-data)
+
+[Discussion of the functionName attribute for PMML model](#discussion-of-the-functionname-attribute-for-pmml-model)
+
+
+
+#### The name of Mining Fields and Local Transformation Derived Fields
+1. PMML Evaluator will first check whether the field is an input field, if the field is an input, it will return the value directly. 
+2. If the field is not an input field, it will check the local derived fields in local transformation and returns the value after the transforamtion, that is, the normalized data.
+
+```
+class ExpressionUtil {
+	static	public FieldValue evaluate(FieldName name, EvaluationContext context){
+		Map.Entry<FieldName, FieldValue> entry = context.getFieldEntry(name); //input fields
+		if(entry == null){
+			DerivedField derivedField = context.resolveDerivedField(name); //get local derived fields
+			if(derivedField == null){
+				return null;
+			}
+			FieldValue value = evaluate(derivedField, context);
+			// Make the calculated value available for re-use
+			context.declare(name, value);
+			return value;
+		}
+		return entry.getValue();
+	}
+}
+```
+#### Normalize data
+* Example of normalizing data in SparkLogisticRegressionToPMMLTest
+  Sample code in SparkLogisticRegressionToPMMLTest
+```
+	private void evaluateInputs(SparkTestDataGenerator evalInput) {
+		for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
+			ModelEvaluationContext context = new ModelEvaluationContext(null, evaluator);
+			context.declareAll(map);
+			Vector vector = new DenseVector(evalInput.normalizeData(context));
+			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.predict(vector), DELTA);
+		}
+	}
+```
+
+Sample code in SparkTestDataGenerator
+
+```
+   	public double[] normalizeData(ModelEvaluationContext context) {
+		Model model = pmml.getModels().get(0);
+		List<DerivedField> derivedFields = model.getLocalTransformations().getDerivedFields();
+		List<Double> transformed = new ArrayList<Double>();
+		for (DerivedField df : derivedFields) {
+			if (df.getExpression() instanceof NormContinuous) {
+				NormContinuous norm = (NormContinuous) df.getExpression();
+				transformed.add(Double.parseDouble(NormalizationUtil.normalize(norm, context.getField(norm.getField())).getValue().toString()));
+			}
+                   ...
+		}
+		int len = transformed.size();
+		double[] result = new double[len];
+		for (int i = 0; i < len; i++)
+			result[i] = transformed.get(i);
+		return result;
+	}
+```
 
 #### Discussion of the functionName attribute for PMML model
 
@@ -69,61 +129,3 @@ Here is an example for using NeuralNetwork Evaluator
                        }
                    }
                }
-
-#### The name of Mining Fields and Local Transformation Derived Fields
-1. PMML Evaluator will first check whether the field is an input field, if the field is an input, it will return the value directly. 
-2. If the field is not an input field, it will check the local derived fields in local transformation and returns the value after the transforamtion, that is, the normalized data.
-
-```
-class ExpressionUtil {
-	static	public FieldValue evaluate(FieldName name, EvaluationContext context){
-		Map.Entry<FieldName, FieldValue> entry = context.getFieldEntry(name); //input fields
-		if(entry == null){
-			DerivedField derivedField = context.resolveDerivedField(name); //get local derived fields
-			if(derivedField == null){
-				return null;
-			}
-			FieldValue value = evaluate(derivedField, context);
-			// Make the calculated value available for re-use
-			context.declare(name, value);
-			return value;
-		}
-		return entry.getValue();
-	}
-}
-```
-#### Normalize data
-* Example of normalizing data in SparkLogisticRegressionToPMMLTest
-  Sample code in SparkLogisticRegressionToPMMLTest
-```
-	private void evaluateInputs(SparkTestDataGenerator evalInput) {
-		for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
-			ModelEvaluationContext context = new ModelEvaluationContext(null, evaluator);
-			context.declareAll(map);
-			Vector vector = new DenseVector(evalInput.normalizeData(context));
-			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.predict(vector), DELTA);
-		}
-	}
-```
-
-Sample code in SparkTestDataGenerator
-
-```
-   	public double[] normalizeData(ModelEvaluationContext context) {
-		Model model = pmml.getModels().get(0);
-		List<DerivedField> derivedFields = model.getLocalTransformations().getDerivedFields();
-		List<Double> transformed = new ArrayList<Double>();
-		for (DerivedField df : derivedFields) {
-			if (df.getExpression() instanceof NormContinuous) {
-				NormContinuous norm = (NormContinuous) df.getExpression();
-				transformed.add(Double.parseDouble(NormalizationUtil.normalize(norm, context.getField(norm.getField())).getValue().toString()));
-			}
-                   ...
-		}
-		int len = transformed.size();
-		double[] result = new double[len];
-		for (int i = 0; i < len; i++)
-			result[i] = transformed.get(i);
-		return result;
-	}
-```
