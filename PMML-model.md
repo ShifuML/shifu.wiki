@@ -1,10 +1,10 @@
 ### Table of Content
 
-* [PMML Neural Network Model](#1-pmml-neural-network-model)
+* [PMML Neural Network Model](#pmml-neural-network-model)
 
-* [PMML Logistic Regression Model](#2-pmml-logistic-regression-model)
+* [PMML Logistic Regression Model](#pmml-logistic-regression-model)
 
-### 1. [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
+### [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
            <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
                <DataDictionary numberOfFields="32">
@@ -85,7 +85,7 @@
                </NeuralNetwork>
            </PMML>
 
-### 2. PMML Logistic Regression Model
+### PMML Logistic Regression Model
 
               <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
                  <DataDictionary>...</DataDictionary>
