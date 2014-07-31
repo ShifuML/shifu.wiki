@@ -2,9 +2,9 @@
 
 * [Example of using Shifu-plugin-encog](#example-of-using-shifu-plugin-encog)
 
-* [Encog EG file format](encog-eg-file-format)
+* [Encog EG file format](#encog-eg-file-format)
 
-* [Encog NeuralNetwork conversion](encog-neuralnetwork-conversion)
+* [Encog NeuralNetwork conversion](#encog-neuralnetwork-conversion)
 
 
 ### Example of using Shifu-plugin-encog
