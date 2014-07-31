@@ -14,3 +14,4 @@
 |[Mahout](https://mahout.apache.org)|Apache License 2.0 |
 |[Spark](http://spark.apache.org/faq.html)|Apache License 2.0|
 |[H2o](http://docs.0xdata.com/misc/license.html)|Apache License 2.0|
+|[Hama](https://hama.apache.org/index.html)|Apache License 2.0|
