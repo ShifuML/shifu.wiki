@@ -16,6 +16,30 @@
                  RDD<LabeledPoint> data = lines.map(parseFunc).rdd();
                  mlModel = LogisticRegressionWithSGD.train(data, iterations,stepSize).clearThreshold();
              }
+Here is the implementation of ParsePoint - which is the map function for the RDD data
+
+	public static class ParsePoint implements Function<String, LabeledPoint> {
+		private Pattern COMMA;
+		private int target;
+		private int[] activeField;
+		public ParsePoint(int targetID, int[] activeField, String splitter) {
+			target = targetID;
+			this.activeField = activeField;
+			COMMA = Pattern.compile("\\" + splitter);
+		}
+		@Override
+		public LabeledPoint call(String line) {
+			String[] parts = COMMA.split(line);
+			double y = Double.parseDouble(parts[target]);
+			int len = activeField.length;
+			double[] x = new double[len];
+			for (int i = 0; i < len; i++) {
+				x[i] = Double.parseDouble(parts[activeField[i]]);
+			}
+			return new LabeledPoint(y, Vectors.dense(x));
+		}
+	}
+
 ##### Adapt Spark model to PMML model 
              protected void adaptToPMML() {
                Model pmmlLR = pmml.getModels().get(0);
@@ -24,10 +48,8 @@
              }
 
 ##### Validate the score calculated by PMML evaluator with the score calculated by Spark
-               private void evaluateInputs(SparkTestDataGenerator evalInput) {
+               private void evaluate(SparkTestDataGenerator evalInput) {
                  for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
-                   ModelEvaluationContext context = new ModelEvaluationContext(null,evaluator);
-                   context.declareAll(map);
                    Vector vector = new DenseVector(evalInput.normalizeData(context));
                    Assert.assertEquals(getPMMLEvaluatorResult(map), mlModel.predict(vector), DELTA);
                }
@@ -37,7 +59,7 @@
 * Prepare DataSet and calculate score
 
             JavaRDD<Vector> evalVectors = lines.map(new ParseVector().cache();
-            List<Double> evalList = lrModel.predict(evalVectors).cache().collect();
+            List<Double> evalList = lrModel.predict(evalVectors).collect();
 
 * Calculate Evaluation Metrics
 
@@ -91,12 +113,10 @@ Refer to the code snippet
             public class SparkLogisticRegressionToPMML implements ModelToPMML<org.dmg.pmml.RegressionModel, org.apache.spark.mllib.classification.LogisticRegressionModel> {
            
              public org.dmg.pmml.RegressionModel adaptMLModelToPMML(
-                 org.apache.spark.mllib.classification.LogisticRegressionModel lrModel,
-                 org.dmg.pmml.RegressionModel pmmlModel) {
+                 org.apache.spark.mllib.classification.LogisticRegressionModel lrModel, org.dmg.pmml.RegressionModel pmmlModel) {
                double[] weights = lrModel.weights().toArray();
                double intercept = weights[0];// lrModel.intercept();
-               return PMMLAdapterCommonUtil.getRegressionTable(weights, intercept,
-                   pmmlModel);
+               return PMMLAdapterCommonUtil.getRegressionTable(weights, intercept, pmmlModel);
              }
            }
 
@@ -116,7 +136,7 @@ Refer to the code snippet
 ### Dependency in Shifu-plugin-spark
 1. Spark.core_2.10 version 1.0.0
 2. Spark.mllib_2.10 version 1.0.0
-3. exclude akka 2.1.1 which is inherited from shift-core. Notice that, Spark depends on akka 2.2.3 while Shifu-core depends on akka 2.1.1. I tried to change Shifu-core akka version to 2.2.3 and there were [built error](https://travis-ci.org/lisahua/shifu/builds/29433929) here. The root cause is still unclear to me, and I suppose guagua is not compatible with akka 2.1.1. 
+3. exclude akka 2.1.1 which is inherited from shift-core. Notice that, Spark depends on akka 2.2.3 while Shifu-core depends on akka 2.1.1. I tried to change Shifu-core akka version to 2.2.3 and there were [built error](https://travis-ci.org/lisahua/shifu/builds/29433929) here. The root cause is still unclear to me, and I suppose guagua is not compatible with akka 2.1.1. Check [akka migration guide from 2.1 to 2.2](http://doc.akka.io/docs/akka/2.2.0-RC1/project/migration-guide-2.1.x-2.2.x.html).
 
 ### Get started
 1. Initialize Spark
