@@ -7,7 +7,7 @@
 |[Mahout](https://mahout.apache.org/users/basics/algorithms.html)|Yes|Yes|Random Forest|Yes |
 |[Spark](http://spark.apache.org/docs/latest/mllib-guide.html)|No|Yes|Yes|Yes|
 |[H2o](http://docs.0xdata.com/resources/algoroadmap.html)|No|Yes|Random Forest|No|
-
+|[Hama](https://hama.apache.org)|Yes|Yes|No|No|
 
 
 ##  Model Comparison
@@ -24,34 +24,26 @@
 
 ## Machine Learning Frameworks
 ###  [Encog](http://www.heatonresearch.com/encog)
-Encog support SVM and multiple neural network variants. It mainly focuses on classification with neural network.
+Encog support multiple neural network variants and SVM. It mainly focuses on classification with neural network.
 
  Encog facilitates various "patterns"(such as ART and RBF) with different training and propagation techniques, to support a variety of advanced algorithms.
  
-Encog is a trademark.The Encog framework is licensed under the Apache License 2.0.  
 ### [WEKA](http://www.cs.waikato.ac.nz/ml/weka/)
- WEKA is  a collection of machine learning algorithms for data mining tasks.It covers almost all common algorithms such as decision tree, regression and clustering. But some many advanced algorithms are missing.
+ WEKA is  a collection of machine learning algorithms for data mining tasks.It covers almost all common algorithms such as decision tree, regression and clustering.
  
  WEKA supports PMML right now.
- 
- WEKA is issued under the GNU General Public License.  
  
 ### [Mahout](https://mahout.apache.org/users/basics/algorithms.html)
  
  Mahout focuses on scalability.  It contains a set of algorithms for clustering, classification and collaborative filtering. It is strong in recommendation.
-
-Particularly, Logistic Regression and Random Forest are supported by Mahout.
- 
- Mahout is under Apache License, Version 2.0.
  
 ### [Spark](http://spark.apache.org/docs/latest/mllib-guide.html)
 
 Spark is a fast memory-optimized execution engine with Python/Java/Scala APIs. MLlib is Spark implementation of some common machine learning algorithms, including classification, regression, clustering, collaborative filtering, dimensionality reduction, as well as underlying optimization primitives.
 
-It supports linear support vector machine (SVM), logistic regression and decision tree, advanced neural network algorithms are coming soon.
+It supports logistic regression, SVM, and decision tree, advanced neural network algorithms are coming soon.
 
 MLlib is mainly developed via Scala.
- 
  
 ### [H2o](http://docs.0xdata.com/resources/algoroadmap.html)
  
@@ -59,21 +51,12 @@ MLlib is mainly developed via Scala.
  
 It support Random Forest, regression and classification algorithms such as Gradient Boosted Trees and Generalized linear model, K-means clustering, and deep learning.
 
-H2o is licensed under the Apache License Version 2.0.
-
-
-
-
- 
-## Related Projects
-#### [Apatch Hama](https://hama.apache.org)
+### [Apatch Hama](https://hama.apache.org)
  
  Apache Hama is another project that does advanced analytics beyond MapReduce. Hama uses Bulk Synchronous Parallel model on the top of Hadoop, which can be more effective than "plain" MapReduce.
  
-  To run such iterative data analysis applications more efficiently, Hama offers pure Bulk Synchronous Parallel computing engine. It does not contain any ML algorithms by itself.
+  To run such iterative data analysis applications more efficiently, Hama offers pure Bulk Synchronous Parallel computing engine. Hama has Logistic Regression and Neural Network model right now.
   
-  Hama is licensed under the Apache License 2.0. 
- 
 ## Useful Links
 ### Machine Learning Tutorials
 [Unsupervised Feature Learning and Deep Learning](http://ufldl.stanford.edu/wiki/index.php/UFLDL_Tutorial)
