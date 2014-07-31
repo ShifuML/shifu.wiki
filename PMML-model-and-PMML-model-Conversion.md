@@ -4,9 +4,9 @@ Table of Content
 
 [2. PMML Logistic Regression Model](#2-pmml-logistic-regression-model)
 
-[Discussion of PMML model function Name](#pmml-model-function-name)
-
-[PMML-plugin Presentation](#pmml-plugin-presentation)
+    [Discussion of PMML model function Name](#pmml-model-function-name)
+ 
+    [PMML-plugin Presentation](#pmml-plugin-presentation)
 
 ### 1. [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
