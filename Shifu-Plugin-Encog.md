@@ -1,16 +1,25 @@
+### Table of Content
+
+* [Example of using Shifu-plugin-encog](#example-of-using-shifu-plugin-encog)
+
+* [Encog EG file format](encog-eg-file-format)
+
+* [Encog NeuralNetwork conversion](encog-neuralnetwork-conversion)
+
+
 ### Example of using Shifu-plugin-encog
-##### Initialize Encog model and PMML model with stats and transformations.
+#### Initialize Encog model and PMML model with stats and transformations.
 	protected void initMLModel() {
 			pmml = PMMLUtils.loadPMML(initPmmlPath);
 			mlModel = (BasicNetwork) new PersistBasicNetwork().read(new FileInputStream(mlModelPath));
 	}
-##### Adapt Encog model to PMML model 
+#### Adapt Encog model to PMML model 
 	protected void adaptModelToPMML() {
 		NeuralNetwork pmmlNN = (NeuralNetwork) pmml.getModels().get(0);
 		pmmlNN = new EncogNeuralNetworkToPMMLModel().adaptModelToPMML(mlModel,pmmlNN);
 		pmml.getModels().set(0, pmmlNN);
 	}
-##### Validate the score calculated by PMML evaluator with the score calculated by Encog
+#### Validate the score calculated by PMML evaluator with the score calculated by Encog
 	private void evaluateInputs(EncogTestDataGenerator evalInput) {
 		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
 			MLData data = evalInput.normalizeData(context);
