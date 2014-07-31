@@ -9,7 +9,7 @@
 
 ### Example of using Shifu-plugin-encog
 #### Initialize Encog model and PMML model with stats and transformations.
-	protected void initMLModel() {
+	protected void initModels() {
 			pmml = PMMLUtils.loadPMML(initPmmlPath);
 			mlModel = (BasicNetwork) new PersistBasicNetwork().read(new FileInputStream(mlModelPath));
 	}
@@ -20,7 +20,7 @@
 		pmml.getModels().set(0, pmmlNN);
 	}
 #### Validate the score calculated by PMML evaluator with the score calculated by Encog
-	private void evaluateInputs(EncogTestDataGenerator evalInput) {
+	private void evaluate(EncogTestDataGenerator evalInput) {
 		 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
 			MLData data = evalInput.normalizeData(context);
 			Assert.assertEquals(getPMMLEvaluatorResult(map),mlModel.compute(data).getData(0), DELTA);
@@ -72,7 +72,6 @@
 ###  PMML conversion
 ####  Convert from Encog NeuralNetwork model to PMML
            public class EncogNeuralNetworkToPMMLModel  implements ModelToPMMLBuilder<org.dmg.pmml.NeuralNetwork, org.encog.neural.networks.BasicNetwork> {
-           	private FlatNetwork network;
            	public org.dmg.pmml.NeuralNetwork adaptMLModelToPMML(org.encog.neural.networks.BasicNetwork bNetwork, org.dmg.pmml.NeuralNetwork pmmlModel) {
            		pmmlModel = new NeuralNetworkModelIntegrator().adaptPMMLStatsModel(pmmlModel);
            		double[] weights = network.getWeights();
@@ -103,8 +102,8 @@
 
 ####  Convert from PMML to Encog NeuralNetwork model
          
-           public class EncogNeuralNetworkBuilder implements
-           		PMMLToModelBuilder<BasicNetwork, NeuralNetwork> {
+           public class EncogNeuralNetworkFromPMML implements
+           		PMMLToModel<BasicNetwork, NeuralNetwork> {
            	BasicNetwork mlModel = new BasicNetwork();
            	private NeuralNetwork pmmlModel;
            	private List<HashMap<String, Integer>> neuronMap = new ArrayList<HashMap<String, Integer>>();
