@@ -19,6 +19,8 @@
 
 ###  The usage of different models
 
+<iframe src="//www.slideshare.net/slideshow/embed_code/37553621" width="476" height="400" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+
 |Framework|model|class name|parent class/interface|Training method|retrieve training result|evalution method|Basic Data Structure|Notes|
 |----|----|---|----|----|----|---|----|----|---|
 |Encog|Neural Network|BasicNetwork|NeuralNetwork|propagation.iteration()|getWeights():double[]|compute()|MLData: Double[], MLDataSet: Set<Double[]>|Various training and propagation methods|
