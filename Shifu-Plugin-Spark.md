@@ -103,7 +103,7 @@ Refer to the code snippet
 
 
 
-### Spark Overview
+### More about Spark
 
 [Spark Overview Presentation Slides](http://www.slideshare.net/LisaHua/spark-overview-37479609)
 
@@ -114,11 +114,10 @@ Refer to the code snippet
 ** provides fault tolerance
 * MLlib: LogisticRegression, linear SVM, Decision Tree
 
-### Dependency
+### Dependency in Shifu-plugin-spark
 1. Spark.core_2.10 version 1.0.0
 2. Spark.mllib_2.10 version 1.0.0
-3. guava version version 17.0 (note: shifu-core guava 14.0.0)
-4. exclude akka 2.1.1 which is inherited from shift-core
+3. exclude akka 2.1.1 which is inherited from shift-core. Notice that, Spark depends on akka 2.2.3 while Shifu-core depends on akka 2.1.1. I tried to change Shifu-core akka version to 2.2.3 and there were [built error](https://travis-ci.org/lisahua/shifu/builds/29433929) here. The root cause is still unclear to me, and I suppose guagua is not compatible with akka 2.1.1. 
 
 ### Get started
 1. Initialize Spark
