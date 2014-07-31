@@ -1,9 +1,8 @@
 ### Table of Content
 
 * [PMML Neural Network Model](#pmml-neural-network-model)
-
 * [PMML Logistic Regression Model](#pmml-logistic-regression-model)
-
+* [PMML version changes](#)
 ### [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
            <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
@@ -85,7 +84,7 @@
                </NeuralNetwork>
            </PMML>
 
-### PMML Logistic Regression Model
+### [PMML Logistic Regression Model](http://www.dmg.org/v4-2-1/Regression.html)
 
               <PMML xmlns="http://www.dmg.org/PMML-4_2" version="4.2">
                  <DataDictionary>...</DataDictionary>
@@ -101,4 +100,8 @@
                  </RegressionModel>
               </PMML>
            
+### [PMML version changes](http://www.dmg.org/v4-2-1/Changes.html)
+Notes: 
+* PMML 4.2 - Changes from PMML 4.1:
 
+    Changed value of attribute 'usageType' in element MiningSchema from "predicted" to "target" in the example(s)
