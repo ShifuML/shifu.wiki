@@ -115,18 +115,19 @@
         }
 
 #### Convert Logistic Regression Model to PMML Regression Model
-public class MahoutLogisticRegressionToPMMLModel implements
-		PMMLModelBuilder<org.dmg.pmml.RegressionModel, org.apache.mahout.classifier.sgd.OnlineLogisticRegression> {
-	public RegressionModel adaptMLModelToPMML(org.apache.mahout.classifier.sgd.OnlineLogisticRegression lrModel,
-			org.dmg.pmml.RegressionModel pmmlModel) {
-		Matrix matrix = lrModel.getBeta();
-		int count = matrix.getNumNondefaultElements()[0];
-		double[] weights = new double[count];
-		for (int i = 0; i < count; i++)
-			weights[i] = matrix.get(0, i);
-		return PMMLAdapterCommonUtil.getRegressionTable(weights, 0, pmmlModel);
-	}
-}
+           public class MahoutLogisticRegressionToPMMLModel implements
+           		PMMLModelBuilder<org.dmg.pmml.RegressionModel, org.apache.mahout.classifier.sgd.OnlineLogisticRegression> {
+           	public RegressionModel adaptMLModelToPMML(org.apache.mahout.classifier.sgd.OnlineLogisticRegression lrModel,
+           			org.dmg.pmml.RegressionModel pmmlModel) {
+           		Matrix matrix = lrModel.getBeta();
+           		int count = matrix.getNumNondefaultElements()[0];
+           		double[] weights = new double[count];
+           		for (int i = 0; i < count; i++)
+           			weights[i] = matrix.get(0, i);
+           		return PMMLAdapterCommonUtil.getRegressionTable(weights, 0, pmmlModel);
+           	}
+           }
+
 
 #### Convert Mahout model from PMML
 ##### Convert from PMML to Mahout Logistic Regression Model
@@ -149,5 +150,5 @@ public class MahoutLogisticRegressionToPMMLModel implements
                  mlModel.setBeta(0, i, nPredictors.get(i).getCoefficient());
                }
              }
-
-We ignore the conversion from PMML to Mahout Neural Network as it is similar to the conversion to Mahout Logistic Regression Model
+ 
+The conversion from PMML to Mahout Neural Network is similar to the conversion to Mahout Logistic Regression Model
