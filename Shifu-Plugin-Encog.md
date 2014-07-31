@@ -4,7 +4,7 @@
 
 * [Encog EG file format](#encog-eg-file-format)
 
-* [Encog NeuralNetwork conversion](#encog-neuralnetwork-conversion)
+* [PMML conversion](#pmml-conversion)
 
 
 ### Example of using Shifu-plugin-encog
@@ -69,7 +69,7 @@
  * The neural layers in Encog   ```NeuralNetwork```   class are listed in a reversed order. 
 
 
-###  Encog NeuralNetwork conversion
+###  PMML conversion
 ####  Convert from Encog NeuralNetwork model to PMML
            public class EncogNeuralNetworkToPMMLModel  implements ModelToPMMLBuilder<org.dmg.pmml.NeuralNetwork, org.encog.neural.networks.BasicNetwork> {
            	private FlatNetwork network;
