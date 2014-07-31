@@ -1,3 +1,84 @@
+### Example of Using Shifu-plugin-Spark
+#### Spark Logistic Regression Model
+##### Initialize Spark model and PMML model with stats and transformations.
+             protected void initModel() {
+                 pmml = PMMLUtils.loadPMML(initPmmlPath);
+                 // training
+                 JavaRDD<String> lines = new JavaSparkContext("local","SparkLRAdapter").textFile(inputData);
+                 ParsePoint parseFunc = new ParsePoint(targetFieldID,activeFieldIDs, ",");
+                 RDD<LabeledPoint> data = lines.map(parseFunc).rdd();
+                 mlModel = LogisticRegressionWithSGD.train(data, iterations,stepSize).clearThreshold();
+             }
+##### Adapt Spark model to PMML model 
+             protected void adaptToPMML() {
+               Model pmmlLR = pmml.getModels().get(0);
+               pmmlLR = new PMMLSparkLogisticRegressionModel().adaptMLModelToPMML(mlModel, (RegressionModel)pmmlLR);
+               pmml.getModels().set(0, pmmlLR);
+             }
+
+##### Validate the score calculated by PMML evaluator with the score calculated by Spark
+               private void evaluateInputs(SparkTestDataGenerator evalInput) {
+                 for (Map<FieldName, String> map : evalInput.getEvaluatorInput()) {
+                   ModelEvaluationContext context = new ModelEvaluationContext(null,evaluator);
+                   context.declareAll(map);
+                   Vector vector = new DenseVector(evalInput.normalizeData(context));
+                   Assert.assertEquals(getPMMLEvaluatorResult(map), mlModel.predict(vector), DELTA);
+               }
+             }
+
+##### More Evaluation Metrics
+* Prepare DataSet and calculate score
+
+            JavaRDD<Vector> evalVectors = lines.map(new ParseVector().cache();
+            List<Double> evalList = lrModel.predict(evalVectors).cache().collect();
+
+* Calculate Evaluation Metrics
+
+        JavaRDD<LabeledPoint> data = inputLines.map(new ParsePoint(targetID, activeFields));
+        RDD<Tuple2<Object, Object>> matrixInput = datas.map(new EvalMetricsCalculator(lrModel)).rdd();
+        BinaryClassificationMetrics bcMetrics = new BinaryClassificationMetrics(matrixInput);
+        RDD<Tuple2<Object,Object>> prCurve =bcMetrics.pr();
+        bcMetrics.areaUnderPR();
+        bcMetrics.areaUnderROC();
+
+   precision, recall, F-measure, precision-recall curve: `pr(),  precisionByThreshold(),recallByThreshold()..`
+
+   area under the curves (AUC) - `areaUnderPR()`
+
+    receiver operating characteristic (ROC) - `areaUnderROC(), roc()`
+
+
+
+#### More about Spark Logistic Regression Model
+##### Clear threshold (```mlModel.clearThreshold()```) 
+The threshold is 0.5 by default, to clear the threshold can change the function type from _classification_ to _regression_, that is, change the output from 0 or 1 to a score. 
+Refer to the source code in LogisticRegressionModel class
+```
+ private var threshold: Option[Double] = Some(0.5)
+
+  override protected def predictPoint(dataMatrix: Vector, weightMatrix: Vector,
+      intercept: Double) = {
+    val margin = weightMatrix.toBreeze.dot(dataMatrix.toBreeze) + intercept
+    val score = 1.0/ (1.0 + math.exp(-margin))
+    threshold match {
+      case Some(t) => if (score < t) 0.0 else 1.0
+      case None => score
+    }
+  }
+}
+```
+##### The method ```lrModel.weights()```returns the intercept followed by the weight list. 
+Refer to the code snippet
+```
+ val intercept = if (addIntercept) weightsWithIntercept(0) else 0.0
+    val weights =
+      if (addIntercept) {
+        Vectors.dense(weightsWithIntercept.toArray.slice(1, weightsWithIntercept.size))
+      } else {
+        weightsWithIntercept
+ }
+```
+
 ### Spark Overview
 
 [Spark Overview Presentation Slides](http://www.slideshare.net/LisaHua/spark-overview-37479609)
@@ -58,52 +139,4 @@
 
 **Notice that the train errors are printed out via log for the the last 10 iterations only. **
 
-5. Calculate Evaluation Score
-
- Prepare DataSet and calculate score
-
-            JavaRDD<Vector> evalVectors = lines.map(new ParseVector().cache();
-            List<Double> evalList = lrModel.predict(evalVectors).cache().collect();
-
- Calculate Evaluation Metrics
-
-            val scoreAndLabels = test.map { point => val score = model.predict(point.features)(score, point.label)}
-            // Get evaluation metrics.
-            val metrics = new BinaryClassificationMetrics(scoreAndLabels)
-            val auROC = metrics.areaUnderROC()
-
-   precision, recall, F-measure, precision-recall curve 
- `pr(),  precisionByThreshold(),recallByThreshold()..`
-
-   area under the curves (AUC) - `areaUnderPR()`
-
-    receiver operating characteristic (ROC) - `areaUnderROC(), roc()`
-
-### Notice
- 1.Clear threshold (```mlModel.clearThreshold()```) to change the function type from classification to regression. Refer to the source code in LogisticRegressionModel class
-
-```
- private var threshold: Option[Double] = Some(0.5)
-
-  override protected def predictPoint(dataMatrix: Vector, weightMatrix: Vector,
-      intercept: Double) = {
-    val margin = weightMatrix.toBreeze.dot(dataMatrix.toBreeze) + intercept
-    val score = 1.0/ (1.0 + math.exp(-margin))
-    threshold match {
-      case Some(t) => if (score < t) 0.0 else 1.0
-      case None => score
-    }
-  }
-}
-```
-2.The method ```lrModel.weights()```returns the intercept followed by the weight list. Refer to the code snippet
-
-```
- val intercept = if (addIntercept) weightsWithIntercept(0) else 0.0
-    val weights =
-      if (addIntercept) {
-        Vectors.dense(weightsWithIntercept.toArray.slice(1, weightsWithIntercept.size))
-      } else {
-        weightsWithIntercept
- }
-```
+5. 
