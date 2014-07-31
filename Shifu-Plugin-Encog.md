@@ -58,7 +58,7 @@
   By default, Encog models are stored in the format of EG file. **Depending on different Encog neural network structure, some  changes are needed** to load the EG file using ```PersistBasicNetwork```:
 
   * Remove the first line: e.g.,   ```encog,BasicNetwork,java,3.1.0,1,1328887171549```
-  * If the length of the weight list is less than 2048, Encog will write it to multiple lines, we should append multiple lines of weights into one line and remove some fields: e.g. ```weights=##0    ##double#3511  ..##end``` should be changed to ```weights=   -0.7086695506,....``` 
+  * If there are more than 2048 weights in the neural network model, Encog will write it to multiple lines, we should append multiple lines of weights into one line and remove some fields: e.g. ```weights=##0    ##double#3511  ..##end``` should be changed to ```weights=   -0.7086695506,....``` 
 
 #### [BasicNetwork EG file](http://www.heatonresearch.com/wiki/BasicNetwork_EG_File) and [Feedforward Structure](http://www.heatonresearch.com/wiki/Weight#Feedforward_Structure)
 
@@ -100,8 +100,7 @@
 
 ####  Convert from PMML to Encog NeuralNetwork model
          
-           public class EncogNeuralNetworkFromPMML implements
-           		PMMLToModel<BasicNetwork, NeuralNetwork> {
+           public class EncogNeuralNetworkFromPMML implements PMMLToModel<BasicNetwork, NeuralNetwork> {
            	BasicNetwork mlModel = new BasicNetwork();
            	private NeuralNetwork pmmlModel;
            	private List<HashMap<String, Integer>> neuronMap = new ArrayList<HashMap<String, Integer>>();
@@ -138,11 +137,7 @@
            				// add to nameLocMap
            				nameLocMap.put(neuron.getId(), nID);
            				for (Connection con : neuron.getConnections()) {
-           					if (!prevNameLocMap.containsKey(con.getFrom()))
-           						System.out.println(con.getFrom());
-           					mlModel.setWeight(layerID,
-           							prevNameLocMap.get(con.getFrom()), nID,
-           							con.getWeight());
+           					mlModel.setWeight(layerID, prevNameLocMap.get(con.getFrom()), nID, con.getWeight());
            				}
            			}// end of each neuron
            			nameLocMap.put("bias", neuronNum);
