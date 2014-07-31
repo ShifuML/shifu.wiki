@@ -5,8 +5,6 @@ Table of Content
 [2. PMML Logistic Regression Model](#2-pmml-logistic-regression-model)
 
  [Discussion of PMML model function Name](#pmml-model-function-name)
- 
- [PMML-plugin Presentation](#pmml-plugin-presentation)
 
 ### 1. [PMML Neural Network Model](http://www.dmg.org/v4-2-1/NeuralNetwork.html#xsdElement_NeuralNetwork) 
                             
@@ -168,9 +166,3 @@ Here is an example for using NeuralNetwork Evaluator
                        }
                    }
                }
-
-
-### PMML-plugin Presentation
-[Shifu-plugin Presentation Slides](http://www.slideshare.net/LisaHua/shifu-plugintrainer-andpmmladapter)
-
-It describes how the logistic regression model and neural network model is trained in Shifu-plugin-*, and how they are converted to PMML, and vice versa.
