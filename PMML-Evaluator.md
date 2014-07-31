@@ -1,11 +1,8 @@
 ### Table of Content
 
 * [Example of using PMML Evaluator](#example-of-using-pmml-evaluator)
-
 * [Discussion of the functionName attribute for PMML model](#discussion-of-the-functionname-attribute-for-pmml-model)
-
 * [The name of Mining Fields and Local Transformation Derived Fields](#the-name-of-mining-fields-and-local-transformation-derived-fields)
-
 * [Normalize data](#normalize-data)
 
 
