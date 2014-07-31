@@ -1,9 +1,7 @@
 ### Table of Content
 
 * [Example of using Shifu-plugin-Mahout](#example-of-using-shifu-plugin-mahout)
-
 * [More about Mahout Model](#more-about-mahout-model)
-
 * [PMML Conversion](#pmml-conversion)
 
 ### Example of using Shifu-plugin-Mahout
