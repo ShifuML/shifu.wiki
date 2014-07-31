@@ -1,11 +1,76 @@
 ### Table of Content
 
+[Example of using PMML Evaluator](#example-of-using-pmml-evaluator)
+
+[Discussion of the functionName attribute for PMML model](#discussion-of-the-functionname-attribute-for-pmml-model)
+
 [The name of Mining Fields and Local Transformation Derived Fields](the-name-of-mining-fields-and-local-transformation-derived-fields)
 
 [Normalize data](normalize-data)
 
-[Discussion of the functionName attribute for PMML model](#discussion-of-the-functionname-attribute-for-pmml-model)
 
+#### Example of using PMML Evaluator
+
+Here is an example for using NeuralNetwork Evaluator
+```
+           public void testEvaluator() {
+                   PMML pmml = PMMLUtil.loadPMML(PMMLFILEPATH);
+                   NeuralNetworkEvaluator evaluator = new NeuralNetworkEvaluator(pmml);
+                   List<Map<FieldName, String>> input = CsvUtil.load(EVALUATIONDATASET);
+                   for (Map<FieldName, String> maps : input) {
+                       switch (evaluator.getModel().getFunctionName()) {
+                           case REGRESSION:
+                               Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);
+                               for (Double value : regressionTerm.values())
+                                   System.out.println(value * 1000);
+                               break;
+                           case CLASSIFICATION:
+                               Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);
+                               for (ClassificationMap<String> cMap : classificationTerm.values())
+                                   for (Map.Entry<String, Double> entry : cMap.entrySet())
+                                       System.out.println(entry.getValue() * 1000);
+                       }
+                   }
+               }
+```
+#### Discussion of the functionName attribute for PMML model
+
+The difference of setting the functionName attribute to ```classification``` and ```regression```
+
+||regression|classificaton|notes|
+|-----|------|--------|------|
+|Specify function name|```<NeuralNetwork modelName="demoModel" functionName="regression">```|```<NeuralNetwork modelName="demoModel" functionName="classification">```|
+|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/><NormDiscrete field="diagnosis_transformed" value="B"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
+|PMML evaluator|``` Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);```|```  Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);```|
+                
+ * Example: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
+
+                   <NeuralOutputs numberOfOutputs="1">
+                       <NeuralOutput outputNeuron="2,0">
+                           <DerivedField optype="continuous" dataType="double">
+                               <FieldRef field="diagnosis"/>
+                           </DerivedField>
+                       </NeuralOutput>
+                   </NeuralOutputs>
+    
+ * Example: classification ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
+
+           <NeuralOutputs numberOfOutputs="2">
+            <NeuralOutput outputNeuron="2,0">
+                <DerivedField optype="continuous" dataType="double">
+                    <NormDiscrete field="diagnosis_transformed" value="M"/>
+                </DerivedField>
+            </NeuralOutput>
+            <NeuralOutput outputNeuron="2,1">
+                <DerivedField optype="continuous" dataType="double">
+                    <NormDiscrete field="diagnosis_transformed" value="B"/>
+                </DerivedField>
+            </NeuralOutput>
+           </NeuralOutputs>
+
+Notes: 
+* The computed activation of the output neurons is compared with the normalized values of the corresponding target fields;The difference between the neuron's activation and the normalized target field determines the prediction error. 
+* For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
 
 
 #### The name of Mining Fields and Local Transformation Derived Fields
@@ -67,63 +132,3 @@ Sample code in SparkTestDataGenerator
 	}
 ```
 
-#### Discussion of the functionName attribute for PMML model
-
-The difference of setting it to ```classification``` and ```regression```
-
-||regression|classificaton|notes|
-|-----|------|--------|------|
-|Specify function name|```<NeuralNetwork modelName="demoModel" functionName="regression">```|```<NeuralNetwork modelName="demoModel" functionName="classification">```|
-|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/><NormDiscrete field="diagnosis_transformed" value="B"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
-|PMML evaluator|``` Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);```|```  Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);```|
-                
- * Example: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
-
-                   <NeuralOutputs numberOfOutputs="1">
-                       <NeuralOutput outputNeuron="2,0">
-                           <DerivedField optype="continuous" dataType="double">
-                               <FieldRef field="diagnosis"/>
-                           </DerivedField>
-                       </NeuralOutput>
-                   </NeuralOutputs>
-    
- * Example: classification ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
-
-           <NeuralOutputs numberOfOutputs="2">
-            <NeuralOutput outputNeuron="2,0">
-                <DerivedField optype="continuous" dataType="double">
-                    <NormDiscrete field="diagnosis_transformed" value="M"/>
-                </DerivedField>
-            </NeuralOutput>
-            <NeuralOutput outputNeuron="2,1">
-                <DerivedField optype="continuous" dataType="double">
-                    <NormDiscrete field="diagnosis_transformed" value="B"/>
-                </DerivedField>
-            </NeuralOutput>
-           </NeuralOutputs>
-
-Notes: 
-* The computed activation of the output neurons is compared with the normalized values of the corresponding target fields;The difference between the neuron's activation and the normalized target field determines the prediction error. 
-* For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
-
-Here is an example for using NeuralNetwork Evaluator
-
-           public void testEvaluator() throws Exception {
-                   PMML pmml = PMMLUtil.loadPMML(PMMLFILEPATH);
-                   NeuralNetworkEvaluator evaluator = new NeuralNetworkEvaluator(pmml);
-                   List<Map<FieldName, String>> input = CsvUtil.load(EVALUATIONDATASET);
-                   for (Map<FieldName, String> maps : input) {
-                       switch (evaluator.getModel().getFunctionName()) {
-                           case REGRESSION:
-                               Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);
-                               for (Double value : regressionTerm.values())
-                                   System.out.println(value * 1000);
-                               break;
-                           case CLASSIFICATION:
-                               Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);
-                               for (ClassificationMap<String> cMap : classificationTerm.values())
-                                   for (Map.Entry<String, Double> entry : cMap.entrySet())
-                                       System.out.println(entry.getValue() * 1000);
-                       }
-                   }
-               }
