@@ -38,10 +38,10 @@ The difference of setting the functionName attribute to ```classification``` and
 ||regression|classificaton|notes|
 |-----|------|--------|------|
 |Specify function name|```<NeuralNetwork modelName="demoModel" functionName="regression">```|```<NeuralNetwork modelName="demoModel" functionName="classification">```|
-|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
+|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/>```|Neural network models often split categorical and ordinal fields into multiple dummy fields. This kind of normalization is supported in PMML by the element NormDiscrete.|
 |PMML evaluator|``` Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);```|```  Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);```|
                 
- * Example: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
+ * Example1: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
 
                    <NeuralOutputs numberOfOutputs="1">
                        <NeuralOutput outputNeuron="2,0">
@@ -51,10 +51,25 @@ The difference of setting the functionName attribute to ```classification``` and
                        </NeuralOutput>
                    </NeuralOutputs>
     
- * Example: classification
- ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
+ * Example2: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
 
-Here is an example that uses classification function: [Iris PMML](http://www.dmg.org/pmml_examples/KNIME_PMML_4.1_Examples/single_iris_mlp.xml)
+```
+ <NeuralOutputs numberOfOutputs="1">
+      <NeuralOutput outputNeuron="13">
+        <DerivedField optype="continuous" dataType="double">
+          <NormContinuous field="amount of claims">
+            <LinearNorm orig="0" norm="0.1"/>
+            <LinearNorm orig="1291.68" norm="0.5"/>
+            <LinearNorm orig="5327.26" norm="0.9"/>
+          </NormContinuous>
+        </DerivedField>
+      </NeuralOutput>
+    </NeuralOutputs>
+```
+
+ * Example3: classification  ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
+
+    Here is an example that uses classification function: [Iris PMML](http://www.dmg.org/pmml_examples/KNIME_PMML_4.1_Examples/single_iris_mlp.xml)
            
            <NeuralLayer>
            	<Neuron id="2,0" bias="36.829174221809204">
@@ -82,11 +97,10 @@ Here is an example that uses classification function: [Iris PMML](http://www.dmg
            </NeuralOutputs>
 
 Notes: 
+* Neural network models often split categorical and ordinal fields into multiple dummy fields. This kind of normalization is supported in PMML by the element NormDiscrete.
+* The id of ```outputNeuron``` decides the score of the neuron output, while the value attribute of the ```NormDiscrete``` decides the item name in the ```ClassificationMap<String>```. 
 * The computed activation of the output neurons is compared with the normalized values of the corresponding target fields;The difference between the neuron's activation and the normalized target field determines the prediction error. 
 * For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
-* The score of the neuron output is decided by the id of outputNeuron, while the value of the NormDiscrete decides the item name in the ```ClassificationMap<String>```. 
-
-
 
 #### The name of Mining Fields and Local Transformation Derived Fields
 1. PMML Evaluator will first check whether the field is an input field, if the field is an input, it will return the value directly. 
