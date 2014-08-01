@@ -127,6 +127,15 @@ class ExpressionUtil {
 	}
 }
 ```
+The implementation of generating neuron inputs based on both local transformation and mining schema haven't been finished. 
+
+1. For each mining field that is ```supplementary``` in ```usageType```, ignore it.
+2. If the field is not used by any of the local transformations, create a neuron input using the name of the mining field.
+3. If the field is used by a local transformation, creates a neuron input with ```FieldRef``` of transformed field's name, followed by the field order of the mining schema. (Q: What if there are more than one mining fields that use in one local transformation, and what if there are more than one local transformations that use a single mining field?)
+
+
+
+
 #### Normalize data
 * Example of normalizing data in SparkLogisticRegressionToPMMLTest
  
