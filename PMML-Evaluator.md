@@ -103,6 +103,9 @@ Notes:
 * For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
 
 #### The name of Mining Fields and Local Transformation Derived Fields
+
+Please check [scope of field for PMML](http://www.dmg.org/v4-2-1/FieldScope.html).
+
 1. PMML Evaluator will first check whether the field is an input field, if the field is an input, it will return the value directly. 
 2. If the field is not an input field, it will check the local derived fields in local transformation and returns the value after the transforamtion, that is, the normalized data.
 
