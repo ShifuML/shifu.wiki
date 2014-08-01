@@ -34,10 +34,11 @@ Here is an example for using NeuralNetwork Evaluator
 
 The difference of setting the functionName attribute to ```classification``` and ```regression```
 
+
 ||regression|classificaton|notes|
 |-----|------|--------|------|
 |Specify function name|```<NeuralNetwork modelName="demoModel" functionName="regression">```|```<NeuralNetwork modelName="demoModel" functionName="classification">```|
-|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/><NormDiscrete field="diagnosis_transformed" value="B"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
+|Output expression|```<FieldRef field="diagnosis_transformed"/>```|```  <NormDiscrete field="diagnosis_transformed" value="M"/>```|The set of NormDiscrete instances refers to a certain input field that defines a function which maps a single input field to a set of normalized fields.|
 |PMML evaluator|``` Map<FieldName, Double> regressionTerm = (Map<FieldName, Double>) evaluator.evaluate(maps);```|```  Map<FieldName, ClassificationMap<String>> classificationTerm = (Map<FieldName, ClassificationMap<String>>) evaluator.evaluate(maps);```|
                 
  * Example: regression  ``` <NeuralNetwork modelName="demoModel" functionName="regression">```
@@ -50,24 +51,41 @@ The difference of setting the functionName attribute to ```classification``` and
                        </NeuralOutput>
                    </NeuralOutputs>
     
- * Example: classification ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
+ * Example: classification
+ ``` <NeuralNetwork modelName="demoModel" functionName="classification">```
 
+Here is an example that uses classification function: [Iris PMML](http://www.dmg.org/pmml_examples/KNIME_PMML_4.1_Examples/single_iris_mlp.xml)
+           
+           <NeuralLayer>
+           	<Neuron id="2,0" bias="36.829174221809204">
+           		<Con from="1,0" weight="-15.428606782109018" />
+           		<Con from="1,1" weight="-58.68586577113855" />
+           		<Con from="1,2" weight="-4.533681748641222" />
+           	</Neuron>
+           	<Neuron id="2,1" bias="-3.832065207474468">
+           		<Con from="1,0" weight="4.803555297576479" />
+           		<Con from="1,1" weight="4.858790438015236" />
+           		<Con from="1,2" weight="-12.562463287384077" />
+           	</Neuron>
+           </NeuralLayer>
            <NeuralOutputs numberOfOutputs="2">
-            <NeuralOutput outputNeuron="2,0">
-                <DerivedField optype="continuous" dataType="double">
-                    <NormDiscrete field="diagnosis_transformed" value="M"/>
-                </DerivedField>
-            </NeuralOutput>
-            <NeuralOutput outputNeuron="2,1">
-                <DerivedField optype="continuous" dataType="double">
-                    <NormDiscrete field="diagnosis_transformed" value="B"/>
-                </DerivedField>
-            </NeuralOutput>
+           	<NeuralOutput outputNeuron="2,0">
+           		<DerivedField optype="categorical" dataType="string">
+           			<NormDiscrete field="class" value="Iris-setosa" />
+           		</DerivedField>
+           	</NeuralOutput>
+           	<NeuralOutput outputNeuron="2,1">
+           		<DerivedField optype="categorical" dataType="string">
+           			<NormDiscrete field="class" value="Iris-versicolor" />
+           		</DerivedField>
+           	</NeuralOutput>
            </NeuralOutputs>
 
 Notes: 
 * The computed activation of the output neurons is compared with the normalized values of the corresponding target fields;The difference between the neuron's activation and the normalized target field determines the prediction error. 
 * For scoring the normalization for the target field is used to denormalize the predicted value in the output neuron. Therefore, each instance of Neuron which represent an output neuron, is additionally connected to a normalized field. 
+* The score of the neuron output is decided by the id of outputNeuron, while the value of the NormDiscrete decides the item name in the ```ClassificationMap<String>```. 
+
 
 
 #### The name of Mining Fields and Local Transformation Derived Fields
@@ -128,4 +146,3 @@ Sample code in SparkTestDataGenerator
 		return result;
 	}
 ```
-
