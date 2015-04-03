@@ -10,4 +10,4 @@
 
 6. [Continuous Model Training](Shifu 0.2.5 - Continuous Model Training)
 
-7. [Training Improvement](Shifu 0.2.5 - Training Improvement)
+7. [Training Step Improvement](Shifu 0.2.5 - Training Step Improvement)
