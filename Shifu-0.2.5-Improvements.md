@@ -8,4 +8,6 @@
 
 5. [Support Same Column Name](Shifu 0.2.5 - Support Same Column Name)
 
-6. [Support Same Column Name](Shifu 0.2.5 - Support Same Column Name)
+6. [Continuous Model Training](Shifu 0.2.5 - Continuous Model Training)
+
+7. [Training Improvement](Shifu 0.2.5 - Training Improvement)
