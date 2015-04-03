@@ -4,4 +4,4 @@
 
 1. [Work Flow Change](Shifu 0.2.4 - Work Flow Change)
 
-1. [Work Flow Change](Shifu 0.2.4 - Work Flow Change)1. 
+1. [Work Flow Change](Shifu 0.2.4 - Work Flow Change)
