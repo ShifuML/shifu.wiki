@@ -13,3 +13,5 @@
 7. [Training Step Improvement](Shifu 0.2.5 - Training Step Improvement)
 
 8. [Upgrade Guagua to 0.6.1](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
+
+9. [0 Hidden Layer Support in Trai](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
