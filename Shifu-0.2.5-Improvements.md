@@ -15,3 +15,5 @@
 8. [Upgrade Guagua to 0.6.1](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
 
 9. [Stats Step Scalability Improvement](Shifu 0.2.5 - Stats Step Scalability Improvement)
+
+10. [Eval Step Scalability Improvement](Shifu 0.2.5 - Eval Step Scalability Improvement)
