@@ -2,6 +2,6 @@
 
 1. [Support Missing Value As a Bin](Shifu 0.2.5 - Support Missing Value As a Bin)
 
-1. [Work Flow Change](Shifu 0.2.4 - Work Flow Change)
+1. [WoE Transform](Shifu 0.2.5 - WoE Transform)
 
 1. [Work Flow Change](Shifu 0.2.4 - Work Flow Change)
