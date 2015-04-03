@@ -4,4 +4,4 @@
 
 3. [WoE Transform](Shifu 0.2.5 - WoE Transform)
 
-4. [Deprecate 'hadoopJobParallel' in 'shifuconfig'](Shifu 0.2.5 - Deprecate 'hadoopJobParallel' in 'shifuconfig')
+4. [Deprecate 'hadoopJobParallel' in 'shifuconfig'](Shifu 0.2.5 - Deprecate hadoopJobParallel in shifuconfig)
