@@ -6,3 +6,6 @@ Before 0.2.5, in each worker, local model will be trained once and accumulate gr
 
 ### 'isCrossOver' Parameter
 Before 0.2.5, training step in each worker, data is split into training set and cross validation set. All iterations, the two sets are all the same. With 'isCrossOver' set to true, each iteration, data will be exchanged in the two sets to avoid model overfitting. By default 'isCrossOver' is false. 
+
+### 0 Hidden Layer Support in Distributed NN Training
+With 0 Hidden Layer Support, it is logistic regression for NN model.User can set paramter to train#parameters:NumHiddenNodes to '[]' and 'ActivationFunc' to '[]'. 0 layer model is very fast in Shifu training. Which means in Shifu NN we support NN and LR two algorithms.
