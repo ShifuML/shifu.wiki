@@ -14,4 +14,4 @@
 
 8. [Upgrade Guagua to 0.6.1](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
 
-9. [0 Hidden Layer Support in Trai](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
+9. [Stats Step Scalability Improvement](Shifu 0.2.5 - Stats Step Scalability Improvement)
