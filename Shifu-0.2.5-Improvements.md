@@ -12,7 +12,7 @@
 
 7. [Training Step Improvement](Shifu 0.2.5 - Training Step Improvement)
 
-8. [Upgrade Guagua to Latest Version](Shifu 0.2.5 - Upgrade Guagua to 0.6.1)
+8. [Upgrade Guagua to Latest Version](Shifu 0.2.5 - Upgrade Guagua to Latest Version)
 
 9. [Stats Step Scalability Improvement](Shifu 0.2.5 - Stats Step Scalability Improvement)
 
