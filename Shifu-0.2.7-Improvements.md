@@ -2,4 +2,14 @@
 
 2. [Binning Improvement](Shifu 0.2.7 - Binning Improvement)
 
+3. [Stats Step Improvement](Shifu 0.2.7 - Stats Step Improvement)
+
+4. [Norm Step Improvement](Shifu 0.2.7 - Norm Step Improvement)
+
+5. [Train Step Improvement](Shifu 0.2.7 - Train Step Improvement)
+
+6. [LR Algorithm Improvement](Shifu 0.2.7 - LR Algorithm Improvement)
+
+7. [Multiple-classes NN Algorithm Improvement](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement)
+
 
