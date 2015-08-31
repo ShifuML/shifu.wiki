@@ -12,6 +12,6 @@
 
 7. [LR Algorithm Improvement](Shifu 0.2.7 - LR Algorithm Improvement)
 
-8. [Multiple-classes NN Algorithm Improvement](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement (Experimental))
+8. [Multiple-classes NN Algorithm Improvement (Experimental)](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement (Experimental))
 
 
