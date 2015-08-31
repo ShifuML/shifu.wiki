@@ -10,7 +10,7 @@
 
 6. [Variable Selection Step Improvement](Shifu 0.2.7 - Variable Selection Step Improvement)
 
-7. [LR Algorithm Improvement](Shifu 0.2.7 - LR Algorithm Improvement)
+7. [Distributed LR Algorithm Improvement (Experimental)](Shifu 0.2.7 - Distributed LR Algorithm Improvement (Experimental))
 
 8. [Multiple-classes NN Algorithm Improvement (Experimental)](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement (Experimental))
 
