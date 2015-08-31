@@ -8,8 +8,10 @@
 
 5. [Train Step Improvement](Shifu 0.2.7 - Train Step Improvement)
 
-6. [LR Algorithm Improvement](Shifu 0.2.7 - LR Algorithm Improvement)
+6. [Variable Selection Step Improvement](Shifu 0.2.7 - Variable Selection Step Improvement)
 
-7. [Multiple-classes NN Algorithm Improvement](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement)
+7. [LR Algorithm Improvement](Shifu 0.2.7 - LR Algorithm Improvement)
+
+8. [Multiple-classes NN Algorithm Improvement](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement)
 
 
