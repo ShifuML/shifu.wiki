@@ -6,10 +6,9 @@
    https://github.com/ShifuML/shifu/issues/159
 
 3. Tune Parameter for Training
-   Tune some parameters according to Hadoop 2.0 (some configurations are not used in Hadoop 2.0 like mapred.map.java.opts)
+   Tune some parameters according to Hadoop 2.0 (some configurations are not used in Hadoop 2.0 like mapred.map.java.opts). https://github.com/ShifuML/shifu/issues/166
 
 4. Add regularization for NN (Experimental)
    Should be tested more in Shifu 0.2.8
    https://github.com/ShifuML/shifu/issues/66
-
 
