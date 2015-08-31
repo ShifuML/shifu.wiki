@@ -5,3 +5,5 @@
 3. [Shifu 0.2.5 Improvements](Shifu 0.2.5 Improvements)
 
 4. [Shifu 0.2.6 Improvements](Shifu 0.2.6 Improvements)
+
+5. [Shifu 0.2.7 Improvements](Shifu 0.2.7 Improvements)
