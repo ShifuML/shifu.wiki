@@ -14,4 +14,6 @@
 
 8. [Multiple-classes NN Algorithm Improvement (Experimental)](Shifu 0.2.7 - Multiple-classes NN Algorithm Improvement (Experimental))
 
+9. [Pig on Tez Support](Shifu 0.2.7 - Pig on Tez Support)
+
 
