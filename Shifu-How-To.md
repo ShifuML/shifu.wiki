@@ -1,4 +1,4 @@
-0. How to install Shifu?
+##### 0. How to install Shifu?
     a) go to https://github.com/ShifuML/shifu/releases and find the latest release version to download
 1. Commands to run Shifu.
 2. File location and Shifu runmode.
