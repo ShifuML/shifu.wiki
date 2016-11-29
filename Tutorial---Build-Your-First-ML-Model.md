@@ -24,6 +24,8 @@ TODO (Add Shifu Pipeline Image)
 
 ## How to Run Shifu Pipeline
 
+Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu runtime. All logics are in bash ${SHIFU_HOME}/bin/shifu
+
 * `shifu new <dataset name>`
 
     This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
@@ -57,7 +59,10 @@ TODO (Add Shifu Pipeline Image)
           },
           ...
        ```
-
+       
+       * basic::name is the name of your data set and is the same as data set folder
+       * basic::runModel can be 'local' or 'mapred'/'dist', by default is local which means run jobs on local machine; 'mapred'/'dist' means jobs are running in Hadoop platform
+       * 
     2. columns/categorical.column.names: Empty file which specifies categorical columns
     3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
     4. columns/forceremove.column.names: Empty file which specifies columns which will be forced to remove in model training
