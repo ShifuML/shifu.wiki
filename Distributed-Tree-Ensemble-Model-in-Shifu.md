@@ -21,35 +21,50 @@
 
 ## Configuration parameters of Tree Model in Shifu
 
+Parameters related to tree ensemble models are showed in below:
+
 ```json
   "train" : {
-    "baggingNum" : 5,                   # number of bagging jobs
-    "baggingWithReplacement" : true,    # if sampling with replacement, in GBT, this is disabled why in RF, this is enabled by default
-    "baggingSampleRate" : 1,
-    "validSetRate" : 0.2,
-    "numTrainEpochs" : 1000,
-    "epochsPerIteration" : 1,
-    "trainOnDisk" : false,
-    "isContinuous" : false,
-    "workerThreadCount" : 4,
-    "algorithm" : "GBT",
+    "baggingNum" : 5,                   // number of bagging jobs
+    "baggingWithReplacement" : true,    // if sampling with replacement, in GBT, this is disabled why in RF, this is enabled by default
+    "baggingSampleRate" : 1,            // sample rate, by default is 1
+    "validSetRate" : 0.2,               // 0.2 are used for training, others are for training, if 0 means all data for training
+    "numTrainEpochs" : 20000,           // better to set a very big value to make job not stopped by max iterations, just by trees are finished. 
+    "isContinuous" : false,             // if continuous model training on current model, only GBT is supported, RF is not
+    "workerThreadCount" : 4,            // # of threads in worker are used to do node statistics in parallel, better in 4-8
+    "algorithm" : "GBT",                // GBT or RF
     "params" : {
-        "TreeNum":500,
-        "FeatureSubsetStrategy": "ALL",
-        "MaxDepth": 7,
-        "Impurity":"variance",
-        "LearningRate": 0.1,
-        "MinInstancesPerNode": 1,
-        "MinInfoGain": 0.0,
-        "Loss": "squared"
+        "TreeNum":500,                  // # of trees in GBT or RF 
+        "FeatureSubsetStrategy": "ONETHIRD", // feature sampling in each node split, 'ALL', 'HALF', 'ONETHIRD', 'TWOTHIRDS' ...
+        "MaxDepth": 7,                  // max depth per each tree
+        "Impurity":"variance",          // variance for tree impurity improvement. For GBT, only variance, for RF, entropy, gini and variance are all supported.
+        "LearningRate": 0.05,            // learning rate per each tree in GBT
+        "MinInstancesPerNode": 5,        // in each leaf, how many instances at most
+        "MinInfoGain": 0.0,              // min info gain in each leaf
+        "Loss": "squared"                // squared error loss for GBT, others like 'absolute', 'log'
     },
-    ...
   },
 ```
 
 ## Model Format and Model Deployment
 
-TODO
+   Tree models like GBT and RF are all in binary format in Shifu which is useful to save model space. Please refer [tree models](https://github.com/zhangpengshan/shifu-tree-run-example/tree/master/tree-model-run-example/src/main/resources). To run it in production, it is easy and example can be found in [code](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/src/main/java/ml/shifu/tree/Main.java). Only shifu-*.jar and guagua-core-*.jar are the dependencies and you can run model prediction in production.
+
+   PMML model format for tree ensemble model is coming.
+
+## Model Performance and Model Training Run Time Performance
+
+### Model Performance
+
+Compared with our production models in H2O GBT, our model with 800 trees is a little better in recall which is 83.3% compared with 82.97%. With 5 bagging of GBT models, Shifu GBT reaches 85.3% best catch rate.
+
+### Model Run Time Performance
+
+80 million records and 630 features (100 categorical features), in Shifu, GBT of 500 trees with max depth 7 are trained in 8-10 hours in Shifu 0.9.0. With new improvements in Shifu 0.10.0 (currently in develop branch). Such run time are decreased to 2.7 -3.3.hours. About 3 time improvements which is pretty fast. At most 500 workers are tested well and fast in our shared Hadoop cluster.
+
+
+
+
 
 
   
