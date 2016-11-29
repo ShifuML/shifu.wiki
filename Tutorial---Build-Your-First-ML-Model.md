@@ -28,6 +28,7 @@ TODO (Add Shifu Pipeline Image)
 
     This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
     1. ModelConfig.json: Some input and model pipeline configurations and which will be discussed more later.
+       
        ```json
          "basic" : {
             "name" : "turorial",
@@ -56,6 +57,7 @@ TODO (Add Shifu Pipeline Image)
           },
           ...
        ```
+
     2. columns/categorical.column.names: Empty file which specifies categorical columns
     3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
     4. columns/forceremove.column.names: Empty file which specifies columns which will be forced to remove in model training
