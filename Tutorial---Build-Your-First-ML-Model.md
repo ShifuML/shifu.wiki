@@ -215,26 +215,36 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
      Evaluation step is to evaluate models you just trained. If multiple models are found in models folder. all will be evaluated and 'mean' model score is used to do final performance report.
 
+     ```json
       "evals" : [ {
-    "name" : "Eval1",
-    "dataSet" : {
-      "source" : "HDFS",
-      "dataPath" : "hdfs:/user/shifu/EvalSet1",
-      "validationDataPath" : null,
-      "dataDelimiter" : "|",
-      "headerPath" : "hdfs:/user/shifu/EvalSet1/.pig_header",
-      "headerDelimiter" : "|",
-      "filterExpressions" : "",
-      "weightColumnName" : "",
-      "targetColumnName" : "diagnosis",
-      "posTags" : [ "M" ],
-      "negTags" : [ "B" ],
-      "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
-      "metaColumnNameFile" : "columns/meta.column.names",
-      "categoricalColumnNameFile" : "columns/categorical.column.names"
-    },
-    "performanceBucketNum" : 10,
-    "performanceScoreSelector" : "mean",
-    "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
-  }
-   
+          "name" : "Eval1",
+          "dataSet" : {
+            "source" : "HDFS",
+            "dataPath" : "hdfs:/user/shifu/EvalSet1",
+            "validationDataPath" : null,
+            "dataDelimiter" : "|",
+            "headerPath" : "hdfs:/user/shifu/EvalSet1/.pig_header",
+            "headerDelimiter" : "|",
+            "filterExpressions" : "",
+            "weightColumnName" : "",
+            "targetColumnName" : "diagnosis",
+            "posTags" : [ "M" ],
+            "negTags" : [ "B" ],
+            "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
+            "metaColumnNameFile" : "columns/meta.column.names",
+            "categoricalColumnNameFile" : "columns/categorical.column.names"
+         },
+       "performanceBucketNum" : 10,
+       "performanceScoreSelector" : "mean",
+       "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
+     }
+     ```
+     
+     * Evaluation supports multiple evaluation data set setting.
+     * evals::dataSet: most time are the same as the ones in dataSet part
+     * evals::performanceBucketNum: Bucket number to check points in final report.
+     * evals::performanceScoreSelector: By default it is mean value for all bagging models.
+
+     Evaluation results can be found in console like AUC or Gain Chart, Precision-Recal chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance.
+ 
+     
