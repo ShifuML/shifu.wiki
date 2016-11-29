@@ -174,8 +174,35 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      * Bagging and validation are native supported with just a configuration
      * All distributed training are fault tolerance and tested well in busy shared cluster. Straggler issue is solved well to make sure training running smoothly in Hadoop cluster.
 
+     ```json
+        "train" : {
+           "baggingNum" : 5,
+           "baggingWithReplacement" : true,
+           "baggingSampleRate" : 1.0,
+           "validSetRate" : 0.2,
+           "numTrainEpochs" : 200,
+           "isContinuous" : false,
+           "workerThreadCount" : 4,
+           "algorithm" : "NN",
+           "params" : {
+              "NumHiddenLayers" : 1,
+              "ActivationFunc" : [ "tanh" ],
+              "NumHiddenNodes" : [ 50 ],
+              "RegularizedConstant" : 0.0,
+              "LearningRate" : 0.1,
+              "Propagation" : "R"
+            },
+        },
+     ```
 
-     
+     * train::
+     * train::
+     * train::
+     * train::
+     * train::
+     * train::
+     * train::
+     * train::
 
 * `shifu eval`
 
