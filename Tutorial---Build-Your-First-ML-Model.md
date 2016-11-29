@@ -213,4 +213,28 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
 * `shifu eval`
 
+     Evaluation step is to evaluate models you just trained. If multiple models are found in models folder. all will be evaluated and 'mean' model score is used to do final performance report.
+
+      "evals" : [ {
+    "name" : "Eval1",
+    "dataSet" : {
+      "source" : "HDFS",
+      "dataPath" : "hdfs:/user/shifu/EvalSet1",
+      "validationDataPath" : null,
+      "dataDelimiter" : "|",
+      "headerPath" : "hdfs:/user/shifu/EvalSet1/.pig_header",
+      "headerDelimiter" : "|",
+      "filterExpressions" : "",
+      "weightColumnName" : "",
+      "targetColumnName" : "diagnosis",
+      "posTags" : [ "M" ],
+      "negTags" : [ "B" ],
+      "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
+      "metaColumnNameFile" : "columns/meta.column.names",
+      "categoricalColumnNameFile" : "columns/categorical.column.names"
+    },
+    "performanceBucketNum" : 10,
+    "performanceScoreSelector" : "mean",
+    "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
+  }
    
