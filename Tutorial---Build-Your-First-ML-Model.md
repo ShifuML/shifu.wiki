@@ -27,12 +27,12 @@ TODO (Add Shifu Pipeline Image)
 * `shifu new <dataset name>`
 
     This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
-    1. ModelConfig.json
-    2. columns/categorical.column.names
-    3. columns/Eval1score.meta.column.names
-    4. columns/forceremove.column.names
-    5. columns/forceselect.column.names
-    6. columns/meta.column.names    
+    1. ModelConfig.json: Some input and model pipeline configurations and which will be discussed more later.
+    2. columns/categorical.column.names: Empty file which specifies categorical columns
+    3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
+    4. columns/forceremove.column.names: Empty file which specifies columns which will be forced to remove in model training
+    5. columns/forceselect.column.names: Empty file which specifies columns which will be forced to selected in model training
+    6. columns/meta.column.names: Empty file which specifies columns like ID column    
    
 * `cd <dataset name>;shifu init`
 
