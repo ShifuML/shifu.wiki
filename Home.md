@@ -15,7 +15,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 
 ## Documents
 * [Tutorial - Build Your First ML Model](Tutorial - Build Your First ML Model)
-* [Machine Learning Pipeline in Shifu] 
+* [Machine Learning Pipeline in Shifu](Machine Learning Pipeline in Shifu)
 * [Distributed Neural Network in Shifu]
 * [Distributed Tree Ensemble Model in Shifu](Distributed Tree Ensemble Model in Shifu)
 * [How to Tune a Good GBT Model]
