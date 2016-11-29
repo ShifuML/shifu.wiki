@@ -195,14 +195,21 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
         },
      ```
 
-     * train::
-     * train::
-     * train::
-     * train::
-     * train::
-     * train::
-     * train::
-     * train::
+     * train::baggingNum: How many models will be trained.
+     * train::baggingWithReplacement: If bagging is combined with replacement sampling like Random Forest.
+     * train::baggingSampleRate: How many training data will be used in training and validation, by default it is 1.
+     * train::validSetRate: How many data are for validation data, others are for training
+     * train::numTrainEpochs: How many iterations are used to train NN/LR models
+     * train::isContinuous: If existing models in models folder and such one is set to true, training will start from existing NN/LR/GBT models. Such feature is not supported in Random forest. 
+     * train::workerThreadCount: Data are distributed in each Hadoop task, in each task, how many threads are used to training model in parallel. This can accelerate training. By default it is 4. In a shared cluster better set to 4-8. Set it higher sometimes may have CPU issues in a shared cluster without set CPU isolation well.
+     * train::algorithm: 'NN', 'LR', 'GBT', 'RF' are supported so far in Shifu. For different algorithm, different train::params should be set well.
+     * train::params::NumHiddenLayers: How many hidden layers in Neural network
+     * train::params::ActivationFunc: Activation functions in each hidden laryer. 
+     * train::params::NumHiddenNodes: Hidden nodes in each layer.
+     * train::params::LearningRate: Learning rate for neural network building
+     * train::params::Propagation: 'R', 'Q', 'B' are supported well, here 'B' is BackPropagation, 'Q' is QuickPropagation. 'R' is ResilentPropagation. By default it is 'Q'. 
+
+     After training is finished, you can find models trained in local folder <data set>/models/. Which can be used in production or evaluation step.
 
 * `shifu eval`
 
