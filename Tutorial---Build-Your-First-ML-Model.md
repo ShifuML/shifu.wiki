@@ -3,9 +3,10 @@
 TODO (Add Shifu Pipeline Image)
 
 ## How to Install Shifu
+
 * Get latest Shifu build from [shifu download page](http://www.shifu.ml/project/download/).
 
-    Two hadoop version are supported, one is shifu-*-cdh-20.tar.gz which is for Hadoop version 1. The other one is shifu-*-hdp-yarn.tar.gz which is for Hadoop version 2 which is YARN platform  and tested well from Hadoop 2.2.x to Hadoop 2.7.x.
+    Two versions are supported, one is shifu-*-cdh-20.tar.gz which is for Hadoop version 1. The other one is shifu-*-hdp-yarn.tar.gz which is for Hadoop version 2 which is YARN platform  and tested well from Hadoop 2.2.x to Hadoop 2.7.x.
 
 * Or build new package by [source code] (https://github.com/ShifuML/shifu) (Use 'mvn clean install' after you download source code)
 
@@ -14,4 +15,27 @@ TODO (Add Shifu Pipeline Image)
     `SHIFU_HOME=<folder you unzip Shifu package>`
 
     `PATH=${SHIFU_HOME}/bin:$PATH`
-***
+
+* Validate Your Installation 
+
+    `shifu version`
+  
+   Shifu version and build messages will be displayed in console
+
+## How to Run Shifu Pipeline
+
+* `shifu new <dataset name>`
+   
+* `cd <dataset name>;shifu init`
+
+* `shifu stats`
+
+* `shifu norm`
+
+* `shifu varsel`
+
+* `shifu train`
+
+* `shifu eval`
+
+   
