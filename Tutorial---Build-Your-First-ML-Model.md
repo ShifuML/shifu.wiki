@@ -82,6 +82,8 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
    
 * `cd <dataset name>;shifu init`
 
+     All next steps should be run in 
+
 * `shifu stats`
 
 * `shifu norm`
