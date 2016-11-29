@@ -14,26 +14,25 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 
 ## Documents
 * [Tutorial - Build Your First ML Model](Tutorial - Build Your First ML Model)
-* [Machine Learning Pipeline in Shifu] (Machine Learning Pipeline in Shifu)
-* [User Guide] (User Guide)
-* [Distributed Neural Network in Shifu] (Distributed Neural Network in Shifu)
-* [Distributed Tree Ensemble Model in Shifu 0.9.X](DistributedTree Ensemble Model in Shifu 0.9.X)
+* [Machine Learning Pipeline in Shifu] 
+* [Distributed Neural Network in Shifu]
+* [Distributed Tree Ensemble Model in Shifu]
 * [How to Tune a Good GBT Model]
 * [Grid/Random Search Support in Shifu]
 * [Variable Selection in Shifu]
-9. [Variable Binning in Shifu]
-10.[Variable Transform in Shifu]
-11. [How to Set System Level Parameters to Accelerate Your Training] 
-12. [Shifu Best Practice]
-13. [Guagua Partial Complete]
-14. [Q&A]
-15. [Local Model in Shifu]
-16. [ModelConfig.json]
-17. [ColumnConfig.json]
-18. [Distributed Logistic Regression in Shifu]
-19. [Native Bagging Modeling Framework: How to run Bagging in Shifu]
-20. [Shifu How-To](Shifu How-To)
+*. [Variable Binning in Shifu]
+*.[Variable Transform in Shifu]
+*. [How to Set System Level Parameters to Accelerate Your Training] 
+*. [Shifu Best Practice]
+*. [Guagua Partial Complete]
+*. [Q&A]
+*. [Local Mode in Shifu]
+*. [ModelConfig.json]
+*. [ColumnConfig.json]
+*. [Distributed Logistic Regression in Shifu]
+*. [Native Bagging Modeling Framework: How to run Bagging in Shifu]
+*. [Shifu How-To](Shifu How-To)
 
-0. [Shifu 0.2.X](Shifu 0.2.X)
+*. [Shifu 0.2.X (old documents) ](Shifu 0.2.X)
 
  
