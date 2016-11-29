@@ -35,6 +35,6 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Native Bagging Modeling Framework: How to run Bagging in Shifu]
 * [Shifu How-To](Shifu How-To)
 
-*. [Shifu 0.2.X (old documents) ](Shifu 0.2.X)
+* [Shifu 0.2.X (old documents) ](Shifu 0.2.X)
 
  
