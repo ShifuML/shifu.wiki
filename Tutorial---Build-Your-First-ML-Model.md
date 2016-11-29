@@ -126,10 +126,56 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
            "normType" : "ZSCALE"
         },
      ```
-     * 
+     
+     * normalize::stdDevCutOff: stddev cut off for zscore, if abs value after zscore are still larger than this value, will be cut off to this value.
+     * normalize::sampleRate: samplining data for next step training.
+     * normalize::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
+     * normalize::normType: can be 'zscale'/'zscore', 'maxmin', 'woe'.
+
+     'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model stability very well.
+     
 * `shifu varsel`
 
+     After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
+     
+     TODO: KS IV 
+
+     ```json
+        "varSelect" : {
+           "forceEnable" : true,
+           "forceSelectColumnNameFile" : "columns/forceselect.column.names",
+           "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
+           "filterEnable" : true,
+           "filterNum" : 200,
+           "filterBy" : "KS",
+           "wrapperEnabled" : false,
+           "wrapperNum" : 50,
+           "wrapperRatio" : 0.05,
+           "wrapperBy" : "S",
+           "missingRateThreshold" : 0.98,
+           "filterBySE" : true,
+        },
+     ```
+    
+     * varSelect::forceEnable: If enable force remove and force selection features
+     * varSelect::filterEnable: If enable filter feature
+     * varSelect::filterNum: How many features are selected including force selected features if forceEnable is tree
+     * varSelect::filterBy: Sorted by KS or IV 
+     * varSelect::wrapperEnabled: If wrapper is enabled for feature selection, wrapper related feature selection will be discuss later expecially for sensitivity analysis.
+     * varSelect::missingRateThreshold: If missing rate over such threshold, such feature will be dropped.
+
+     After this step finished, check 'finalSelect' = true in ColumnConfig.json to check the features selected in further training.
+
 * `shifu train`
+    
+     One of Shifu's pros is that training in Shifu is very powerful:
+     
+     * Distributed Logistic Regression / Neural Network / Tree Ensemble training are supported if runMode is 'dist'
+     * Bagging and validation are native supported with just a configuration
+     * All distributed training are fault tolerance and tested well in busy shared cluster. Straggler issue is solved well to make sure training running smoothly in Hadoop cluster.
+
+
+     
 
 * `shifu eval`
 
