@@ -18,7 +18,7 @@ TODO (Add Shifu Pipeline Image)
 
 * Validate Your Installation 
 
-    `shifu version`
+   `shifu version`
   
    Shifu version and build messages will be displayed in console
 
@@ -29,7 +29,32 @@ TODO (Add Shifu Pipeline Image)
     This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
     1. ModelConfig.json: Some input and model pipeline configurations and which will be discussed more later.
        ```shell
-
+         "basic" : {
+            "name" : "turorial",
+            "author" : "pengzhang",
+            "description" : "Created at 2016-11-28 20:08:31",
+            "version" : "0.2.0",
+            "runMode" : "DIST",
+            "postTrainOn" : false,
+            "customPaths" : { }
+         },
+         "dataSet" : {
+            "source" : "HDFS",
+            "dataPath" : "hdfs:/user/pengzhang/DataSet1",
+            "validationDataPath" : null,
+            "dataDelimiter" : "|",
+            "headerPath" : "hdfs:/user/pengzhang/DataSet1/.pig_header",
+            "headerDelimiter" : "|",
+            "filterExpressions" : "",
+            "weightColumnName" : "",
+            "targetColumnName" : "diagnosis",
+            "posTags" : [ "M" ],
+            "negTags" : [ "B" ],
+            "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
+            "metaColumnNameFile" : "columns/meta.column.names",
+            "categoricalColumnNameFile" : "columns/categorical.column.names"
+          },
+          ...
        ```
     2. columns/categorical.column.names: Empty file which specifies categorical columns
     3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
