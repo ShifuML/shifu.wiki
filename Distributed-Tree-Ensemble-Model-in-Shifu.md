@@ -15,7 +15,31 @@
 
 ## Configuration parameters of Tree Model in Shifu
 
-TODO
+```json
+  "train" : {
+    "baggingNum" : 5,
+    "baggingWithReplacement" : true,
+    "baggingSampleRate" : 1,
+    "validSetRate" : 0.2,
+    "numTrainEpochs" : 1000,
+    "epochsPerIteration" : 1,
+    "trainOnDisk" : false,
+    "isContinuous" : false,
+    "workerThreadCount" : 4,
+    "algorithm" : "GBT",
+    "params" : {
+        "TreeNum":500,
+        "FeatureSubsetStrategy": "ALL",
+        "MaxDepth": 7,
+        "Impurity":"variance",
+        "LearningRate": 0.1,
+        "MinInstancesPerNode": 1,
+        "MinInfoGain": 0.0,
+        "Loss": "squared"
+    },
+    ...
+  },
+```
 
 ## Model Format and Model Deployment
 
