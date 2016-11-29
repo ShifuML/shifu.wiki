@@ -1,4 +1,4 @@
-Welcome to the shifu wiki!
+Welcome to the Shifu wiki!
 
 Shifu is an open-source, end-to-end machine learning and data mining framework built on top of Hadoop. Shifu is designed for data scientists, simplifying the life-cycle of building machine learning models. While originally built for fraud modeling, Shifu is generalized for many other modeling domains.
 
