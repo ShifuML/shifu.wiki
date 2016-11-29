@@ -26,7 +26,7 @@ TODO (Add Shifu Pipeline Image)
 
 * `shifu new <dataset name>`
 
-This command will create a new dataset folder for training, in the new folder, You can find a model configuration file called ModelConfig.json
+    This command will create a new dataset folder for training, in the new folder, You can find a model configuration file called ModelConfig.json
    
 * `cd <dataset name>;shifu init`
 
