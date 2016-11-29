@@ -1,6 +1,8 @@
 ## Pipeline in Shifu
 
-TODO (Add Shifu Pipeline Image)
+![Shifu Pipeline](https://github.com/ShifuML/shifu/blob/develop/images/wiki/pipline.png)
+
+This picture shows Shifu's whole pipeline and just do some json configurations, whole pipeline will be executed and later you can get your first ML model.
 
 ## How to Install Shifu
 
