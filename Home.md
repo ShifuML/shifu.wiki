@@ -8,6 +8,7 @@ Shifu provides a simple command-line interface for each step of the model buildi
 * Variable normalization
 * Distributed variable selection based on sensitivity analysis
 * Distributed neural network model training
+* Distributed tree ensemble model training
 * Post training analysis & model evaluation
 
 Shifu’s fast Hadoop-based, distributed neural network / logistic regression / gradient boosted trees training can reduce model training time from days to hours on TB data sets. Shifu integrates with Pig/MapReduce workflows on Hadoop, and Shifu-trained models can be integrated into production code with standard PMML format or native format with a simple Java API. Shifu leverages Hadoop, Pig, Akka, Encog and other open source projects.
