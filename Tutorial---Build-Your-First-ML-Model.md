@@ -78,16 +78,55 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
     3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
     4. columns/forceremove.column.names: Empty file which specifies columns which will be forced to remove in model training
     5. columns/forceselect.column.names: Empty file which specifies columns which will be forced to selected in model training
-    6. columns/meta.column.names: Empty file which specifies columns like ID column    
+    6. columns/meta.column.names: Empty file which specifies columns like ID column
+
+    Mostly in this part, user should config basic and dataSet path well, then in next steps all running are based on successful data paths and modes.    
    
 * `cd <dataset name>;shifu init`
 
-     All next steps should be run in 
+     All next steps from init should be run in <data set folder>, this design is to make sure your running in different data sets are doable. 
+
+     Init step will create another important file which is ColumnConfig.json near ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
+     
+     So far numerical or categorical columns must be specified by users in columns/categorical.column.names. This is very important to do the right column stats and transform. Please do make sure you configure categorical columns here well.
 
 * `shifu stats`
+   
+     Stats step is used to collect statistics like mean, stddev, ks and other info by using MapReduce/Pig/Spark jobs.
+
+     ```json
+           "stats" : {
+              "maxNumBin" : 10,
+              "binningMethod" : "EqualPositive",
+              "sampleRate" : 0.8,
+              "sampleNegOnly" : false,
+              "binningAlgorithm" : "SPDTI"
+           },
+     ```
+     
+     * stats::maxNumBin: how many bins (buckets) in each numerical columns will be computed. The more the better results but more computations. Better in 10-50. For categorical features
+     * stats::binningMethod: What kind of binning method: 'EqualPositive' in each bin the same positive number of records, others like 'EqualNegative', 'EqualTotal' and 'EqualInterval' ...
+     * stats::sampleRate: usually you can do sampling for stats to accelerate this steps
+     * stats::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
+     * stats::binningAlgorithm: By default it is 'SPDTI' which is histogram-based statistics. 
+
+     After stats running, you can find ColumnConfig.json updated in data set folder with mean, ks, binning and other stats info which can be used in next steps.
 
 * `shifu norm`
+     
+     For logistic regression or neural network models, training input data should be normalized like z-score normalization or maxmin normalization. Such normalization methods are both supported in this step.
+     
+     For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to cleaning data for further training.
 
+     ```json
+        "normalize" : {
+           "stdDevCutOff" : 4.0,
+           "sampleRate" : 1.0,
+           "sampleNegOnly" : false,
+           "normType" : "ZSCALE"
+        },
+     ```
+     * 
 * `shifu varsel`
 
 * `shifu train`
