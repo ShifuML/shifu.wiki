@@ -11,7 +11,7 @@
 
 ## Introduction of tree ensemble implementation in Shifu
 
-TODO
+![Iteration of Tree Ensemble Model Building](https://github.com/ShifuML/shifu/blob/develop/images/wiki/distributed-trees.PNG)
 
 ## Configuration parameters of Tree Model in Shifu
 
