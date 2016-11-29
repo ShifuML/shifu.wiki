@@ -34,7 +34,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
        ```json
          "basic" : {
             "name" : "turorial",
-            "author" : "pengzhang",
+            "author" : "shifu",
             "description" : "Created at 2016-11-28 20:08:31",
             "version" : "0.2.0",
             "runMode" : "DIST",
@@ -43,7 +43,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
          },
          "dataSet" : {
             "source" : "HDFS",
-            "dataPath" : "hdfs:/user/pengzhang/DataSet1",
+            "dataPath" : "hdfs:/user/shifu/DataSet1",
             "validationDataPath" : null,
             "dataDelimiter" : "|",
             "headerPath" : "hdfs:/user/pengzhang/DataSet1/.pig_header",
@@ -61,7 +61,9 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
        ```
        
        * basic::name is the name of your data set and is the same as data set folder
-       * basic::runModel can be 'local' or 'mapred'/'dist', by default is local which means run jobs on local machine; 'mapred'/'dist' means jobs are running in Hadoop platform
+       * basic::runMode can be 'local' or 'mapred'/'dist', by default is local which means run jobs on local machine; 'mapred'/'dist' means jobs are running in Hadoop platform
+       * dataSet::source has two types: 'local' or 'hdfs' which means data in local or hadoop file system.
+       * dataSet::dataPath is the data path for model training. If 'hdfs' source, dataPath should be files or folders in HDFS; Regex expression is supported here, for example: you can use such dataPath: hdfs:/user/shifu/{2016/01,2016/02}/trainingdata
        * 
     2. columns/categorical.column.names: Empty file which specifies categorical columns
     3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
