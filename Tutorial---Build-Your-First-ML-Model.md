@@ -6,6 +6,7 @@ TODO (Add Shifu Pipeline Image)
 * Get latest Shifu build from [shifu download page](http://www.shifu.ml/project/download/).
 * Or build new package by [source code] (https://github.com/ShifuML/shifu) (Use 'mvn clean install' after you download source code)
 * Unzip Shifu package and then configure env parameters
+
 `SHIFU_HOME=<folder you unzip Shifu package>`
 `PATH=${SHIFU_HOME}/bin:$PATH`
 ***
