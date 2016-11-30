@@ -18,12 +18,12 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Machine Learning Pipeline in Shifu](Machine Learning Pipeline in Shifu)
 * [Distributed Neural Network Training in Shifu](Distributed Neural Network Training in Shifu)
 * [Distributed Tree Ensemble Model Training in Shifu](Distributed Tree Ensemble Model Training in Shifu)
-* [How to Tune a Good GBT Model]
 * [Grid/Random Search Support in Shifu](Grid/Random Search Support in Shifu)
 * [Variable Selection in Shifu](Variable Selection in Shifu)
 * [Variable Binning in Shifu](Variable Binning in Shifu)
 * [Variable Transform in Shifu](Variable Transform in Shifu)
 * [Multiple Classification Support in Shifu]
+* [How to Tune a Good GBT Model]
 * [How to Set System Level Parameters to Accelerate Your Training] 
 * [Shifu Best Practice]
 * [Guagua Partial Complete]
