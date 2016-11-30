@@ -28,4 +28,20 @@ shifu.train.bagging.inparallel=5
 shifu.gridsearch.threshold=30
 ```
 
+## One Sample for Tree Model Grid Search in Shifu
 
+The same as NN, just set parameters in training to be list, training will be treated as grid search.
+
+```json
+     "params" : {
+        "TreeNum":[10, 50, 100],
+        "FeatureSubsetStrategy": ["ALL", 'ONETHIRD', "HALF"],
+        "MaxDepth": 8,
+        "MaxStatsMemoryMB": 256,
+        "Impurity":"variance",
+        "LearningRate": [0.1, 0.5, 0.05],
+        "MinInstancesPerNode": 1,
+        "MinInfoGain": 0.0,
+        "Loss": "squared"
+    },
+```
