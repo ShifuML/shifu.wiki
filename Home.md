@@ -25,7 +25,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Multiple Classification Support in Shifu]
 * [How to Tune a Good GBT Model]
 * [How to Set System Level Parameters to Accelerate Your Training] 
-* [Shifu Best Practice]
+* [Shifu Best Practice](Shifu Best Practice)
 * [Guagua Partial Complete]
 * [Q&A]
 * [ModelConfig.json]
