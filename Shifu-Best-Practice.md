@@ -1,22 +1,22 @@
-** Use specific queue instead of default queue. Resource in default queue is small and try another one.
+## Use specific queue instead of default queue. Resource in default queue is small and try another one.
 
 ```shell
 File: $SHIFU_HOME/conf/shifuconfig
 hadoopJobQueue=<your queue>
 ```
 
-** 'workerThreadCount' in Shifu:
+## 'workerThreadCount' in Shifu:
 
   In file your ModelConfig.json #train part, you can tune such parameter. Increase such count to 8 or even more sometimes cannot speed training jobs. The reason is that our training is CPU-bound. Set to more means use more threads in workers, if more tasks in one machine, cpu usage will be very high and the speed even can be slow down. Suggest default value with 4.
 
-** Decrease ‘guagua.min.workers.ratio’ (by default 0.99)
+## Decrease ‘guagua.min.workers.ratio’ (by default 0.99)
 
   In file: $SHIFU_HOME/conf/shifuconfig. Bulk sync in each epochs is used to train model in Shifu. Means in each iteration, say 100 workers, master need wait for 100 workers done then start another epoch. To mitigate straggler workers, one config ‘guagua.min.workers.ratio’ config, by default in Shifu is 0.99 means each epoch will only wait for 99 workers and ignore the slowest one. Set it to small like 0.95 or even 0.90 may be very helpful especially for a busy cluster. But not too small which may not be good for accuracy.
 
-** Increase ‘guagua.split.maxCombinedSplitSize’ (by default 268435456)
+## Increase ‘guagua.split.maxCombinedSplitSize’ (by default 268435456)
 
   In File: $SHIFU_HOME/conf/shifuconfig; If many workers in your training jobs, bagging num is also high. Sometimes you may cannot get enough workers in a busy cluster. Please try to increase this value to 536870912 to decrease workers to half.
 
-** Continuous training: isContinuous
+## Continuous training: isContinuous
 
   IN File: your ModelConfig.json #train part; If you’d like to train 1000 iterations, whole job may be 2 hours, for stability, you can train 500 iterations firstly and then start train step again to do continuous training if isContinuous is set to true.
