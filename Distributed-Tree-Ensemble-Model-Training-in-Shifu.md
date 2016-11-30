@@ -62,9 +62,33 @@ Compared with our production models in H2O GBT, our model with 800 trees is a li
 
 80 million records and 630 features (100 categorical features), in Shifu, GBT of 500 trees with max depth 7 are trained in 8-10 hours in Shifu 0.9.0. With new improvements in Shifu 0.10.0 (currently in develop branch). Such run time are decreased to 2.7 -3.3.hours. About 3 time improvements which is pretty fast. At most 500 workers are tested well and fast in our shared Hadoop cluster.
 
+## Good GBT Parameters in Shifu
 
+```json
+    "params" : {
+        "TreeNum":500,                 
+        "FeatureSubsetStrategy": "ONETHIRD", 
+        "MaxDepth": 7,                 
+        "Impurity":"variance",          
+        "LearningRate": 0.04,            
+        "MinInstancesPerNode": 5,       
+        "MinInfoGain": 0.0,             
+        "Loss": "squared"               
+    },
+```
 
+## Good RF Parameters in Shifu
 
-
+```json
+    baggingNum: 20,
+    "params" : {
+        "TreeNum":40,                 
+        "FeatureSubsetStrategy": "HALF", 
+        "MaxDepth": 14,                 
+        "Impurity":"variance",                     
+        "MinInstancesPerNode": 5,       
+        "MinInfoGain": 0.0,               
+    },
+```
 
   
