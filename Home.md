@@ -24,10 +24,9 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Variable Transform in Shifu](Variable Transform in Shifu)
 * [Multiple Classification Support in Shifu](Multiple Classification Support in Shifu)
 * [Native Bagging Modeling Framework: How to run Bagging in Shifu](Native Bagging Modeling Framework: How to run Bagging in Shifu)
-* [How to Tune a Good GBT Model]
-* [How to Set System Level Parameters to Accelerate Your Training] 
 * [Shifu Best Practice](Shifu Best Practice)
 * [Guagua Partial Complete]
+* [How to Tune a Good GBT Model]
 * [Distributed Logistic Regression in Shifu]
 * [Shifu How-To](Shifu How-To)
 * [Shifu 0.2.X (old documents) ](Shifu 0.2.X)
