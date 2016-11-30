@@ -77,7 +77,11 @@ Compared with our production models in H2O GBT, our model with 800 trees is a li
     },
 ```
 
+For GBT, better to set more trees and smaller learning rate, max depth per tree should not be two deep as each learning is a weak learner.
+
 ## Good RF Parameters in Shifu
+
+For RF, each tree should be a better-predictive model compared with GBT, max depth should be set larger to 12-15. Over 15 depth which will cause some memory issues.
 
 ```json
     baggingNum: 20,
@@ -91,4 +95,11 @@ Compared with our production models in H2O GBT, our model with 800 trees is a li
     },
 ```
 
-  
+If for Random forest, please tune these two parameters in $SHIFU_HOME/bin/shifuconfig for evaluation or it will be OOM issue
+
+```shell
+mapreduce.map.memory.mb=2400
+mapreduce.map.java.opts=-Xms2G -Xmx2G -server -XX:MaxPermSize=128M -XX:PermSize=64M -XX:+UseParallelGC -XX:+UseParallelOldGC -XX:ParallelGCThreads=8 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
+
+```
+
