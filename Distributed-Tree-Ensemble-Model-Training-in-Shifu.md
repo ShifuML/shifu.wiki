@@ -46,9 +46,13 @@ Parameters related to tree ensemble models are showed in below:
   },
 ```
 
+Please be notice that 'numTrainEpochs' is better to set a larger value like 20000 iterations to make sure iteration is not stopped by max iteration.
+
 ## Model Format and Model Deployment
 
    Tree models like GBT and RF are all in binary format in Shifu which is useful to save model space. Please refer [tree models](https://github.com/zhangpengshan/shifu-tree-run-example/tree/master/tree-model-run-example/src/main/resources). To run it in production, it is easy and example can be found in [code](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/src/main/java/ml/shifu/tree/Main.java). Only shifu-*.jar and guagua-core-*.jar are the dependencies and you can run model prediction in production.
+
+   Here is an example to run Shifu GBT model: [Java Code](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/src/main/java/ml/shifu/tree/Main.java) and [Bash Code](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/src/main/bash/run.sh#L45).
 
    PMML model format for tree ensemble model is coming.
 
@@ -78,6 +82,8 @@ Compared with our production models in H2O GBT, our model with 800 trees is a li
 ```
 
 For GBT, better to set more trees and smaller learning rate, max depth per tree should not be two deep as each learning is a weak learner.
+
+
 
 ## Good RF Parameters in Shifu
 
