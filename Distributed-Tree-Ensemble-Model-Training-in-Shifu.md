@@ -90,7 +90,7 @@ For GBT, better to set more trees and smaller learning rate, max depth per tree 
 For RF, each tree should be a better-predictive model compared with GBT, max depth should be set larger to 12-15. Over 15 depth which will cause some memory issues.
 
 ```json
-    baggingNum: 20,
+    "baggingNum": 20,
     "params" : {
         "TreeNum":40,                 
         "FeatureSubsetStrategy": "HALF", 
