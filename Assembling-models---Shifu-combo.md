@@ -12,3 +12,4 @@ Different machine learning algorithm has different capability to detect data pat
 
 #### shifu combo commands
 
+* `shifu combo -new NN,LR,GBT,RF,LR`
