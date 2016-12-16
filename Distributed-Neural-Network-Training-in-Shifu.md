@@ -57,7 +57,6 @@ Neural Network model is supported in Shifu based on [encog](http://www.heatonres
   * [How to set hidder layer?] (http://stats.stackexchange.com/questions/63152/what-does-the-hidden-layer-in-a-neural-network-compute)
   * [Back propagation](https://en.wikipedia.org/wiki/Backpropagation)
   * [Resilient propagation](https://en.wikipedia.org/wiki/Rprop)
-  * [Resilient propagation](https://en.wikipedia.org/wiki/Rprop)
 
 
    
