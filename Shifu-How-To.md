@@ -14,6 +14,5 @@
 ##### 5. Filter expression
 
 Data filter expression follows standard: 
-
-````[http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html) 
+  [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html) 
 
