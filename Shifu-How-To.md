@@ -13,5 +13,5 @@
 
 ##### 5. Filter expression
 
-    http://commons.apache.org/proper/commons-jexl/reference/syntax.html 
+    [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html) 
 
