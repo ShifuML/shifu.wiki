@@ -10,3 +10,7 @@
 2. File location and Shifu runmode.
 3. How to specify HDFS home directory for Shifu?
 4. How to specify variable type, Numerical or Categorical?
+##### 5. Filter expression
+
+    http://commons.apache.org/proper/commons-jexl/reference/syntax.html 
+
