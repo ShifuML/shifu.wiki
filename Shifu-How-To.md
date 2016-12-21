@@ -11,7 +11,7 @@
 3. How to specify HDFS home directory for Shifu?
 4. How to specify variable type, Numerical or Categorical?
 
-##### 5. Filter expression
+##### 5. Data Filter expression in Shifu
 
 Data filter expression follows standard:  
 [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html) 
