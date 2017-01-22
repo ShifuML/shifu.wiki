@@ -19,11 +19,12 @@ Whether or not enable force selection. If true, all variables specified in force
 
 # forceSelectColumnNameFile
 File contains name of variables which should be force selected for model training, each variable name occupies one line E.g
+```
 variable_name_1
 variable_name_2
 ...
 variable_name_n
-
+```
 # forceRemoveColumnNameFile
 File contains name of variables which should be force remvoed for model training, file format is the same as forceSelectColumnNameFile
 
