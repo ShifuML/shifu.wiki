@@ -1,4 +1,6 @@
 Shifu variable(aka feature) selection is configured in section of varselect of ModelConfig.json file, here is a sample
+
+```json
   "varSelect" : {
     "forceEnable" : true,
     "forceSelectColumnNameFile" : "columns/forceselect.column.names",
@@ -10,6 +12,7 @@ Shifu variable(aka feature) selection is configured in section of varselect of M
     "missingRateThreshold" : 0.98,
     "params" : null
   }
+```
 
 # forceEnable
 Whether or not enable force selection. If true, all variables specified in forceSelectColumnNameFile will be force selected and variables specified in forceRemoveColumnNameFile will be force removed for model training.
