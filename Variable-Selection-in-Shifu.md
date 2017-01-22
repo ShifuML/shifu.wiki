@@ -1,12 +1,51 @@
+Shifu variable(aka feature) selection is configured in section of varselect of ModelConfig.json file, here is a sample
+  "varSelect" : {
+    "forceEnable" : true,
+    "forceSelectColumnNameFile" : "columns/forceselect.column.names",
+    "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
+    "filterEnable" : true,
+    "filterNum" : 100,
+    "filterOutRatio" : 0.05,
+    "filterBy" : "FI",
+    "missingRateThreshold" : 0.98,
+    "params" : null
+  }
+
+# forceEnable
+Whether or not enable force selection. If true, all variables specified in forceSelectColumnNameFile will be force selected and variables specified in forceRemoveColumnNameFile will be force removed for model training.
+
+# forceSelectColumnNameFile
+File contains name of variables which should be force selected for model training, each variable name occupies one line E.g
+variable_name_1
+variable_name_2
+...
+variable_name_n
+
+# forceRemoveColumnNameFile
+File contains name of variables which should be force remvoed for model training, file format is the same as forceSelectColumnNameFile
+
+# filterEnabled
+Whether or not enable filter. If true, ColumnConfig.json file will be modified based on your variable select settings after run **shifu varselect** command, if false, ColumnConfig.json will not be modified, typically if user want to only output sensitivity analysis report or feature importance report but without re-selecting variables would set this field to false.
+
+# filterNum
+Integer type,The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored.
+
+# filterOutRatio
+Float type,ratio of variables should be filtered out after running **shifu varselect** For example, in ColumnConfig.json file, 100 variables are set to finalSelect=true and filterOutRatio is set to 0.05 in ModelConfig.json file, once you run **shifu varselect** command, 5 variables will be set to finalSelect=false in ColumnConfig.json file.
+
+# filterBy
+Method to select variables
 ## Statistic Based Variable Selection
 
 In stats step, KS and IV value are computed per each feature and used for variable selection. According to number of features to be selected, sort by KS or IV from large to small to do variable selection.
 
   * KS – What is the maximum difference in the cumulative distribution functions of the good’s/bad’s on a given feature? “Regions”/bins of impact
-  * IV – Information Value – Overall strong split characteristics -- How well a variable can distinguish between categories of the response?
+  * IV – Information Value – Overall strong split characteristics -- How well a variable can distinguish between categories of the response
+  * FI – Feature Importance - Works only for tree models.If filterEnabled is set to false, will read an existing tree model and output feature importance values into featureImportance/all.fi file. If filterEnabled is set to true, a new tree model will be trained based on training settings and used for variable selection.
 
 ## Sensitivity Analysis for Variable Selection
-
+  * SE – Sesitivity analysis
+  * ST – Sensitivity analysis comparing with target model 
 ![Sensitivity Analysis](https://github.com/ShifuML/shifu/blob/develop/images/wiki/se.PNG)
 
 This solution works well in neural network model variable selection.
