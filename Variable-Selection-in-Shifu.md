@@ -35,7 +35,7 @@ Whether or not enable filter. If true, ColumnConfig.json file will be modified b
 Integer type,The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored.
 
 # filterOutRatio
-Float type,ratio of variables should be filtered out after running **shifu varselect** For example, in ColumnConfig.json file, 100 variables are set to finalSelect=true and filterOutRatio is set to 0.05 in ModelConfig.json file, once you run **shifu varselect** command, 5 variables will be set to finalSelect=false in ColumnConfig.json file.
+Float type, ratio of variables should be filtered out after running **shifu varselect** For example, in ColumnConfig.json file, 100 variables are set to finalSelect=true and filterOutRatio is set to 0.05 in ModelConfig.json file, once you run **shifu varselect** command, 5 variables will be set to finalSelect=false in ColumnConfig.json file.
 
 # filterBy
 Method to select variables
