@@ -136,7 +136,32 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
      'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model stability very well.
      
-* `shifu varsel`
+* Mew `shifu varsel` In Shifu 0.10.0
+
+  After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
+
+  ```json
+  "varSelect" : {
+    "forceEnable" : true,
+    "forceSelectColumnNameFile" : "columns/forceselect.column.names",
+    "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
+    "filterEnable" : true,
+    "filterNum" : 100,
+    "filterOutRatio" : 0.05,
+    "filterBy" : "FI",
+    "missingRateThreshold" : 0.98,
+    "params" : null
+  }
+  ```
+     * varSelect::forceEnable: If enable force remove and force selection features
+     * varSelect::filterEnable: If enable filter in variable selection
+     * varSelect::filterNum: The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored.
+     * varSelect::filterOutRatio: ratio of variables should be filtered out after running **shifu varselect**
+     * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'FI'
+
+ For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
+
+* Old `shifu varsel` Before Shifu 0.10.0
 
      After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
      
@@ -160,7 +185,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      ```
     
      * varSelect::forceEnable: If enable force remove and force selection features
-     * varSelect::filterEnable: If enable filter feature
+     * varSelect::filterEnable: If enable filter in variable selection
      * varSelect::filterNum: How many features are selected including force selected features if forceEnable is tree
      * varSelect::filterBy: Sorted by KS or IV 
      * varSelect::wrapperEnabled: If wrapper is enabled for feature selection, wrapper related feature selection will be discuss later expecially for sensitivity analysis.
