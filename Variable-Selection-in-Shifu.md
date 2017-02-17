@@ -32,7 +32,7 @@ File contains name of variables which should be force remvoed for model training
 Whether or not enable filter. If true, ColumnConfig.json file will be modified based on your variable select settings after run **shifu varselect** command, if false, ColumnConfig.json will not be modified, typically if user want to only output sensitivity analysis report or feature importance report but without re-selecting variables would set this field to false.
 
 # filterNum
-Integer type,The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored.
+Integer type,The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored. If you need run variable selection iteratively, **you need set filterNum to 0**. 
 
 # filterOutRatio
 Float type, ratio of variables should be filtered out after running **shifu varselect** For example, in ColumnConfig.json file, 100 variables are set to finalSelect=true and filterOutRatio is set to 0.05 in ModelConfig.json file, once you run **shifu varselect** command, 5 variables will be set to finalSelect=false in ColumnConfig.json file.
