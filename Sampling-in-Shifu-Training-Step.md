@@ -41,15 +41,7 @@ By using hashcode, even data is not shuffled well, data is split well in trainin
 
 Bagging are supported well in Shifu, how Shifu do bagging with sampling.
 
-* 'validSetRate' is used to split data into training/validation data set. No matter 'NN' or 'GBT', in each worker, each record is sampled to be validation or not. Here, we got 20% validation data, others are training data. If 'validationDataPath' is set in dataset part and 
-
+* 'validSetRate' is used to split data into training/validation data set. No matter 'NN' or 'GBT', in each worker, each record is sampled to be validation or not. Here, we got 20% validation data, others are training data. If 'dataSet::validationDataPath' is set in dataset part and here 'validSetRate' will be ignored. All data will be used for training.
 * 'stratifiedSample' if set it to true, it will try to keep ratio of positive in training/validation the same as whole dataset.
 * 'baggingSampleRate', after data is split into training/validation, then baggingSampleRate is effective to do sampling in training data. Here for real training data is 80% data then sampling 90% training data which is 0.8 * 0.9 = 72% data are used in training. 
-* 'baggingWithReplacement' is a flag to do sampling with replacement or not. Be careful this flag only is enabled in 'NN' and 'LR' bagging training. 
-
-## Samplin
-
-
-
-
- 
+* 'baggingWithReplacement' is a flag to do sampling with replacement or not. Be careful this flag only is enabled in 'NN' and 'LR' bagging training. 'RF' random forest will ignore such parameter since all data are sampling with replacement in RF. In 'GBT', such parameter will also be ignored, sampling in 'GBT' is without replacement no matter set true or false.
