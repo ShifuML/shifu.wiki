@@ -16,7 +16,4 @@ If 'numKFold' is set not to -1. The cross validation in training is enabled. Wit
 
 In worker, hashcode of each record will be computed according to all selected features. The hashcode formular is:
 
-
-     ```python
         ( hashcode(a) * 31 + hashcode(b) ) * 31 + hashcode(c)
-     ```
