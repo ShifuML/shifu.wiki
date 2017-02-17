@@ -17,3 +17,39 @@ If 'numKFold' is set not to -1. The cross validation in training is enabled. Wit
 In worker, hashcode of each record will be computed according to all selected features. The hashcode formular is:
 
         ( hashcode(a) * 31 + hashcode(b) ) * 31 + hashcode(c)
+
+'a', 'b' and 'c' are all features in that record.
+
+Because of hashcode is fixed per each record, even data is distributed in worker, in cross validation, data can still be split into fixed validation/training data set. To split the data set, in each job, there is a job id start from 0, 1, 2, ... Then by use such formula, data can be set into validation, otherwise it is training data:
+
+        hashcode(record) % k  == <job id>
+
+By using hashcode, even data is not shuffled well, data is split well in training/validation.
+
+## Bagging Sampling Logic
+
+     ```json
+        "train" : {
+           "baggingNum" : 5,
+           "baggingWithReplacement" : true,
+           "baggingSampleRate" : 0.9,
+           "stratifiedSample": false,
+           "validSetRate" : 0.2,
+           "algorithm" : "NN",
+           ...
+     ```
+
+Bagging are supported well in Shifu, how Shifu do bagging with sampling.
+
+* 'validSetRate' is used to split data into training/validation data set. No matter 'NN' or 'GBT', in each worker, each record is sampled to be validation or not. Here, we got 20% validation data, others are training data. If 'validationDataPath' is set in dataset part and 
+
+* 'stratifiedSample' if set it to true, it will try to keep ratio of positive in training/validation the same as whole dataset.
+* 'baggingSampleRate', after data is split into training/validation, then baggingSampleRate is effective to do sampling in training data. Here for real training data is 80% data then sampling 90% training data which is 0.8 * 0.9 = 72% data are used in training. 
+* 'baggingWithReplacement' is a flag to do sampling with replacement or not. Be careful this flag only is enabled in 'NN' and 'LR' bagging training. 
+
+## Samplin
+
+
+
+
+ 
