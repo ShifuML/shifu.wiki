@@ -20,9 +20,9 @@ In worker, hashcode of each record will be computed according to all selected fe
 
 'a', 'b' and 'c' are all features in that record.
 
-Because of hashcode is fixed per each record, even data is distributed in worker, in cross validation, data can still be split into fixed validation/training data set. To split the data set, in each job, there is a job id start from 0, 1, 2, ... Then by use such formula, data can be set into validation, otherwise it is training data:
+Because of hashcode is fixed per each record, even data is distributed in worker, in cross validation, data can still be split into fixed validation/training data set. To split the data set, in each job, there is a job index start from 0, 1, 2, ... Then by use such formula, data can be set into validation, otherwise it is training data:
 
-        hashcode(record) % k  == <job id>
+        hashcode(record) % k  == <job index>
 
 By using hashcode, even data is not shuffled well, data is split well in training/validation.
 
@@ -43,3 +43,21 @@ Bagging are supported well in Shifu, how Shifu do bagging with sampling.
 * 'stratifiedSample' if set it to true, it will try to keep ratio of positive in training/validation the same as whole dataset.
 * 'baggingSampleRate', after data is split into training/validation, then baggingSampleRate is effective to do sampling in training data. Here for real training data is 80% data then sampling 90% training data which is 0.8 * 0.9 = 72% data are used in training. 
 * 'baggingWithReplacement' is a flag to do sampling with replacement or not. Be careful this flag only is enabled in 'NN' and 'LR' bagging training. 'RF' random forest will ignore such parameter since all data are sampling with replacement in RF. In 'GBT', such parameter will also be ignored, sampling in 'GBT' is without replacement no matter set true or false.
+
+** Sampling in Tree Model
+
+### Sampling in Random Forest
+
+In random forest, bagging with replacement sampling is always effective in each tree growth. Besides data sampling, there is also a parameter for column sampling.
+
+        "train" : {
+           ...
+           "params" : {
+              "FeatureSubsetStrategy" : "ONETHIRD", // or number in (0, 1)
+           }
+
+### Sampling in Gradient Boosted Trees
+
+In GBT, bagging with replacement sampling is always not effective in each tree growth. Besides data sampling, there is also a parameter for column sampling like the one in RF.
+
+For GBT, in each tree building, training data will be re-sampling again in next tree building. For example, you take 72% data in training to construct a tree, then for a new tree, 80% data will be re-sampled again to get a new 72% sampling training data. This logic works for each tree building.
