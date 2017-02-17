@@ -28,7 +28,6 @@ By using hashcode, even data is not shuffled well, data is split well in trainin
 
 ## Bagging Sampling Logic
 
-     ```json
         "train" : {
            "baggingNum" : 5,
            "baggingWithReplacement" : true,
@@ -37,7 +36,6 @@ By using hashcode, even data is not shuffled well, data is split well in trainin
            "validSetRate" : 0.2,
            "algorithm" : "NN",
            ...
-     ```
 
 Bagging are supported well in Shifu, how Shifu do bagging with sampling.
 
