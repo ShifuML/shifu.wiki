@@ -9,6 +9,7 @@ Cross validation is enabled by this parameter:
            ...
            "numKFold" : 5,
            ...
+        }
      ```
 
 If 'numKFold' is set not to -1. The cross validation in training is enabled. With 5 set here, you will see 5 cross validation training job. No matter how other bagging parameters set, Cross validation will ignore them. While how data is selected.
@@ -18,6 +19,6 @@ If 'numKFold' is set not to -1. The cross validation in training is enabled. Wit
 In worker, hashcode of each record will be computed according to all selected features. The hashcode formular is:
 
 
-     ```json
+     ```python
         ( hashcode(a) * 31 + hashcode(b) ) * 31 + hashcode(c)
      ```
