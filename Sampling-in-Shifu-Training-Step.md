@@ -4,15 +4,11 @@ Bagging/cross validation/grid search are features supported well in Shifu. While
 
 Cross validation is enabled by this parameter:
 
-     ```json
-
         "train" : {
            ...
            "numKFold" : 5,
            ...
         }
-
-     ```
 
 If 'numKFold' is set not to -1. The cross validation in training is enabled. With 5 set here, you will see 5 cross validation training job. No matter how other bagging parameters set, Cross validation will ignore them. While how data is selected.
 
