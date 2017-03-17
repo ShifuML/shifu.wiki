@@ -14,7 +14,7 @@ Shifu provides a simple command-line interface for each step of the model buildi
 Shifu’s fast Hadoop-based, distributed neural network / logistic regression / gradient boosted trees training can reduce model training time from days to hours on TB data sets. Shifu integrates with Pig/MapReduce workflows on Hadoop, and Shifu-trained models can be integrated into production code with standard PMML format or native format with a simple Java API. Shifu leverages Hadoop, Pig, Akka, Encog and other open source projects.
 
 ## Documents
-* [Tutorial Build Your First ML Model]( Build Your First ML Model)
+* [Tutorial Build](Build Your)
 * [Tutorial Build Your First ML Model](Tutorial - Build Your First ML Model)
 * [Tutorial - Build Your First ML Model](Tutorial - Build Your First ML Model)
 * [Machine Learning Pipeline in Shifu](Machine Learning Pipeline in Shifu)
