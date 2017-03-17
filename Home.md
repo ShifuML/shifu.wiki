@@ -14,24 +14,23 @@ Shifu provides a simple command-line interface for each step of the model buildi
 Shifu’s fast Hadoop-based, distributed neural network / logistic regression / gradient boosted trees training can reduce model training time from days to hours on TB data sets. Shifu integrates with Pig/MapReduce workflows on Hadoop, and Shifu-trained models can be integrated into production code with standard PMML format or native format with a simple Java API. Shifu leverages Hadoop, Pig, Akka, Encog and other open source projects.
 
 ## Documents
-* [TutorialBuild](Tutorial - Build Your First ML Model)
 * [Tutorial - Build Your First ML Model](Tutorial---Build-Your-First-ML-Model)
-* [Machine Learning Pipeline in Shifu](Machine Learning Pipeline in Shifu)
-* [Distributed Neural Network Training in Shifu](Distributed Neural Network Training in Shifu)
-* [Distributed Tree Ensemble Model Training in Shifu](Distributed Tree Ensemble Model Training in Shifu)
-* [Grid/Random Search Support in Shifu](Grid Search And Random Search Support in Shifu)
-* [Variable Selection in Shifu](Variable Selection in Shifu)
-* [Variable Binning in Shifu](Variable Binning in Shifu)
-* [Variable Transform in Shifu](Variable Transform in Shifu)
-* [Multiple Classification Support in Shifu](Multiple Classification Support in Shifu)
-* [Native Bagging Modeling Framework How to run Bagging in Shifu](Native Bagging Modeling Framework How to run Bagging in Shifu)
-* [Assembling models - Shifu combo](Assembling models - Shifu combo)
-* [CSV Format Support in Shifu](CSV Format Support in Shifu)
-* [Shifu Best Practice](Shifu Best Practice)
+* [Machine Learning Pipeline in Shifu](Machine-Learning-Pipeline-in-Shifu)
+* [Distributed Neural Network Training in Shifu](Distributed-Neural-Network-Training-in-Shifu)
+* [Distributed Tree Ensemble Model Training in Shifu](Distributed-Tree-Ensemble-Model-Training-in-Shifu)
+* [Grid/Random Search Support in Shifu](Grid-Search-And-Random-Search-Support-in-Shifu)
+* [Variable Selection in Shifu](Variable-Selection-in-Shifu)
+* [Variable Binning in Shifu](Variable-Binning-in-Shifu)
+* [Variable Transform in Shifu](Variable-Transform-in-Shifu)
+* [Multiple Classification Support in Shifu](Multiple-Classification-Support-in-Shifu)
+* [Native Bagging Modeling Framework How to run Bagging in Shifu](Native-Bagging-Modeling-Framework-How-to-run-Bagging-in-Shifu)
+* [Assembling models - Shifu combo](Assembling-models---Shifu-combo)
+* [CSV Format Support in Shifu](CSV-Format-Support-in-Shifu)
+* [Shifu Best Practices](Shifu-Best-Practice)
 * [Guagua Partial Complete]
 * [How to Tune a Good GBT Model]
 * [Distributed Logistic Regression in Shifu]
-* [Shifu How-To](Shifu How-To)
-* [Shifu 0.2.X (old documents) ](Shifu 0.2.X)
+* [Shifu How-To](Shifu-How---To)
+* [Shifu 0.2.X (old documents) ](Shifu-0.2.X)
 
  
