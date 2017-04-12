@@ -48,7 +48,9 @@ reshold, column 598 with smaller IV value will not be selected, set finalSelect 
 n 579 with smaller IV value will not be selected, set finalSelect to false.
 ```
 
+And Shifu will check target column with other columns, if correlation value is larger than threshold, the column will be directly dropped since it is highly correlated with target column.
 
+Please be careful, no matter it is forceSelect or not, such rule will remove the column at final.
 
 
 
