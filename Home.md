@@ -26,6 +26,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Native Bagging Modeling Framework How to run Bagging in Shifu](Native-Bagging-Modeling-Framework)
 * [Assembling models - Shifu combo](Assembling-models---Shifu-combo)
 * [CSV Format Support in Shifu](CSV-Format-Support-in-Shifu)
+* [Correlation Computing in Shifu](Correlation-Computing-in-Shifu)
 * [Shifu Best Practices](Shifu-Best-Practice)
 * [Guagua Partial Complete]
 * [How to Tune a Good GBT Model]
