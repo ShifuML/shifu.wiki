@@ -6,7 +6,17 @@ Starting from Shifu 0.10.0, Shifu supports to computing correlation values in al
   shifu stats -correlation(c)
 ```
 
-Please run correlation after 'shifu stats' running or you will get an alert. The final correlation results will be output to 'correlation.csv' as matrix format in current working dir.
+Please run correlation after 'shifu stats' running or you will get an alert. 
 
+# Where is Correlation Output and Which Format?
+
+Correlation values are dumped in correlation.csv in current working dir. The format is:
+
+```csv
+  column_index,,0,1,2,3,4,5
+  ,column_name,x,a,b,c,d,e
+  1,a,0.1,0.2,0.3,0.4,0.5
+  ...
+```
  
 
