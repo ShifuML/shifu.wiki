@@ -40,12 +40,9 @@ You can enable this feature by set 'correlationThreshold'. By default it is 1 an
 The varsel output will like this:
 
 ```bash
-2017-04-12 02:50:28: WARN VarSelectModelProcessor - Absolute corrlation value 0.9997951177551206 in (570, 597) are larger than correlationThreshold value 0.96 set in VarSelect#correlationTh
-reshold, column 597 with smaller IV value will not be selected, set finalSelect to false.
-2017-04-12 02:50:28: WARN VarSelectModelProcessor - Absolute corrlation value 0.9993956801597748 in (570, 598) are larger than correlationThreshold value 0.96 set in VarSelect#correlationTh
-reshold, column 598 with smaller IV value will not be selected, set finalSelect to false.
-2017-04-12 02:50:28: WARN VarSelectModelProcessor - Abslolute corrlation value 1.0 in (579, 588) are larger than correlationThreshold value 0.96 set in VarSelect#correlationThreshold, colum
-n 579 with smaller IV value will not be selected, set finalSelect to false.
+2017-04-12 02:50:28: WARN VarSelectModelProcessor - Absolute corrlation value 0.9997951177551206 in (570, 597) are larger than correlationThreshold value 0.96 set in VarSelect#correlationThreshold, column 597 with smaller IV value will not be selected, set finalSelect to false.
+2017-04-12 02:50:28: WARN VarSelectModelProcessor - Absolute corrlation value 0.9993956801597748 in (570, 598) are larger than correlationThreshold value 0.96 set in VarSelect#correlationThreshold, column 598 with smaller IV value will not be selected, set finalSelect to false.
+2017-04-12 02:50:28: WARN VarSelectModelProcessor - Abslolute corrlation value 1.0 in (579, 588) are larger than correlationThreshold value 0.96 set in VarSelect#correlationThreshold, column 579 with smaller IV value will not be selected, set finalSelect to false.
 ```
 
 And Shifu will check target column with other columns, if correlation value is larger than threshold, the column will be directly dropped since it is highly correlated with target column.
