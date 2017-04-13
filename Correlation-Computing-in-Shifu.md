@@ -14,8 +14,8 @@ Correlation values are dumped in correlation.csv in current working dir. The for
 
 ```csv
   column_index,,0,1,2,3,4,5
-  ,column_name,x,a,b,c,d,e
-  1,a,0.1,0.2,0.3,0.4,0.5
+  ,column_name,column_a,column_b,column_c,column_d,column_e,column_f
+  0,column_a,0.111,0.223,0.354,0.412,0.5123
   ...
 ```
  
