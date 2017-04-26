@@ -61,3 +61,16 @@ In random forest, bagging with replacement sampling is always effective in each 
 In GBT, bagging with replacement sampling is always not effective in each tree growth. Besides data sampling, there is also a parameter for column sampling like the one in RF.
 
 For GBT, in each tree building, training data will be re-sampling again in next tree building. For example, you take 72% data in training to construct a tree, then for a new tree, 80% data will be re-sampled again to get a new 72% sampling training data. This logic works for each tree building.
+
+### Sample Negative Records Only
+
+Usually sampling are sampling all records, no matter which class it is.
+
+By set sampleNegativeOnly to true (by default false). Bagging sample rate will only works on negative records, no positive record will be sampled out.
+
+        "train" : {
+           "baggingNum" : 5,
+           ...
+           "sampleNegativeOnly" : true,
+           ...
+
