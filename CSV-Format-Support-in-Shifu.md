@@ -28,4 +28,4 @@ In 'eval' step, csv format data are also supported well.
             ...
    ```
 
-Please be noticed, such csv format data are supported since Shifu 0.10.0 and now it is in develop branch.
+Please be noticed, such csv format data are supported since Shifu 0.10.0.
