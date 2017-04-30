@@ -15,3 +15,15 @@ Different machine learning algorithm has different capability to detect data pat
 * `shifu combo -new NN,LR,GBT,LR`
 
 After this command a new file `ComboTrain.json` will be generated. You can edit configuration for each sub-models and assemble model.
+
+* `shifu combo -init`
+
+Run init command, the folders for all sub models and assemble model will be created under current directory.
+
+* `shifu combo -run`
+
+Train each sub models, use sub-models to evaluate training data set, and then use training data set evaluation result to train assemble models.
+
+* `shifu combo -eval`
+
+Evaluate model performance for all sub-models and assemble models. You can check model performance in `logs/shifu.log` in each model directory.
