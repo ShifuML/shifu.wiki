@@ -13,4 +13,5 @@ Different machine learning algorithm has different capability to detect data pat
 #### shifu combo commands
 
 * `shifu combo -new NN,LR,GBT,LR`
+
 After this command a new file `ComboTrain.json` will be generated. You can edit configuration for each sub-models and assemble model.
