@@ -3,6 +3,7 @@ Shifu variable(aka feature) selection is configured in section of varselect of M
 ```json
   "varSelect" : {
     "forceEnable" : true,
+    "candidateColumnNameFile" : "columns/candidate.column.names"
     "forceSelectColumnNameFile" : "columns/forceselect.column.names",
     "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
     "filterEnable" : true,
@@ -16,6 +17,9 @@ Shifu variable(aka feature) selection is configured in section of varselect of M
 
 # forceEnable
 Whether or not enable force selection. If true, all variables specified in forceSelectColumnNameFile will be force selected and variables specified in forceRemoveColumnNameFile will be force removed for model training.
+
+# candidateColumnNameFile
+File contains name of variables which can be used in variable selection. If *candidateColumnNameFile* is not set, or the content is empty, all variables will be candidate variables. Or only variables in candidateColumnNameFile could be used as variables
 
 # forceSelectColumnNameFile
 File contains name of variables which should be force selected for model training, each variable name occupies one line E.g
