@@ -17,6 +17,8 @@ Sort in MR is leveraged, while still performance issue in big data.
 
 ![Histogram Binning Algorithm](https://github.com/ShifuML/shifu/blob/develop/images/wiki/histo-binning.PNG) 
 
+## Dynamic Binning Algorithm
+
 ## How Binning is Used in Shifu?
 
   * KS Value
