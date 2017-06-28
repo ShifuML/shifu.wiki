@@ -1,1 +1,20 @@
 Logistic Regression model is natively supported in Shifu, the training process is based on gradient descent similar as process in Neural Network in Shifu, for details regarding training process please refer to [Distributed Neural Network Training in Shifu](https://github.com/ShifuML/shifu/wiki/Distributed-Neural-Network-Training-in-Shifu).
+
+## Configurations in Logistic Regression Model Training
+
+```json
+  "train" : {
+    "baggingNum" : 5,
+    "baggingWithReplacement" : true,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.1,
+    "trainOnDisk" : false,
+    "numTrainEpochs" : 1000,
+    "algorithm" : "LR",
+    "params" : {
+      "LearningRate" : 0.1,
+      "Propagation" : "Q",
+      "L1orL2" : "L1"
+    },
+  },
+```
