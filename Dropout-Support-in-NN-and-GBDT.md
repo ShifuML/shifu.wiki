@@ -2,6 +2,8 @@ Dropout is a good methodology to conquer over-fit in deep learning, while in our
 
 ## Dropout Support in NN
 
+![Dropout in NN](https://github.com/ShifuML/shifu/blob/develop/images/wiki/nn-dropout.PNG)
+
 To enable it, 
 
 ```json
