@@ -9,12 +9,7 @@ To enable it,
 ```json
   "train" : {
     "baggingNum" : 5,
-    "baggingWithReplacement" : true,
-    "baggingSampleRate" : 1.0,
-    "validSetRate" : 0.1,
-    "trainOnDisk" : false,
-    "numTrainEpochs" : 1000,
-    "workerThreadCount": 4,
+    ...
     "algorithm" : "NN",
     "params" : {
       "NumHiddenLayers" : 2,
@@ -31,5 +26,31 @@ Just set 'DropoutRate' in NN training parameters. Here 'DropoutRate' means the p
 
 In deep learning, 0.5 is a good value for most cases while in our shallow neural network training, I would suggest 0.1-0.3, it is tested better with some improvement on model performance.
 
+## Dropout Support in GBDT
+
+To enable it (like in NN),
+
+```json
+  "train" : {
+    "baggingNum" : 5,
+    ...
+    "algorithm" : "GBT",
+    "params" : {
+     "TreeNum" : 1000,
+      "FeatureSubsetStrategy" : "ONETHIRD",
+      "MaxDepth" : 6,
+      "Impurity" : "variance",
+      "LearningRate" : 0.02,
+      "MinInstancesPerNode" : 5,
+      "MinInfoGain" : 0.0,
+      "DropoutRate": 0.1,
+      "Loss" : "squared"
+    },
+  },
+```
+
+'DropoutRate' in GBDT means to drop out trees according to the probability value. If set it to 0.1 means in each new iteration, 10% of tree values will not be computed for current residual computing. In testing 0.05-0.1 has some improvement on model performance.
+
+For more details about dropout in GBDT, please check this paper: [Dropout in GBDT](http://proceedings.mlr.press/v38/korlakaivinayak15.pdf).
 
 
