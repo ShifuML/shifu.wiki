@@ -28,13 +28,15 @@ Neural Network model is supported in Shifu based on [encog](http://www.heatonres
       "NumHiddenNodes" : [ 45, 45 ],
       "LearningRate" : 0.1,
       "FeatureSubsetStrategy" : 1,
+      "DropoutRate": 0.1,
       "Propagation" : "Q"
     },
   },
 ```
   * params::NumHiddenLayers: how many hidden layers, 
-  * params::ActivationFunc: activation functions in all layers, can be 'sigmoid', 'tanh', ...
+  * params::ActivationFunc: activation functions in all layers, can be 'sigmoid', 'tanh', 'relu', ...
   * params::LearningRate: learning rate setting, 0.1-2 is a good choice
+  * params::DropoutRate: dropout ratio in each weight updating per epoch
   * params::Propagation: Q for QuickPropagation, B for BackPropagation, R for ResilientPropagation
   * params::FeatureSubsetStrategy: feature level sampling per each bagging job. 1 means sample all features, if you set it to smaller one like 0.5, more bagging jobs needed. Range is in (0, 1].
 
