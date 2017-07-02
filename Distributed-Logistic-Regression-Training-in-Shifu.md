@@ -14,13 +14,14 @@ Logistic Regression model is natively supported in Shifu, the training process i
     "params" : {
       "LearningRate" : 0.1,
       "Propagation" : "Q",
-      "L1orL2" : "L1"
+      "L1orL2" : "L1",
+      "RegularizedConstant": 1
     },
   },
 ```
 
   * params::LearningRate: learning rate setting, 0.1-2 is a good choice
-  * params::Propagation during calculate weights: Q for QuickPropagation, B for BackPropagation, R for ResilientPropagation
-  * params::L1orL2: Regularization level
-  * params::L1orL2: Regularized constant, default value 0
+  * params::Propagation during calculate weights: Q for QuickPropagation, B for BackPropagation, R for ResilientPropagation, this LR leverages NN propagation to update weights by gradients
+  * params::L1orL2: Regularization level, NONE, L1 or L2
+  * params::RegularizedConstant: Regularized constant, default value 0
 
