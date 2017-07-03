@@ -14,8 +14,8 @@ Logistic Regression model is natively supported in Shifu, the training process i
     "params" : {
       "LearningRate" : 0.1,
       "Propagation" : "Q",
-      "L1orL2" : "L1",
-      "RegularizedConstant": 1
+      "L1orL2" : "NONE",
+      "RegularizedConstant": 0
     },
   },
 ```
