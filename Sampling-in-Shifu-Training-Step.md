@@ -12,6 +12,8 @@ Cross validation is enabled by this parameter:
 
 If 'numKFold' is set not to -1. The cross validation in training is enabled. With 5 set here, you will see 5 cross validation training job. No matter how other bagging parameters set, Cross validation will ignore them. While how data is selected.
 
+Models after cross validation can also be used in evaluation. All k-fold models will be used if it is cross validastion mode.
+
 ### How Cross Validation Split Data into Training/Validation
 
 In worker, hashcode of each record will be computed according to all selected features. The hashcode formular is:
