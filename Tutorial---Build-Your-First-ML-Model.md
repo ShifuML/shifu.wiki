@@ -47,7 +47,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
             "source" : "HDFS",
             "dataPath" : "hdfs:/user/shifu/DataSet1",
             "dataDelimiter" : "|",
-            "headerPath" : "hdfs:/user/pengzhang/DataSet1/.pig_header",
+            "headerPath" : "hdfs:/user/shifu/DataSet1/.pig_header",
             "headerDelimiter" : "|",
             "filterExpressions" : "",
             "weightColumnName" : "",
