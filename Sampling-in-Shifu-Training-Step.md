@@ -46,7 +46,10 @@ Bagging are supported well in Shifu, how Shifu do bagging with sampling.
 * 'baggingSampleRate', after data is split into training/validation, then baggingSampleRate is effective to do sampling in training data. Here for real training data is 80% data then sampling 90% training data which is 0.8 * 0.9 = 72% data are used in training. 
 * 'baggingWithReplacement' is a flag to do sampling with replacement or not. Be careful this flag only is enabled in 'NN' and 'LR' bagging training. 'RF' random forest will ignore such parameter since all data are sampling with replacement in RF. In 'GBT', such parameter will also be ignored, sampling in 'GBT' is without replacement no matter set true or false.
 
-** Sampling in Tree Model
+### Column Sampling in Neural Network
+If you set 'FeatureSubsetStrategy' in params in NN training, column sampling will enabled in neural network training. You can test such parameter by adding more bagging jobs.
+
+## Sampling in Tree Ensemble Model
 
 ### Sampling in Random Forest
 
