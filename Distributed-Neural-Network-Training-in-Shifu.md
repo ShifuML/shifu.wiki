@@ -55,6 +55,12 @@ Neural Network model is supported in Shifu based on [encog](http://www.heatonres
   * 'tanh' is better in most cases we evaluated for hidden layer activation function.
   * 'R' resilient propagation is better in most cases compared with back and quick propagation.
 
+## Binary Format Neural Network Model
+
+In bmodels folder next to models folder, you will see binary models there, with binary model format, it is compressed well and can be executed by [Model Engine](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java) with better performance compared with jPMML.
+
+Shifu also support to export multiple bagging models into one binary bagging model. If you trained 5 models, by using 'shifu export -t bagging' you can see one unified model in <model set folder>/onebaggingmodel folder. With our own  [Model Engine](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java), no need do transform several times, and users can treat it like one model.
+
 ## References
   
   * [Encog](http://www.heatonresearch.com/encog/)
