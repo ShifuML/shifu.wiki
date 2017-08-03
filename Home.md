@@ -30,6 +30,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Sampling in Shifu Training Step](Sampling-in-Shifu-Training-Step)
 * [Dropout Support in NN/GBDT](Dropout-Support-in-NN-and-GBDT)
 * [Shifu Best Practices](Shifu-Best-Practices)
+* [How to Deploy a Shifu Model to Production](How-to-Deploy-a-Shifu-Model-to-Production)
 * [Guagua Partial Complete]
 * [How to Tune a Good GBT Model]
 * [Distributed Logistic Regression in Shifu](Distributed-Logistic-Regression-Training-in-Shifu)
