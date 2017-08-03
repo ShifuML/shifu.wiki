@@ -24,6 +24,33 @@ GBDT/RF is natively binary model format in Shifu. You can find such models in yo
 
 As Encog is leveraged in NN training, the default model format is encog format like [example](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/encog.nn). While such encod nn model doesn't contains feature transform part, to support a self-containable model, a binary format model is defined [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/binary.nn). Which can be executed by [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java). The only dependencies are shifu-*.jar, guagua-*.jar, encog-core-3.0.0.jar and slf4j log jars.
 
+### One Unified NN Bagging Model
+
+In the before, if 5 bagging models are generated, they are independent ; in production, such 5 models have been deployed and executed independently. 
+
+Shifu supports a unified NN Bagging model for both PMML and binary format by these two commands:
+
+```bash
+shifu export -t bagging
+```
+
+```bash
+shifu export -t baggingpmml
+```
+
+The first bagging model, which is in  local onebaggingmodel/model.bnn, is nn binary model can be executed by the same [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java). The second command will export a pmml bagging model in pmmls folder.
+
+The advantage for unified NN bagging model is the performance, since norm in it only need one time processing. While pmml is not.
+
+
+
+
+
+
+
+
+ 
+
 
 
 
