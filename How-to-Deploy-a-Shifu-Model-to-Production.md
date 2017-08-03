@@ -16,6 +16,16 @@ An example of tree ensemble model (RF/GBDT) can be found in [Tree PMML Model](ht
 
 ## Native Binary Format
 
+### GBDT/RF Binary Model
+
+GBDT/RF is natively binary model format in Shifu. You can find such models in your local models folder with postfix .rf or .gbt. The reason to compress the model to get a smaller size in case of some applications like GBDT with 3000 trees. Our test in 3000 trees with depth 6 is about 4MB. The example model can be found [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/cam1.gbt). Execution code is [IndependentTreeModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/dt/IndependentTreeModel.java). The only dependency is shifu-*.jar and guagua-*.jar, which is very easy to be integrated into your production code. Check here for [pom dependency](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/pom.xml). 
+
+### NN Binary Format
+
+As Encog is leveraged in NN training, the default model format is encog format like [example](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/encog.nn). While such encod nn model doesn't contains feature transform part, to support a self-containable model, a binary format model is defined [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/binary.nn). Which can be executed by [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java). The only dependencies are shifu-*.jar, guagua-*.jar, encog-core-3.0.0.jar and slf4j log jars.
+
+
+
 
 
 
