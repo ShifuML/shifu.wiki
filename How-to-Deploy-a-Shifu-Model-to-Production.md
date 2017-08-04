@@ -1,4 +1,4 @@
-Shifu is not only a model training framework which is used to train a high-performance machine learning model, but also a good execution framework to support different kinds of model format. The major formats are two, one is PMML- standard machine learning model description, the other is native binary model format. PMML format and native format are both supported in LR/NN/RF/GBDT algorithms. 
+Shifu is not only a high-performance machine learning model training framework, but also a good execution framework to support different kinds of model formats. The major formats are two in Shifu, one is [PMML](http://dmg.org/pmml/v4-3/GeneralStructure.html) - standard machine learning model description, the other is native binary model format. PMML format and native format are both supported in LR/NN/RF/GBDT algorithms. 
 
 ## PMML 
 
