@@ -4,21 +4,21 @@ Shifu is not only a high-performance machine learning model training framework, 
 
 ### How to Export to a PMML Model
 
-After model is trained well in train step, by export command you can export to pmml format 
+After model is trained well in train step, by using export command you can get a PMML models in local pmmls folder. 
 
 ```bash
 shifu export -t pmml
 ```
 
-An example of NN exported PMML model can be found in [NN PMML](https://github.com/zhangpengshan/shifu-nn-run-example/blob/master/nn-model-run-example/src/main/resources/model/ATOM17_SEG3_35.pmml). By using [jPMML](https://github.com/jpmml/jpmml), such model is executed well, sample code can be found in [NN Example Code](https://github.com/zhangpengshan/shifu-nn-run-example/blob/master/nn-model-run-example/src/main/java/ml/shifu/nn/Main.java). 
+Sample NN PMML model can be found in [NN PMML](https://github.com/zhangpengshan/shifu-nn-run-example/blob/master/nn-model-run-example/src/main/resources/model/ATOM17_SEG3_35.pmml). By using [jPMML](https://github.com/jpmml/jpmml), such model is executed well in prediction, sample code can be found in [NN Example Code](https://github.com/zhangpengshan/shifu-nn-run-example/blob/master/nn-model-run-example/src/main/java/ml/shifu/nn/Main.java)， which means in production you can deploy such PMML model by a PMML execution engine.
 
-An example of tree ensemble model (RF/GBDT) can be found in [Tree PMML Model](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/model-5.pmml). Such model can also be executed by [jPMML](https://github.com/jpmml/jpmml). 
+Sample tree ensemble model (RF/GBDT) can be found in [Tree PMML Model](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/model-5.pmml). Such model can also be executed by [jPMML](https://github.com/jpmml/jpmml). 
 
 ## Native Binary Format
 
 ### GBDT/RF Binary Model
 
-GBDT/RF is natively binary model format in Shifu. You can find such models in your local models folder with postfix .rf or .gbt. The reason to compress the model to get a smaller size in case of some applications like GBDT with 3000 trees. Our test in 3000 trees with depth 6 is about 4MB. The example model can be found [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/cam1.gbt). Execution code is [IndependentTreeModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/dt/IndependentTreeModel.java). The only dependency is shifu-*.jar and guagua-*.jar, which is very easy to be integrated into your production code. Check here for [pom dependency](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/pom.xml). 
+GBDT/RF is native binary model format in Shifu. After training such models can be found in your local models folder with postfix rf or gbt. The reason to compress the model is to get a smaller size in case of some applications like GBDT with 3000 trees. Our test in 3000 trees with depth 6 is about 4MB. Sample model can be found [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/cam1.gbt). Binary execution engine code is [IndependentTreeModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/dt/IndependentTreeModel.java). The only dependency to depeloy such prediction engine is shifu-*.jar and guagua-*.jar, which is very easy to be integrated into your production code. Check here for [jar dependency](https://github.com/zhangpengshan/shifu-tree-run-example/blob/master/tree-model-run-example/src/main/bash/run.sh#L45). 
 
 ### NN Binary Format
 
