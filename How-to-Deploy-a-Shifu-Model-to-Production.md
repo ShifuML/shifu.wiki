@@ -28,13 +28,13 @@ As Encog is leveraged in NN training, the default model format is encog format l
 
 The reason why binary format is to get smaller model and the average SLA is much better compared with PMML NN model. Our execution predicts a average 2ms NN model, while it is 10ms in jPMML engine. 
 
-### One Unified NN Bagging Model
+### One Unified NN/RF/GBDT Bagging Model
 
 In the before, if 5 bagging models are generated, they are independent model specs; and in production, such 5 models have to be deployed and executed independently. This causes two issues:
  1. Not easy to deploy
  2. Bad efficiency in prediction since every model needs to do transform before feeding into NN prediction.
 
-To solve such issues, Shifu supports a unified NN Bagging model for both PMML and binary format by these two commands:
+To solve such issues, Shifu supports a unified NN/RF/GBDT Bagging model for both PMML and binary format by these two commands:
 
 ```bash
 shifu export -t bagging
@@ -44,7 +44,7 @@ shifu export -t bagging
 shifu export -t baggingpmml
 ```
 
-The first bagging model, which is in local onebaggingmodel/model.bnn, is nn binary model can be executed by the same [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java). The second command will export one PMML bagging model in pmmls folder.
+The first bagging model, which is in local onebaggingmodel/model.bnn(model.brf or model.bgbt), is binary model can be executed by the same [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java) or [IndependentTreeModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/dt/IndependentTreeModel.java). The second command will export one PMML bagging model in pmmls folder.
 
 One bagging native model is proved to be a good performance in production because of high-efficient prediction engine in Shifu and feature transform will be executed once no matter how many models. So far, although PMML unified bagging model is only one model spec but feature transform still not once.
 
