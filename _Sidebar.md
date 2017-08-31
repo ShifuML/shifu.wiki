@@ -1,2 +1,2 @@
-[DOWNLOAD](https://github.com/ShifuML/shifu/wiki/shifu-0.10.5-hdp-yarn.tar.gz)
+[DOWNLOAD](https://github.com/ShifuML/shifu/wiki/shifu-0.10.0-hdp-yarn.tar.gz)
 
