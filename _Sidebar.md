@@ -1,1 +1,1 @@
-![DOWNLOAD](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/download.png)
+![[DOWNLOAD](https://github.com/ShifuML/shifu/wiki/shifu-0.10.0-hdp-yarn.tar.gz)](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/download.png)
