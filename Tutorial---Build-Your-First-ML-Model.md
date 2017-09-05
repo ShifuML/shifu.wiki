@@ -2,7 +2,7 @@
 
 ![Shifu Pipeline](https://github.com/ShifuML/shifu/blob/develop/images/wiki/pipline.png)
 
-This picture shows Shifu's whole pipeline and just do some json configurations, whole pipeline will be executed and later you can get your first ML model.
+This picture shows Shifu's whole pipeline and just with some json configurations, whole pipeline will be executed and later you can get your first ML model and evaluation result.
 
 ## How to Install Shifu
 
@@ -35,7 +35,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
        
        ```json
          "basic" : {
-            "name" : "turorial",
+            "name" : "turtorial",
             "author" : "shifu",
             "description" : "Created at 2016-11-28 20:08:31",
             "version" : "0.2.0",
@@ -136,7 +136,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
      'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model stability very well.
      
-* Mew `shifu varsel` In Shifu 0.10.0
+* New `shifu varsel` In Shifu 0.10.0
 
   After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
 
@@ -199,7 +199,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      
      * Distributed Logistic Regression / Neural Network / Tree Ensemble training are supported if runMode is 'dist'
      * Bagging and validation are native supported with just a configuration
-     * All distributed training are fault tolerance and tested well in busy shared cluster. Straggler issue is solved well to make sure training running smoothly in Hadoop cluster.
+     * All distributed training are fault tolerance and tested well in a busy shared Hadoop cluster. Straggler issue is solved well to make sure training running smoothly in Hadoop cluster.
 
      ```json
         "train" : {
