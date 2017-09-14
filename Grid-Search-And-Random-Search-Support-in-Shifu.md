@@ -1,6 +1,8 @@
 ## Grid Search in Shifu
 
-If you set parameters in train#params to list, training in Shifu will be treated as Grid Search.
+#### Configure through train#params
+
+If you set parameters in train#params to list, training in Shifu will be treated as Grid Search. All combinations will be treated as model training parameters.
 
 ```json
     "params" : {
@@ -12,7 +14,17 @@ If you set parameters in train#params to list, training in Shifu will be treated
     },
 ```
 
-All combinations will be treated as model training parameters and after a model is trained, last validation error is used to select the best one. At last, when you check your ModelConfig.json with best parameters setting well.
+#### Configure through file (since version 0.11.0)
+
+You can also use an external file to set Grid Search params. In this case, you need to set train#gridConfigFile to a local file path, relative or absolute. Each line in the configuration file should be <param name>:<param value> pairs delimited by ';'. And now, only param combinations you list in file will be treated as model training parameters.
+
+```
+FeatureSubsetStrategy:ONETHIRD;MaxDepth:7
+FeatureSubsetStrategy:0.5;MaxDepth:6
+FeatureSubsetStrategy:0.5;MaxDepth:6:LearningRate:0.04
+```
+
+After a model is trained, last validation error is used to select the best one. At last, when you check your ModelConfig.json with best parameters setting well.
 
 ## Random Search in Shifu
 
@@ -40,6 +52,28 @@ The same as NN, just set parameters in training to be list, training will be tre
         "MaxStatsMemoryMB": 256,
         "Impurity":"variance",
         "LearningRate": [0.1, 0.5, 0.05],
+        "MinInstancesPerNode": 1,
+        "MinInfoGain": 0.0,
+        "Loss": "squared"
+    },
+```
+
+You can also put grid search param combinations in a file, e.g. grid.conf.
+
+```
+TreeNum:10;FeatureSubsetStrategy:ALL;LearningRate:0.1
+TreeNum:10;FeatureSubsetStrategy:ALL;LearningRate:0.5
+TreeNum:50;FeatureSubsetStrategy:ONETHIRD;LearningRate:0.5
+TreeNum:100;FeatureSubsetStrategy:HALF;LearningRate:0.05
+```
+
+And train#params would hold common/default param values.
+
+```json
+    "params" : {
+        "MaxDepth": 8,
+        "MaxStatsMemoryMB": 256,
+        "Impurity":"variance",
         "MinInstancesPerNode": 1,
         "MinInfoGain": 0.0,
         "Loss": "squared"
