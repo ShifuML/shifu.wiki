@@ -97,7 +97,8 @@ For RF, each tree should be a better-predictive model compared with GBT, max dep
         "MaxDepth": 14,                 
         "Impurity":"variance",                     
         "MinInstancesPerNode": 5,       
-        "MinInfoGain": 0.0            
+        "MinInfoGain": 0.0,
+        "Loss": "squared"    
     },
 ```
 
