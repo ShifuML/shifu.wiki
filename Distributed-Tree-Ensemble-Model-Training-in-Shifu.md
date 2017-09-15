@@ -60,7 +60,7 @@ Please be notice that 'numTrainEpochs' is better to set a larger value like 2000
 
 ### Model Performance
 
-Compared with our production models in H2O GBT, our model with 800 trees is a little better in recall which is 83.3% compared with 82.97%. With 5 bagging of GBT models, Shifu GBT reaches 85.3% best catch rate.
+Compared with our production models in H2O GBT, our model with 800 trees is better in recall which is 84.3% compared with 82.97%. With 5 bagging of GBT models, Shifu GBT reaches 85.3% best recall (catch rate).
 
 ### Model Run Time Performance
 
@@ -97,7 +97,7 @@ For RF, each tree should be a better-predictive model compared with GBT, max dep
         "MaxDepth": 14,                 
         "Impurity":"variance",                     
         "MinInstancesPerNode": 5,       
-        "MinInfoGain": 0.0,               
+        "MinInfoGain": 0.0            
     },
 ```
 
