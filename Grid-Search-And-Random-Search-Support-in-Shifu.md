@@ -58,8 +58,34 @@ The same as NN, just set parameters in training to be list, training will be tre
     },
 ```
 
-You can also put grid search param combinations in a file, e.g. grid.conf.
+## Grid Search Configuration File Support in Shifu
 
+You can also put grid search param combinations in a file, e.g. grid.conf in below.
+
+```json
+  "train" : {
+    "baggingNum" : 1,
+    "baggingWithReplacement" : false,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.1,
+    "numTrainEpochs" : 1500,
+    "isContinuous" : false,
+    "workerThreadCount" : 4,
+    "algorithm" : "GBT",
+    "gridConfigFile" : "grid.conf",
+    "params" : {
+        "MaxDepth": 8,
+        "MaxStatsMemoryMB": 256,
+        "Impurity":"variance",
+        "MinInstancesPerNode": 1,
+        "MinInfoGain": 0.0,
+        "Loss": "squared"
+    },
+    "customPaths" : {}
+  },
+```
+
+Contents in grid.conf file can be this format: 
 ```
 TreeNum:10;FeatureSubsetStrategy:ALL;LearningRate:0.1
 TreeNum:10;FeatureSubsetStrategy:ALL;LearningRate:0.5
@@ -67,7 +93,7 @@ TreeNum:50;FeatureSubsetStrategy:ONETHIRD;LearningRate:0.5
 TreeNum:100;FeatureSubsetStrategy:HALF;LearningRate:0.05
 ```
 
-And train#params would hold common/default param values.
+And train#params would hold common/default param values. Even your set grid search format in below, only combinations in the file are supported.
 
 ```json
     "params" : {
