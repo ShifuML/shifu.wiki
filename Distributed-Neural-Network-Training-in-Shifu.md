@@ -67,6 +67,29 @@ Shifu also support to export multiple bagging models into one binary bagging mod
 
 ![RELU Performance](https://github.com/ShifuML/shifu/wiki/images/relu-perf.png)
 
+In such testing of NN with RELU, the normalization is WOE_ZSCALE and the training parameters is in below:
+
+```json
+  "train" : {
+    "baggingNum" : 1,
+    "baggingWithReplacement" : false,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.1,
+    "numTrainEpochs" : 1500,
+    "isContinuous" : false,
+    "workerThreadCount" : 4,
+    "algorithm" : "NN",
+    "params" : {
+      "Propagation" : "R",
+      "LearningRate" : 0.1,
+      "NumHiddenLayers" : 1,
+      "NumHiddenNodes" : [ 50 ],
+      "ActivationFunc" : [ "relu" ]
+    },
+    "customPaths" : {}
+  },
+```
+
 ## References
   
   * [Encog](http://www.heatonresearch.com/encog/)
