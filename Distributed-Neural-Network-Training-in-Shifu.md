@@ -90,6 +90,9 @@ In such testing of NN with RELU, the normalization is WOE_ZSCALE and the trainin
   },
 ```
 
+One things is that 'relu' is not supported in PMML, so Shifu PMML doesn't support relu either, for model deployment, please check Shifu model engine in this [page](https://github.com/ShifuML/shifu/wiki/How-to-Deploy-a-Shifu-Model-to-Production).
+
+
 ## References
   
   * [Encog](http://www.heatonresearch.com/encog/)
