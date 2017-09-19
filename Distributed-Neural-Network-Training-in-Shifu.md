@@ -61,10 +61,16 @@ In bmodels folder next to models folder, you will see binary models there, with 
 
 Shifu also support to export multiple bagging models into one binary bagging model. If you trained 5 models, by using 'shifu export -t bagging' you can see one unified model in <model set folder>/onebaggingmodel folder. With our own  [Model Engine](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java), no need do transform several times, and users can treat it like one model.
 
+## RELU Activation Support 
+
+'relu' is supported as activation function like 'sigmoid', 'tanh' from Shifu 0.10. Below test result show 'relu' is more stable than 'sigmoid' and 'tanh'.
+
+![RELU Performance](https://github.com/ShifuML/shifu/wiki/images/relu-perf.png)
+
 ## References
   
   * [Encog](http://www.heatonresearch.com/encog/)
-  * [How to set hidder layer?] (http://stats.stackexchange.com/questions/63152/what-does-the-hidden-layer-in-a-neural-network-compute)
+  * [How to set hidden layer?](http://stats.stackexchange.com/questions/63152/what-does-the-hidden-layer-in-a-neural-network-compute)
   * [Back propagation](https://en.wikipedia.org/wiki/Backpropagation)
   * [Resilient propagation](https://en.wikipedia.org/wiki/Rprop)
 
