@@ -92,6 +92,33 @@ In such testing of NN with RELU, the normalization is WOE_ZSCALE and the trainin
 
 One things is that 'relu' is not supported in PMML, so Shifu PMML doesn't support relu either, for model deployment, please check Shifu model engine in this [page](https://github.com/ShifuML/shifu/wiki/How-to-Deploy-a-Shifu-Model-to-Production).
 
+## Loss Type Support
+
+Before Shifu 0.11.0, only squared loss is supported in Shifu NN while cross-entropy is a popular loss function which has better robustness in prediction. It is supported in Shifu 0.11.0 (now in develop branch 0.11.0-SNAPSHOT). Such parameter 'Loss' can be set in train#params:
+
+```json
+  "train" : {
+    "baggingNum" : 1,
+    "baggingWithReplacement" : false,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.1,
+    "numTrainEpochs" : 1500,
+    "isContinuous" : false,
+    "workerThreadCount" : 4,
+    "algorithm" : "NN",
+    "params" : {
+      "Propagation" : "R",
+      "LearningRate" : 0.1,
+      "NumHiddenLayers" : 1,
+      "NumHiddenNodes" : [ 50 ],
+      "Loss" : "squared",  
+      "ActivationFunc" : [ "relu" ]
+    },
+    "customPaths" : {}
+  },
+```
+
+Cross-entropy loss is 'log' of 'Loss' parameter. From testing, not bad performance change in cross-entropy loss compared with squared loss. (May be better in some cases, should add more tests)
 
 ## References
   
