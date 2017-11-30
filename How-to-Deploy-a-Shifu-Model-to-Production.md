@@ -22,11 +22,15 @@ GBDT/RF is native binary model format in Shifu. After training such models can b
 
 Compared with PMML format tree ensemble model, our execution engine performs much better for SLA. For 2000 depth-6 trees, the average execution time is 3ms while PMML is over 50ms.
 
+Please check [code](https://github.com/zhangpengshan/shifu-tree-run-example) for such binary model scoring.
+
 ### NN Binary Format
 
 As Encog is leveraged in NN training, the default model format is encog format like [example](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/encog.nn). While such Encog NN model doesn't contain feature transform part, to support a self-containable model, a binary format model is defined, check one sample [here](https://github.com/ShifuML/shifu/blob/develop/src/test/resources/dttest/model/nn/binary.nn). This binary model can be executed by [IndependentNNModel](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/nn/IndependentNNModel.java). The only dependencies are shifu-*.jar, guagua-*.jar, encog-core-3.0.0.jar and slf4j log jars.
 
 The reason why binary format is to get smaller model and the average SLA is much better compared with PMML NN model. Our execution predicts a average 2ms NN model, while it is 10ms in jPMML engine. 
+
+Please check [code](https://github.com/zhangpengshan/shifu-nn-run-example/blob/master/nn-model-run-example/src/main/java/ml/shifu/nn/IndeMain.java) for such binary model scoring.
 
 ### One Unified NN/RF/GBDT Bagging Model
 
