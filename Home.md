@@ -27,7 +27,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Assembling Models - Shifu combo](Assembling-models---Shifu-combo)
 * [CSV Format Support in Shifu](CSV-Format-Support-in-Shifu)
 * [Correlation Computing in Shifu](Correlation-Computing-in-Shifu)
-* [Sampling in Shifu Training Step](Sampling-in-Shifu-Training-Step)
+* [Sampling & Filtering in Shifu Training Step](Sampling-&-Filtering-in-Shifu-Training-Step)
 * [Dropout Support in NN/GBDT](Dropout-Support-in-NN-and-GBDT)
 * [Shifu Best Practices](Shifu-Best-Practices)
 * [How to Deploy a Shifu Model to Production](How-to-Deploy-a-Shifu-Model-to-Production)
