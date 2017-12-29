@@ -86,7 +86,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
    
 * `cd <dataset name>;shifu init`
 
-     All next steps from init should be run in <data set folder>, this design is to make sure your running in different data sets are doable. 
+     All next steps from init should be run in (data set folder), this design is to make sure your running in different data sets are doable. 
 
      Init step will create another important file which is ColumnConfig.json near ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
      
@@ -94,7 +94,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
 * `shifu stats`
    
-     Stats step is used to collect statistics like mean, stddev, ks and other info by using MapReduce/Pig/Spark jobs.
+     Stats step is used to collect statistics like mean, stddev, KSand other info by using MapReduce/Pig/Spark jobs.
 
      ```json
            "stats" : {
@@ -116,9 +116,9 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
 * `shifu norm`
      
-     For logistic regression or neural network models, training input data should be normalized like z-score normalization or maxmin normalization. Such normalization methods are both supported in this step.
+     For logistic regression or neural network models, training input data should be normalized like z-score normalization or max-min normalization or woe normalization. Such normalization methods are allsupported in this step.
      
-     For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to cleaning data for further training.
+     For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to cleaning data for further training. Start from shifu 0.10.0, by run norm which will generate both real normalization outputs and cleaned data outputs form tree model input.
 
      ```json
         "normalize" : {
@@ -132,9 +132,9 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      * normalize::stdDevCutOff: stddev cut off for zscore, if abs value after zscore are still larger than this value, will be cut off to this value.
      * normalize::sampleRate: samplining data for next step training.
      * normalize::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
-     * normalize::normType: can be 'zscale'/'zscore', 'maxmin', 'woe'.
+     * normalize::normType: can be 'zscale'/'zscore', 'maxmin', 'woe', 'woe_zscale', case insensitive.
 
-     'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model stability very well.
+     'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model performance very well.
      
 * New `shifu varsel` In Shifu 0.10.0
 
@@ -157,9 +157,9 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      * varSelect::filterEnable: If enable filter in variable selection
      * varSelect::filterNum: The number of variables need to be selected for model training, filterNum has higher priority than filterOutRatio, in another word, once filterNum is set filterOutRatio is ignored.
      * varSelect::filterOutRatio: ratio of variables should be filtered out after running **shifu varselect**
-     * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'FI'
+     * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'ST', 'FI'
 
- For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
+ Feature selection by 'KS' or 'IV' are coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature  selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
 
 * Old `shifu varsel` Before Shifu 0.10.0
 
@@ -199,7 +199,8 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      
      * Distributed Logistic Regression / Neural Network / Tree Ensemble training are supported if runMode is 'dist'
      * Bagging and validation are native supported with just a configuration
-     * All distributed training are fault tolerance and tested well in a busy shared Hadoop cluster. Straggler issue is solved well to make sure training running smoothly in Hadoop cluster.
+     * All distributed training are fault tolerance and tested well in a busy shared Hadoop cluster. Straggler issue is solved well to make sure training running smoothly in cluster.
+     * Bagging can based on different parameters and different bagging data which is enabled by just set baggingSampleRate.
 
      ```json
         "train" : {
@@ -222,7 +223,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
         },
      ```
 
-     * train::baggingNum: How many models will be trained.
+     * train::baggingNum: How many models will be trained. In DIST mode, this means how many training jobs, each job is to train one model.
      * train::baggingWithReplacement: If bagging is combined with replacement sampling like Random Forest.
      * train::baggingSampleRate: How many training data will be used in training and validation, by default it is 1.
      * train::validSetRate: How many data are for validation data, others are for training
@@ -268,10 +269,14 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      ```
      
      * Evaluation supports multiple evaluation data set setting.
-     * evals::dataSet: most time are the same as the ones in dataSet part
+     * evals::dataSet: most time are the same as the ones in dataSet part, data path and schema can be specified in eval even different compared with training data set.
      * evals::performanceBucketNum: Bucket number to check points in final report.
      * evals::performanceScoreSelector: By default it is mean value for all bagging models.
+     * evals::scoreMetaColumnNameFile: this is a file name, such file specifies champion model score field name in eval data set and such performance will be set together in eval data set performance chart for comparison.
 
-     Evaluation results can be found in console like AUC or Gain Chart, Precision-Recal chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance.
+
+     Evaluation results can be found in console like AUC or Gain Chart, Precision-Recall chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance in json or html formats.
+     Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
+
  
      
