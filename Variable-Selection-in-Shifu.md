@@ -52,14 +52,14 @@ In stats step, KS and IV value are computed per each feature and used for variab
   * FI – Feature Importance - Works only for tree models.If filterEnabled is set to false, will read an existing tree model and output feature importance values into **featureImportance/all.fi** file. If filterEnabled is set to true, a new tree model will be trained based on training settings and used for variable selection.
 
 ## Sensitivity Analysis for Variable Selection
-  * SE – Sesitivity analysis
-  * ST – Sensitivity analysis comparing with target model 
+  * SE – Sensitivity analysis comparing with target value 
+  * ST – Sensitivity analysis comparing with target value 
 ![Sensitivity Analysis](https://github.com/ShifuML/shifu/blob/develop/images/wiki/se.PNG)
 
 This solution works well in neural network model variable selection.
 
   * Train a model at first
-  * Per each instance in training data, each time drop one feature and compute new score, based on such score, compute diff with original score
+  * Per each instance in training data, each time drop one feature and compute new score, based on such score, compute diff with original score (SE) or target value (ST)
   * For all training data, compute mean and stddev per each diff and sort in descending for mean
   * Remove 5% configurated by user
   * Redo the same cycle until meets final number of features.
