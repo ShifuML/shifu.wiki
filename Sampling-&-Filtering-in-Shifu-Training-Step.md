@@ -1,3 +1,5 @@
+## Filter
+
 Filtering supported in Shifu is very flexible. If you have one input data set but you would only train a part of data, you can specify your filterExpressions:
 
          "dataSet" : {
