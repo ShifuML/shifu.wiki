@@ -6,6 +6,7 @@
   * EqualTotal
   * EqualPositive
   * EqualNegative
+  * DynamicBinning
 
 ## Default Binning Algorithm
 
@@ -25,3 +26,10 @@ Sort in MR is leveraged, while still performance issue in big data.
   * Information Value (IV)
   * [Woe Transform](https://github.com/ShifuML/shifu/wiki/Variable%20Transform%20in%20Shifu)
   * [Tree Model Training](https://github.com/ShifuML/shifu/wiki/Distributed%20Tree%20Ensemble%20Model%20Training%20in%20Shifu)
+
+## Rebin Support in Shifu
+
+ If binning is not good in stats step, we can also do rebin to merge some small bins together to make distribution better:
+```shell
+shifu stats -rebin -n 30 -ivr 0.98 -bic 2000
+```
