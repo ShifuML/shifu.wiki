@@ -1,10 +1,10 @@
-One of Shifu's pros is an end-to-end modeling pipeline in machine learning. With only configurations settings, a whole machine pipeline can be built and model can be much more easy to develop and push to production.
+One of Shifu's pros is an end-to-end modeling pipeline in machine learning. With only configurations settings, a whole machine learning pipeline can be built and model can be much more easy to develop and push to production.
 
 ## Pipeline in Shifu
 
 ![Shifu Pipeline](https://github.com/ShifuML/shifu/raw/develop/images/wiki/pipline.png)
 
-Shifu is designed per each step in whole pipeline and command are all step names. Configurations are in ModelConfig.json and ColumnConfig.json.
+Shifu is designed per each step in whole pipeline and commands are all step names. Configurations are in ModelConfig.json and ColumnConfig.json.
 
 Steps are built well in Shifu to support end-to-end machine learning model training.
   * 'new': create a data set for specified model training; user can set data path, headers and data schema well
