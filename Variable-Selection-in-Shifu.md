@@ -63,3 +63,7 @@ This solution works well in neural network model variable selection.
   * For all training data, compute mean and stddev per each diff and sort in descending for mean
   * Remove 5% configurated by user
   * Redo the same cycle until meets final number of features.
+
+## FAQ
+### How To Do Feature Selection in GBT/RF Model Training?
+
