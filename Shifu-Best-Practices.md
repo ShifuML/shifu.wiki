@@ -28,4 +28,31 @@ hadoopJobQueue=<your queue>
 
 ## Continuous training: isContinuous
 
-  IN File: your ModelConfig.json #train part; If you’d like to train 1000 iterations, whole job may be 2 hours, for stability, you can train 500 iterations firstly and then start train step again to do continuous training if isContinuous is set to true.
+  In File: your ModelConfig.json #train part; If you’d like to train 1000 iterations, whole job may be 2 hours, for stability, you can train 500 iterations firstly and then start train step again to do continuous training if isContinuous is set to true.
+
+## How to Support Two Types of Running with the Same Input?
+
+  By specifying  your ModelConfig.json #train customizedPaths, Input training path can be changed to a dedicated folder path. This is flexible if you have a data set run to train and you'd like to trigger another training job with different parameters, you can copy ModelConfig and ColumnConfig to other data set and specify the training input data to the same data path. Which can make new shifu running start from training.
+
+```json
+    "customPaths" : { 
+          "normalizedDataPath" : "/apps/risk/demo/tmp/NormalizedData/",
+          "cleanedDataPath" : "/apps/risk/demo/tmp/CleanedData/",
+    }
+```
+
+## Can I Specify Different Validation Set and Not to Use Sampling to Get Validation Set?
+
+  By set validationDataPath in dataSet part, schema should be the same as training dataHeader, then no matter how you set baggingSampleRate in training, such data set will be used as validation set.
+
+```json
+  "dataSet" : {
+    "source" : "hdfs",
+    "dataPath" : "/apps/risk/data/dev/",
+    "dataDelimiter" : "\u0007",
+    "headerPath" : "/apps/risk/data/dev/.pig_header",
+    "headerDelimiter" : "\u0007",
+    "validationDataPath" : "/apps/risk/data/validation/"
+    ...
+  }
+```
