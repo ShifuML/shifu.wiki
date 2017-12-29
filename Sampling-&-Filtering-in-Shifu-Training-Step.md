@@ -1,3 +1,13 @@
+Filtering supported in Shifu is very flexible. If you have one input data set but you would only train a part of data, you can specify your filterExpressions:
+
+         "dataSet" : {
+           "dataPath" : "...",
+           ...
+           "filterExpressions" : "type == 'DEV'",
+           ...
+          }
+In eval part, such kind of filters can also be set there and the filter expressions are supported by JExpression format: http://commons.apache.org/proper/commons-jexl/reference/syntax.html.
+
 Bagging/cross validation/grid search are features supported well in Shifu. While most of such features leverage bagging to split training/validation data set. This page explains how Shifu sampling performs in different algorithms or in different feature scenarios.
 
 ## Cross Validation
