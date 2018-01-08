@@ -8,7 +8,8 @@ Neural Network model is supported in Shifu based on [encog](http://www.heatonres
   * Each worker collects gradients on each connection of neural network settings and send back to master
   * Master accumulates all gradients and get a updated model based on global gradients and send new model to workers
   * Workers continue working on collecting gradients based on current model
-  * Model training will be stopped according to max iterations.
+  * Model training will be stopped according to max iterations set or early stop if enabled.
+  * Bagging of different NN model parameters are also supported.
 
 ## Configurations in Neural Network Model Training
 
@@ -37,7 +38,7 @@ Neural Network model is supported in Shifu based on [encog](http://www.heatonres
   * params::ActivationFunc: activation functions in all layers, can be 'sigmoid', 'tanh', 'relu', ...
   * params::LearningRate: learning rate setting, 0.1-2 is a good choice
   * params::DropoutRate: dropout ratio in each weight updating per epoch
-  * params::Propagation: Q for QuickPropagation, B for BackPropagation, R for ResilientPropagation
+  * params::Propagation: Q for QuickPropagation, B for BackPropagation, R for ResilientPropagation, no need set learning rate if set R propagation.
   * params::FeatureSubsetStrategy: feature level sampling per each bagging job. 1 means sample all features, if you set it to smaller one like 0.5, more bagging jobs needed. Range is in (0, 1].
 
   The differences in different algorithms are in part of params and model parameters are different.
