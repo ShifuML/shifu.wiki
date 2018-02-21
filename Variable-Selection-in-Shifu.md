@@ -52,7 +52,7 @@ In stats step, KS and IV value are computed per each feature and used for variab
   * FI – Feature Importance - Works only for tree models.If filterEnabled is set to false, will read an existing tree model and output feature importance values into **featureImportance/all.fi** file. If filterEnabled is set to true, a new tree model will be trained based on training settings and used for variable selection.
 
 ## Sensitivity Analysis for Variable Selection
-  * SE – Sensitivity analysis comparing with target value 
+  * SE – Sensitivity analysis comparing with model output 
   * ST – Sensitivity analysis comparing with target value 
 ![Sensitivity Analysis](https://github.com/ShifuML/shifu/blob/develop/images/wiki/se.PNG)
 
