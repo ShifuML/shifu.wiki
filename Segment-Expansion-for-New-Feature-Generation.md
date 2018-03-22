@@ -26,6 +26,9 @@ Each line will be treated as one segment, detailed filter definition can be foun
 
 Such new features in ColumnConfig.json will be applied in norm, train, varselect, eval steps like a normal feature for further usage.
 
+## PMML Support
+
+Such segment model in Neural Network of Shifu is also supported to be exported as PMML format. In PMML, transform logic will reference feature as input even in segment expansion features. Just use 'shifu export' without change segment.expansion.file definition. 
 
 
  
