@@ -67,7 +67,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
        * dataSet::dataPath is the data path for model training. If 'hdfs' source, dataPath should be files or folders in HDFS; Regex expression is supported here, for example: you can use such dataPath: hdfs:/user/shifu/{2016/01,2016/02}/trainingdata; you can take our example data in ${SHIFU_HOME}/example/cancer-judgement/ and push it into your HDFS for testing.
        * dataSet::headerPath: which is a file for data header, if it is null, first line of your dataPath will be parsed as headers.
        * dataSet::dataDelimiter & dataSet::headerDelimiter: how to parse headerPath and dataPath files
-       * dataSet::filterExpressions: User-specified expressions like ' columnA == '2' ' are supported to filter data in stats and training
+       * dataSet::filterExpressions: User-specified expressions like ' columnA == '2' ' are supported to filter data in stats and training, compilcated one like " population=='NSF' or population=='eCHQ' ", more details can be found in http://commons.apache.org/proper/commons-jexl/reference/syntax.html.  
        * dataSet::weightColumnName: if your training or stats are based on weighted columns. For example in our risk training, it should be dollar columns which means our target is to save dollar-wise loss. If not set, it is unit-wised.
        * dataSet::targetColumnName: which column is your target column, please make sure it is successfully configured.
        * dataSet::posTags: elements in such list will be treated as positive like 1 in binary classification.
@@ -116,7 +116,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
 * `shifu norm`
      
-     For logistic regression or neural network models, training input data should be normalized like z-score normalization or max-min normalization or woe normalization. Such normalization methods are allsupported in this step.
+     For logistic regression or neural network models, training input data should be normalized like z-score normalization or max-min normalization or woe normalization. Such normalization methods are all supported in this step.
      
      For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to cleaning data for further training. Start from shifu 0.10.0, by run norm which will generate both real normalization outputs and cleaned data outputs form tree model input.
 
