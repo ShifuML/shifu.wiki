@@ -1,4 +1,4 @@
-One of Shifu's pros is an end-to-end modeling pipeline in machine learning. With only configurations settings, a whole machine learning pipeline can be built and model can be much more easy to develop and push to production.
+One of Shifu's pros is an end-to-end modeling pipeline in machine learning. With only configurations settings, a whole machine learning pipeline can be built and models can be developed and pushed to production much easier.
 
 ## Pipeline in Shifu
 
