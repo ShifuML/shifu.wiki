@@ -31,7 +31,7 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 * `shifu new <dataset name>`
 
     This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
-    1. ModelConfig.json: Some input and model pipeline configurations and which will be discussed more later.
+    1. ModelConfig.json: Some input and model pipeline configurations and they will be discussed more later.
        
        ```json
          "basic" : {
