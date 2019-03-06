@@ -14,7 +14,8 @@ Running Tensorflow in SHIFU is very easy. Just change ModelConfig.json: "train"-
 Any other parameters could be unchanged.
 
 # Advanced Usage
-## conf/global-default.xml: here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
+## conf/global-default.xml: 
+Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
 1. shifu.task.executor.jvm.opts: This is each worker's java memory. Not means memory that tensorflow could use.
 2. shifu.ps.memory: Memory of Parameter server
 3. shifu.ps.vcores: CPU Core of Parameter server
@@ -23,5 +24,8 @@ Any other parameters could be unchanged.
 6. shifu.worker.vcores: CPU Core of each tensorflow worker
 7. shifu.worker.instances: number of workers. We DO NOT recommend user to change it. instead shifu will change it by the number of input files.
 
-
+## scripts/ssgd_monitor.py
+It is tensorflow python script which is executed on each worker/ps container.
+If user want to use more advanced model instead of NN, you could change this file directly.
+Here is reference you need: https://www.tensorflow.org/api_docs/python
 
