@@ -27,5 +27,7 @@ Here we config timeout, worker memory etc. Once parameters has "<!-- Could chang
 ## SHIFU_HOME/scripts/ssgd_monitor.py
 It is tensorflow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
-Here is reference you need: https://www.tensorflow.org/api_docs/python
+Here is reference you need: https://www.tensorflow.org/api_docs/python。
+
+# 
 
