@@ -35,3 +35,6 @@ We leverage distributed tensorflow in Hadoop by Yarn.
 It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
 
+## How we do fault tolerance?
+We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
