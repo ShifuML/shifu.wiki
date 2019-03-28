@@ -45,3 +45,4 @@ We prepare a backup pool. When some worker dead, we use containers in backup poo
 
 ## Tensorflow solution performance
 We did comparison with original shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_performance.PNG)
