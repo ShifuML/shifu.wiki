@@ -29,5 +29,5 @@ It is tensorflow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# 
+# ![](C:\Users\webai\Desktop\Fault-tolerance.PNG)
 
