@@ -24,7 +24,11 @@ Here we config timeout, worker memory etc. Once parameters has "<!-- Could chang
 6. shifu.worker.vcores: CPU Core of each tensorflow worker
 7. shifu.worker.instances: number of workers. We DO NOT recommend user to change it. instead shifu will change it by the number of input files.
 
-## SHIFU_HOME/scripts/ssgd_monitor.py
+## Build your model by writing python
+Go to this file: SHIFU_HOME/scripts/ssgd_monitor.py
+1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
+2. Overwrite your own wanted model in here:https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
+
 It is tensorflow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
@@ -38,3 +42,6 @@ It has PS(parameter servers) to distribute a big graph into multiple piece so th
 ## How we do fault tolerance?
 We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
+
+## Tensorflow solution performance
+We did comparison with original shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
