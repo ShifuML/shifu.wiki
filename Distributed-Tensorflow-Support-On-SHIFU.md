@@ -29,5 +29,9 @@ It is tensorflow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# ![](C:\Users\webai\Desktop\Fault-tolerance.PNG)
+# Solution Description
+We leverage distributed tensorflow in Hadoop by Yarn.
+## How does distributed tensorflow work?
+It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
 
