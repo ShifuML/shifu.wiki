@@ -1,13 +1,13 @@
-# Why Tensorflow on SHIFU?
-Tensorflow has very rich community. Many state-of-art machine learning model are implemented by it. Intergration with tensorflow could make SHIFU not only just support NN and GBDT, but also support more modern models. Giving modeler more potential to improve performance. Besides, python-based Tensorflow could give SHIFU an opportunity to provdie python editor. It would be more flexible and free than Configuration.
+# Why Tensorflow on Shifu?
+Tensorflow is famous with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in Tensorflow. By supporting Tensorflow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in Tensorflow. While in integration into Shifu, python based model graph definition in Tensorflow will still be exposed to users in python editor for flexibility.
 
-# How to Create SHIFU package with Tensorflow
+# How to create Shifu Package including (Distributed) Tensorflow Support
 1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
-2. mvn install under shifu project. In this step, make sure to install shifu.jar into local maven repository
+2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
-4. ./package-shifu.sh under shifu-tensorflow
-5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is shifu with tensorflow
-6. Rest would be same as original shifu installing.
+4. Run './package-shifu.sh' under shifu-tensorflow
+5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with Tensorflow
+6. This is a bigger lib to including existing Shifu features and distributed Tensorflow support in Hadoop
 
 # How to start a Tensorflow training job
 Running Tensorflow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "Tensorflow".
