@@ -1,11 +1,11 @@
 ![TensorFlow on Shifu](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-on-shifu.png)
 
 # Why TensorFlow on Shifu?
-TensorFlow is famous with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow.
+TensorFlow is widely used with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow.
 
-By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
+By supporting TensorFlow on Shifu pipeline, users can seamlessly leverage powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
 
-# How to build Shifu Package including (distributed) TensorFlow feature?
+# Build Shifu Package including (distributed) TensorFlow feature
 1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
 2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
@@ -30,9 +30,9 @@ Here we config timeout, worker memory etc. Once parameters has "<!-- Could chang
 8. If you want to use more workers, please split input data files into small pieces by this: "shifu norm -shuffle -Dshifu.norm.shuffle.size=(NUMBER OF WORKER YOUR WANT TO USE)"
 
 ## How to build your own TensorFlow model?
-Go to this file: SHIFU_HOME/scripts/ssgd_monitor.py
+Basic DNN feature is supported well in Shifu ModelConfig.json while as API, some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: SHIFU_HOME/scripts/ssgd_monitor.py:
 1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
-2. Overwrite your own wanted model in here:https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
+2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
 
 It is TensorFlow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
