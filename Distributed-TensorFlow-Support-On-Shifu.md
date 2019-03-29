@@ -26,7 +26,7 @@ Here we config timeout, worker memory etc. Once parameters has "<!-- Could chang
 5. **shifu.worker.memory**: Memory of each tensorflow worker
 6. **shifu.worker.vcores**: CPU Core of each tensorflow worker
 7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it. instead Shifu will change it by the number of input files.
-8. If you want to use more workers, you need to split input data files into small pieces by this: "../bin/shifu norm -shuffle -Dshifu.norm.shuffle.size=(NUMBER OF WORKER YOUR WANT TO USE)"
+8. If you want to use more workers, you need to split input data files into small pieces by this: "shifu norm -shuffle -Dshifu.norm.shuffle.size=(NUMBER OF WORKER YOUR WANT TO USE)"
 
 ## Build your model by writing python
 Go to this file: SHIFU_HOME/scripts/ssgd_monitor.py
