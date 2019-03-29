@@ -16,7 +16,7 @@ By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages power
 # How to start a TensorFlow training job
 Running TensorFlow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "TensorFlow".
 Any other parameters could be unchanged.
-
+![TensorFlow Configuration](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/nn-to-tf.png)
 
 # Advanced Usage
 ## SHIFU_HOME/conf/global-default.xml: 
