@@ -18,7 +18,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Machine Learning Pipeline in Shifu](Machine-Learning-Pipeline-in-Shifu)
 * [Distributed Neural Network Training in Shifu](Distributed-Neural-Network-Training-in-Shifu)
 * [Distributed Tree Ensemble Model Training in Shifu](Distributed-Tree-Ensemble-Model-Training-in-Shifu)
-* [Distributed Tensorflow Support on Shifu](Distributed-Tensorflow-Support-On-SHIFU)
+* [Distributed TensorFlow Support on Shifu](Distributed-TensorFlow-Support-On-SHIFU)
 * [Grid/Random Search Support in Shifu](Grid-Search-And-Random-Search-Support-in-Shifu)
 * [Variable Selection in Shifu](Variable-Selection-in-Shifu)
 * [Variable Binning in Shifu](Variable-Binning-in-Shifu)

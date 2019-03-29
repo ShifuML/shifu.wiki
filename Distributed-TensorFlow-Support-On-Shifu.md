@@ -1,9 +1,9 @@
-# Why Tensorflow on Shifu?
-Tensorflow is famous with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in Tensorflow. 
+# Why TensorFlow on Shifu?
+TensorFlow is famous with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow . 
 
-By supporting Tensorflow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in Tensorflow. While in integration into Shifu, python based model graph definition in Tensorflow will still be exposed to users in python editor for flexibility.
+By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
 
-# How to create Shifu Package including (Distributed) Tensorflow feature
+# How to create Shifu Package including (Distributed) TensorFlow feature
 1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
 2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
@@ -11,34 +11,34 @@ By supporting Tensorflow on Shifu pipeline, users can seamlessly leverages power
 5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with Tensorflow
 6. This is a bigger lib to including existing Shifu features and distributed Tensorflow support in Hadoop
 
-# How to start a Tensorflow training job
-Running Tensorflow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "Tensorflow".
+# How to start a TensorFlow training job
+Running TensorFlow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "TensorFlow".
 Any other parameters could be unchanged.
 
 
 # Advanced Usage
 ## SHIFU_HOME/conf/global-default.xml: 
 Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
-1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that tensorflow could use.
+1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that TensorFlow could use.
 2. **shifu.ps.memory**: Memory of Parameter server
 3. **shifu.ps.vcores**: CPU Core of Parameter server
 4. **shifu.ps.instances**: Number of Parameter server
 5. **shifu.worker.memory**: Memory of each tensorflow worker
 6. **shifu.worker.vcores**: CPU Core of each tensorflow worker
-7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it. instead shifu will change it by the number of input files.
+7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it. instead Shifu will change it by the number of input files.
 
 ## Build your model by writing python
 Go to this file: SHIFU_HOME/scripts/ssgd_monitor.py
 1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
 2. Overwrite your own wanted model in here:https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
 
-It is tensorflow python script which is executed on each worker/ps container.
+It is TensorFlow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# Solution Description
-We leverage distributed tensorflow in Hadoop by Yarn.
-## How does distributed tensorflow work?
+# Overall Solution on how to support
+We leverage distributed TensorFlow in Hadoop by Yarn.
+## How does distributed TensorFlow work?
 It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
 
