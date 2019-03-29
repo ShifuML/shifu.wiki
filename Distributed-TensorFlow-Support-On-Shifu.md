@@ -5,7 +5,7 @@ TensorFlow is famous with a very good community and lots of new Deep Learning fe
 
 By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
 
-# How to create Shifu Package including (Distributed) TensorFlow feature
+# How to create Shifu Package including (distributed) TensorFlow feature?
 1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
 2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
@@ -13,12 +13,11 @@ By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages power
 5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with Tensorflow
 6. This is a bigger lib to including existing Shifu features and distributed Tensorflow support in Hadoop
 
-# How to start a TensorFlow training job
-Running TensorFlow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "TensorFlow".
-Any other parameters could be unchanged.
+# How to start a TensorFlow training job?
+Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: ModelConfig.json: "train"->"algorithm" to "TensorFlow".
 ![TensorFlow Configuration](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/nn-to-tf.png)
 
-# Advanced Usage
+# Advanced usage
 ## SHIFU_HOME/conf/global-default.xml: 
 Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
 1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that TensorFlow could use.
@@ -39,13 +38,13 @@ It is TensorFlow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# Overall Solution on how to support
+# Overall solution of distributed TensorFlow on Yarn
 We leverage distributed TensorFlow in Hadoop by Yarn.
 ## How does distributed TensorFlow work?
 It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
 
-## How we do fault tolerance?
+## Fault tolerance of distributed TensorFlow
 We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
 
