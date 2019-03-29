@@ -16,13 +16,13 @@ Any other parameters could be unchanged.
 # Advanced Usage
 ## SHIFU_HOME/conf/global-default.xml: 
 Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
-1. shifu.task.executor.jvm.opts: This is each worker's java memory. Not means memory that tensorflow could use.
-2. shifu.ps.memory: Memory of Parameter server
-3. shifu.ps.vcores: CPU Core of Parameter server
-4. shifu.ps.instances: Number of Parameter server
-5. shifu.worker.memory: Memory of each tensorflow worker
-6. shifu.worker.vcores: CPU Core of each tensorflow worker
-7. shifu.worker.instances: number of workers. We DO NOT recommend user to change it. instead shifu will change it by the number of input files.
+1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that tensorflow could use.
+2. **shifu.ps.memory**: Memory of Parameter server
+3. **shifu.ps.vcores**: CPU Core of Parameter server
+4. **shifu.ps.instances**: Number of Parameter server
+5. **shifu.worker.memory**: Memory of each tensorflow worker
+6. **shifu.worker.vcores**: CPU Core of each tensorflow worker
+7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it. instead shifu will change it by the number of input files.
 
 ## Build your model by writing python
 Go to this file: SHIFU_HOME/scripts/ssgd_monitor.py
