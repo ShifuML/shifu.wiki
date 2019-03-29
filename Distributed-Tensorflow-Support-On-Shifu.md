@@ -3,7 +3,7 @@ Tensorflow is famous with a very good community and lots of new Deep Learning fe
 
 By supporting Tensorflow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in Tensorflow. While in integration into Shifu, python based model graph definition in Tensorflow will still be exposed to users in python editor for flexibility.
 
-# How to create Shifu Package including (Distributed) Tensorflow Support
+# How to create Shifu Package including (Distributed) Tensorflow feature
 1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
 2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
@@ -14,6 +14,7 @@ By supporting Tensorflow on Shifu pipeline, users can seamlessly leverages power
 # How to start a Tensorflow training job
 Running Tensorflow in SHIFU is very easy. If you are running Shifu NN, just change ModelConfig.json: "train"->"algorithm" to "Tensorflow".
 Any other parameters could be unchanged.
+
 
 # Advanced Usage
 ## SHIFU_HOME/conf/global-default.xml: 
