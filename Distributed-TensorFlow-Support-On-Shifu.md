@@ -1,6 +1,7 @@
+![TensorFlow on Shifu](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-on-shifu.png)
+
 # Why TensorFlow on Shifu?
 TensorFlow is famous with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow.
-![TensorFlow on Shifu](https://github.com/ShifuML/shifu/raw/develop/images/wiki/tf-on-shifu.png)
 
 By supporting TensorFlow on Shifu pipeline, users can seamlessly leverages powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
 
