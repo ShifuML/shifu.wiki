@@ -38,13 +38,13 @@ It is TensorFlow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# Overall solution of distributed TensorFlow on Yarn
-We leverage distributed TensorFlow in Hadoop by Yarn.
+# Overall solution of distributed TensorFlow on Shifu
+
 ## How does distributed TensorFlow work?
 It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
 
-## Fault tolerance of distributed TensorFlow
+## Fault tolerance of distributed TensorFlow on Shifu
 We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
 
