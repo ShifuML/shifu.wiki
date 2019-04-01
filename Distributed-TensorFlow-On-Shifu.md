@@ -21,12 +21,12 @@ Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: Mode
 ## SHIFU_HOME/conf/global-default.xml: 
 Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
 1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that TensorFlow could use.
-2. **shifu.ps.memory**: Memory of Parameter server
-3. **shifu.ps.vcores**: CPU Core of Parameter server
-4. **shifu.ps.instances**: Number of Parameter server
-5. **shifu.worker.memory**: Memory of each tensorflow worker
-6. **shifu.worker.vcores**: CPU Core of each tensorflow worker
-7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it. instead Shifu will change it by the number of input files.
+2. **shifu.ps.memory**: Memory of parameter server
+3. **shifu.ps.vcores**: CPU Core of parameter server
+4. **shifu.ps.instances**: Number of parameter server
+5. **shifu.worker.memory**: Memory of each worker
+6. **shifu.worker.vcores**: CPU Core of each worker
+7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it, instead Shifu will auto set it by the number of input files.
 8. If you want to use more workers, please split input data files into small pieces by this: "**shifu norm -shuffle -Dshifu.norm.shuffle.size=**(NUMBER OF WORKER YOUR WANT TO USE)"
 
 ## How to build your own TensorFlow model?
