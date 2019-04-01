@@ -19,7 +19,7 @@ Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: Mode
 
 # Advanced usage
 ## SHIFU_HOME/conf/global-default.xml: 
-Here we config timeout, worker memory etc. Once parameters has "<!-- Could change by User -->"it mean you can change it.
+Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/conf/global-default.xml.
 1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that TensorFlow could use.
 2. **shifu.ps.memory**: Memory of parameter server
 3. **shifu.ps.vcores**: CPU Core of parameter server
