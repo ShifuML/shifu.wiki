@@ -6,12 +6,12 @@ TensorFlow is widely used with a very good community and lots of new Deep Learni
 By supporting TensorFlow on Shifu pipeline, users can seamlessly leverage powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
 
 # Build Shifu including (distributed) TensorFlow
-1. Download shifu code from https://github.com/ShifuML/shifu/tree/develop
-2. 'mvn install' under shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
+1. Download Shifu code from https://github.com/ShifuML/shifu/tree/develop
+2. 'mvn install' under Shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
 4. Run './package-shifu.sh' under shifu-tensorflow
-5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with Tensorflow
-6. This is a bigger lib to including existing Shifu features and distributed Tensorflow support in Hadoop
+5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with TensorFlow
+6. This is a bigger lib to including existing Shifu features and distributed TensorFlow support in Hadoop
 
 # How to start a TensorFlow training job?
 Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: ModelConfig.json: "train"->"algorithm" to "TensorFlow".
@@ -30,7 +30,7 @@ Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/c
 8. If you want to use more workers, please split input data files into small pieces by this: "**shifu norm -shuffle -Dshifu.norm.shuffle.size=**(NUMBER OF WORKER YOUR WANT TO USE)"
 
 ## How to customize your own TensorFlow model?
-Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: SHIFU_HOME/scripts/ssgd_monitor.py:
+Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/ssgd_monitor.py](https://github.com/ShifuML/shifu/tree/develop):
 1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
 2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
 
@@ -50,6 +50,6 @@ It has PS(parameter servers) to distribute a big graph into multiple piece so th
 We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
 
-## Performance of Distributed TensorFlow
+## Performance of distributed TensorFlow
 We did comparison with original Shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_performance.PNG)
