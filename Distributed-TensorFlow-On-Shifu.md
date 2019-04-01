@@ -38,7 +38,7 @@ It is TensorFlow python script which is executed on each worker/ps container.
 If user want to use more advanced model instead of NN, you could change this file directly.
 Here is reference you need: https://www.tensorflow.org/api_docs/python。
 
-# Overall solution of distributed TensorFlow on Shifu
+# Overview of distributed TensorFlow on Shifu
 
 ## How does distributed TensorFlow work?
 It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
@@ -48,6 +48,6 @@ It has PS(parameter servers) to distribute a big graph into multiple piece so th
 We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
 
-## Tensorflow solution performance
-We did comparison with original shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
+## Performance of Distributed TensorFlow
+We did comparison with original Shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
 ![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_performance.PNG)
