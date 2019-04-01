@@ -1,0 +1,55 @@
+![TensorFlow on Shifu](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-on-shifu.png)
+
+# Why TensorFlow on Shifu?
+TensorFlow is widely used with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow.
+
+By supporting TensorFlow on Shifu pipeline, users can seamlessly leverage powerful existing features in Shifu pipeline and fruitful modeling methods in TensorFlow. While in integration into Shifu, python based model graph definition in TensorFlow will still be exposed to users in python editor for flexibility.
+
+# Build Shifu including (distributed) TensorFlow
+1. Download Shifu code from https://github.com/ShifuML/shifu/tree/develop
+2. 'mvn install' under Shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
+3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
+4. Run './package-shifu.sh' under shifu-tensorflow
+5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with TensorFlow
+6. This is a bigger lib to including existing Shifu features and distributed TensorFlow support in Hadoop
+
+# How to start a TensorFlow training job?
+Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: ModelConfig.json: "train"->"algorithm" to "TensorFlow".
+![TensorFlow Configuration](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/nn-to-tf.png)
+
+# Advanced usage
+## SHIFU_HOME/conf/global-default.xml: 
+Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/conf/global-default.xml.
+1. **shifu.task.executor.jvm.opts**: This is each worker's java memory. Not means memory that TensorFlow could use.
+2. **shifu.ps.memory**: Memory of parameter server
+3. **shifu.ps.vcores**: CPU Core of parameter server
+4. **shifu.ps.instances**: Number of parameter server
+5. **shifu.worker.memory**: Memory of each worker
+6. **shifu.worker.vcores**: CPU Core of each worker
+7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it, instead Shifu will auto set it by the number of input files.
+8. If you want to use more workers, please split input data files into small pieces by this: "**shifu norm -shuffle -Dshifu.norm.shuffle.size=**(NUMBER OF WORKER YOUR WANT TO USE)"
+
+## How to customize your own TensorFlow model?
+Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/ssgd_monitor.py](https://github.com/ShifuML/shifu/tree/develop):
+1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
+2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
+
+Or change it directly if users are familiar with TensorFlow raw API and distributed TensorFlow API:
+Below are reference URLs: 
+1. [TensorFlow Python API](https://www.tensorflow.org/api_docs/python/)
+2. [Distributed TensorFlow](https://www.tensorflow.org/guide/distribute_strategy)
+3. [Guide of Distributed TensorFlow](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
+
+# Overview of distributed TensorFlow on Shifu
+
+## How does distributed TensorFlow work?
+It has PS(parameter servers) to distribute a big graph into multiple piece so that mitigate network traffic load. PS is used for accumulate gradients and update model weights. Each work pull newest model and calculate gradients and send to PS.
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_distributed.PNG)
+
+## Fault tolerance of distributed TensorFlow on Shifu
+We prepare a backup pool. When some worker dead, we use containers in backup pool to be replacement
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/Fault-tolerance.PNG)
+
+## Performance of distributed TensorFlow
+We did comparison with original Shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
+![](https://github.com/ShifuML/shifu/blob/develop/images/wiki/tensorflow_performance.PNG)
