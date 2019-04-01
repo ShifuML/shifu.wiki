@@ -1,5 +1,5 @@
 ![TensorFlow on Shifu](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-on-shifu.png)
-*Logo of Tensorflow is copyright from [https://www.tensorflow.org/](TensorFlow Org).
+*Logo of Tensorflow is copyright from [TensorFlow Org](https://www.tensorflow.org/).
 
 # Why TensorFlow on Shifu?
 TensorFlow is widely used with a very good community and lots of new Deep Learning features under development of Google. Many state-of-art machine learning models are implemented in it and most of modelers are familiar to use it in DL stuff. While a ML pipeline was defined well in Shifu but not being supported in TensorFlow.
