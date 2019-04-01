@@ -29,14 +29,16 @@ Here we config timeout, worker memory etc. Once parameters has "<!-- Could chang
 7. **shifu.worker.instances**: number of workers. We DO NOT recommend user to change it, instead Shifu will auto set it by the number of input files.
 8. If you want to use more workers, please split input data files into small pieces by this: "**shifu norm -shuffle -Dshifu.norm.shuffle.size=**(NUMBER OF WORKER YOUR WANT TO USE)"
 
-## How to build your own TensorFlow model?
-Basic DNN feature is supported well in Shifu ModelConfig.json while as API, some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: SHIFU_HOME/scripts/ssgd_monitor.py:
+## How to customize your own TensorFlow model?
+Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: SHIFU_HOME/scripts/ssgd_monitor.py:
 1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
 2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
 
-It is TensorFlow python script which is executed on each worker/ps container.
-If user want to use more advanced model instead of NN, you could change this file directly.
-Here is reference you need: https://www.tensorflow.org/api_docs/python。
+Or change it directly if users are familiar with TensorFlow raw API and distributed TensorFlow API:
+Below are reference URLs: 
+[https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
+[https://www.tensorflow.org/guide/distribute_strategy](https://www.tensorflow.org/guide/distribute_strategy)
+[https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
 
 # Overview of distributed TensorFlow on Shifu
 
