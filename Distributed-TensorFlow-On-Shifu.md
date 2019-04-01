@@ -36,9 +36,9 @@ Basic DNN feature is supported well in Shifu ModelConfig.json API while some oth
 
 Or change it directly if users are familiar with TensorFlow raw API and distributed TensorFlow API:
 Below are reference URLs: 
-[https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
-[https://www.tensorflow.org/guide/distribute_strategy](https://www.tensorflow.org/guide/distribute_strategy)
-[https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
+1. [https://www.tensorflow.org/api_docs/python/](https://www.tensorflow.org/api_docs/python/)
+2. [https://www.tensorflow.org/guide/distribute_strategy](https://www.tensorflow.org/guide/distribute_strategy)
+3. [https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
 
 # Overview of distributed TensorFlow on Shifu
 
