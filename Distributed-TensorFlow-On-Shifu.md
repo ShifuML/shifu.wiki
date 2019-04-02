@@ -22,8 +22,13 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 
 ```json
  "train" : {
-    ...
-    "algorithm" : "NN",
+    "baggingNum" : 1,
+    "baggingWithReplacement" : true,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.2,
+    "numTrainEpochs" : 200,
+    "isContinuous" : true,
+    "algorithm" : "TensorFlow",
     "params" : {
         "NumHiddenLayers" : 1,
         "ActivationFunc" : [ "tanh" ],
@@ -35,6 +40,13 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
     }
 },
 ```
+
+* train::baggingNum: bagging of TensorFlow is not supported yet, working on it, no need set baggingNum, baggingWithReplacement and baggingSampleRate now;
+* train::numTrainEpochs: how many training epochs in the training, this is current stop hook inside of TensorFlow training;
+* train::isContinuous: if continuous training, set it to true is helpful if some occasional failure, restart job will start from failure point.
+* train::params::LearningRate: Learning rate isn't like Native Shifu NN, recommendation value is much smaller like 0.002.
+* train::params::MiniBatchs, mini batch size, by default is 128;
+* train::params::Propagation, optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).
 
 # Advanced usage
 ## SHIFU_HOME/conf/global-default.xml: 
