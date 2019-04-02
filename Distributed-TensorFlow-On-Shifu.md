@@ -18,6 +18,24 @@ By supporting TensorFlow on Shifu pipeline, users can seamlessly leverage powerf
 Running TensorFlow in SHIFU is very easy. The only change from Shifu NN is: ModelConfig.json: "train"->"algorithm" to "TensorFlow".
 ![TensorFlow Configuration](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/nn-to-tf.png)
 
+Compared with Shifu native NN, more parameters can be tuned in train#params part if 'TensorFlow' is selected in train#algorithm:
+
+```json
+ "train" : {
+    ...
+    "algorithm" : "NN",
+    "params" : {
+        "NumHiddenLayers" : 1,
+        "ActivationFunc" : [ "tanh" ],
+        "NumHiddenNodes" : [ 50 ],
+        "LearningRate" : 0.002,
+        "MiniBatchs" : 128,
+        "RegularizedConstant" : 0.01,
+        "Propagation": 'Adam'
+    }
+},
+```
+
 # Advanced usage
 ## SHIFU_HOME/conf/global-default.xml: 
 Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/conf/global-default.xml.
