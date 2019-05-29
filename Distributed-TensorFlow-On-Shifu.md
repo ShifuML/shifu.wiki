@@ -11,7 +11,7 @@ By supporting TensorFlow into Shifu pipeline, users can seamlessly leverage both
 2. 'mvn install' under Shifu project. In this step, make sure to install shifu.jar into local maven repository successfully
 3. Download shifu-tensorflow from https://github.com/ShifuML/shifu-tensorflow
 4. Run './package-shifu.sh' under shifu-tensorflow
-5. And then you will get a "shifu-0.12.1-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with TensorFlow
+5. And then you will get a "shifu-<version>-SNAPSHOT-hdp-yarn.tar.gz" which is Shifu with TensorFlow
 6. This is a bigger lib to including existing Shifu features and distributed TensorFlow support in Hadoop
 
 # How to start a TensorFlow training job?
