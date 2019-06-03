@@ -284,5 +284,5 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
 
 1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
 
-2. System related properties in ${SHIFU_HOME}/conf/shifuConfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
+2. System related properties in ${SHIFU_HOME}/conf/shifuConfig for you to tune/optimize but it won't impact final model result(Only for distributed performance). [Here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig) is the link.
      
