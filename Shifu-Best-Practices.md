@@ -56,3 +56,9 @@ hadoopJobQueue=<your queue>
     ...
   }
 ```
+
+## Where Can I Find All Configuration Supported in Shifu?
+
+1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
+
+2. System related properties in ${SHIFU_HOME}/conf/shifuConfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
