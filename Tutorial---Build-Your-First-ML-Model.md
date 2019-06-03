@@ -278,5 +278,11 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      Evaluation results can be found in console like AUC or Gain Chart, Precision-Recall chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance in json or html formats.
      Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
 
- 
+ * Shifu Configurations in ModelConfig.json
+
+## Where Can I Find All Configuration Supported in Shifu?
+
+1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
+
+2. System related properties in ${SHIFU_HOME}/conf/shifuConfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
      
