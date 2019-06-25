@@ -12,6 +12,5 @@ Such transform types are useful in Neural Network and Logistic Regression models
 
 ## How to Normalize Categorical Features
 
-  * One-Hot Encoding is a good choice, while so far it is not supported in Shifu
-  * In Shifu, positive rate is used for each categorical feature.
+  * In Shifu, positive rate/woe value is used for each categorical feature.
   * In tree models, no need transform categorical features to numerical. 
