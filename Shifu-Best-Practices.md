@@ -36,8 +36,8 @@ hadoopJobQueue=<your queue>
 
 ```json
     "customPaths" : { 
-          "normalizedDataPath" : "/apps/risk/demo/tmp/NormalizedData/",
-          "cleanedDataPath" : "/apps/risk/demo/tmp/CleanedData/",
+          "normalizedDataPath" : "/demo/tmp/NormalizedData/",
+          "cleanedDataPath" : "/tmp/CleanedData/",
     }
 ```
 
