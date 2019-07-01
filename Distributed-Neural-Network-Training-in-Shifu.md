@@ -95,7 +95,7 @@ One things is that 'relu' is not supported in PMML, so Shifu PMML doesn't suppor
 
 ## Loss Type Support
 
-Before Shifu 0.11.0, only squared loss is supported in Shifu NN while cross-entropy is a popular loss function which has better robustness in prediction. It is supported in Shifu 0.11.0 (now in develop branch 0.11.0-SNAPSHOT). Such parameter 'Loss' can be set in train#params:
+Before Shifu 0.11.0, only squared loss is supported in Shifu NN while cross-entropy is a popular loss function which has better robustness in prediction. It is supported since Shifu 0.11.0. Such parameter 'Loss' can be set in train#params:
 
 ```json
   "train" : {
