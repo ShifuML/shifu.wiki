@@ -61,4 +61,4 @@ hadoopJobQueue=<your queue>
 
 1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
 
-2. System related properties in ${SHIFU_HOME}/conf/shifuConfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
+2. System related properties in ${SHIFU_HOME}/conf/shifuconfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
