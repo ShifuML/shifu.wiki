@@ -1,1 +1,1 @@
-In Shifu, the filter expression are supported to filter train dataset and eval dataset.
+In Shifu, the filter expression are supported to filter train dataset and eval dataset. But the expression couldn't be verified until user run some steps - like `stats`, `norm`, `eval`
