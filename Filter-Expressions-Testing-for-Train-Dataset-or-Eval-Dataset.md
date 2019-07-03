@@ -1,4 +1,4 @@
-In Shifu, the filter expression are supported to filter training dataset and eval dataset. But the expression couldn't be verified until user run some steps - like `stats`, `norm`, `eval`. If the expression format is incorrect, or the variable in expression doesn't exists, it may bring unexpected result. For example, user may find logs like below:
+In Shifu, the filter expression are supported to filter training dataset and eval dataset. The filter expression follows the standard - [http://commons.apache.org/proper/commons-jexl/reference/syntax.html](http://commons.apache.org/proper/commons-jexl/reference/syntax.html). But the expression couldn't be verified until user run some steps - like `stats`, `norm`, `eval`. If the expression format is incorrect, or the variable in expression doesn't exists, it may bring unexpected result. For example, user may find logs like below:
 
 ```
 Output(s):
