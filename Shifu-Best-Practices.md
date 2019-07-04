@@ -62,3 +62,9 @@ hadoopJobQueue=<your queue>
 1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
 
 2. System related properties in ${SHIFU_HOME}/conf/shifuconfig [here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig).
+
+## How to Verify if 'filterExpressions' Works?
+
+'filterExpression' is a very important feature for user to be flexible to operate their input data set, while as issues in it is not easy to debug, a new feature can be used to test if it works or not:
+https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Dataset-or-Eval-Dataset
+
