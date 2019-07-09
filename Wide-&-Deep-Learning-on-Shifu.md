@@ -34,5 +34,5 @@ It's not an easy question to answer, but by jointly training a wide linear model
 ```
 
 # Overview of Wide & Deep Learning in Shifu
-![Wide & Deep](https://www.processon.com/view/link/5d243686e4b05dcb439c0905)
+![Wide & Deep](https://github.com/wuhaifengdhu/shifu/blob/add_wdl_learning_rate/images/wiki/wideAndDeep.png)
 ## How does Wide & Deep Learning work
