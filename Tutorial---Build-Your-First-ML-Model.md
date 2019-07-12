@@ -6,7 +6,7 @@ This picture shows Shifu's whole pipeline of building models. Just with some jso
 
 ## How to Install Shifu
 
-* Get latest Shifu build from [shifu download page](http://www.shifu.ml/project/download/).
+* Get latest Shifu build from [here](https://github.com/ShifuML/shifu/wiki/shifu-0.12.0-hdp-yarn.tar.gz).
 
     Two versions are supported, one is shifu-*-cdh-20.tar.gz which is for Hadoop version 1. The other one is shifu-*-hdp-yarn.tar.gz which is for Hadoop version 2 which is YARN platform  and tested well from Hadoop 2.2.x to Hadoop 2.7.x.
 
