@@ -47,10 +47,12 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 * train::params::Propagation: optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).       
 
 # Overview of Wide & Deep Learning in Shifu
-![Wide & Deep](https://github.com/wuhaifengdhu/shifu/blob/add_wdl_learning_rate/images/wiki/wideAndDeep.png)
 ## How does Wide & Deep Learning work
 As other models in shifu, we have leverage the guagua framework for the model training. 
 (Overview architecture picture)
+
+![Wide & Deep](https://github.com/wuhaifengdhu/shifu/blob/add_wdl_learning_rate/images/wiki/wideAndDeep.png)
+
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model based on the CAM dataset, and reached to 80% catch rate.
