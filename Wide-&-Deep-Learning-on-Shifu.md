@@ -2,9 +2,13 @@
 *Logo of Wide & Deep is copyright from [Google AI Blog](https://ai.googleblog.com).
 
 # Why Wide & Deep Learning? 
-The human brain is a sophisticated learning machine, forming rules by memorizing everyday events (“sparrows can fly” and “pigeons can fly”) and generalizing those learnings to apply to things we haven't seen before (“animals with wings can fly”). Perhaps more powerfully, memorization also allows us to further refine our generalized rules with exceptions (“penguins can't fly”). As we were exploring how to advance machine intelligence, we asked ourselves the question—can we teach computers to learn like humans do, by combining the power of memorization and generalization?
+Deep learning is widely used in the machine learning area for its stronger ability in generalization. But when considering memorization, it may not as efficient as wide models. So can we combine the wide and deep model together? That's a brilliant idea lead to the wide and deep model. A detail introduction about the wide & Deep learning models you can see this [google blog](https://ai.googleblog.com/2016/06/wide-deep-learning-better-together-with.html).
 
-It's not an easy question to answer, but by jointly training a wide linear model (for memorization) alongside a deep neural network (for generalization), one can combine the strengths of both to bring us one step closer. At Google, it was called Wide & Deep Learning. It's useful for generic large-scale regression and classification problems with sparse inputs (categorical features with a large number of possible feature values), such as recommender systems, search, and ranking problems.
+We have implemented the wide & deep learning model in Shifu based on the following consideration: 
+1. Provide user ability to use wide and deep learning model in Shifu with limited changes in the config file. 
+2. Provide user a choice for large amounts of sparse features and category features. We have implemented the model with feature well support sparse inputs and embed inputs.
+3. The wide and deep learning model is the first step for this category of models. Based on this, we will adopt more models into shifu, such as wide and GBDT models. 
+
 
 # How to use Wide & Deep model in Shifu? 
 ```json
