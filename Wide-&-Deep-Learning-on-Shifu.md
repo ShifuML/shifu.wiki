@@ -15,7 +15,43 @@ Running WDL in SHIFU is very easy. The only change from Shifu NN is ModelConfig.
 ![WDL Configuration](https://github.com/wuhaifengdhu/shifu/raw/add_wdl_learning_rate/images/wiki/wdl-config.PNG)
 
 Compared with Shifu native NN, more parameters can be tuned in train#params part if 'WDL' is selected in train#algorithm:
+```json
+ "train" : {
+    "baggingNum" : 1,
+    "baggingWithReplacement" : true,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.2,
+    "numTrainEpochs" : 200,
+    "isContinuous" : true,
+    "algorithm" : "WDL",
+    "params" : {
+        "NumHiddenLayers" : 1,
+        "ActivationFunc" : [ "tanh" ],
+        "NumHiddenNodes" : [ 50 ],
+        "LearningRate" : 0.002,
+        "MiniBatchs" : 128,
+        "NumEmbedColumnIds": [2, 3, 5, 6, 7, 19, 23],
+        "RegularizedConstant" : 0.01,
+        "Propagation": 'Adam'
+    }
+},
+```
+
+* train::baggingNum: bagging of TensorFlow is not supported yet, working on it, no need set baggingNum, baggingWithReplacement and baggingSampleRate now;
+* train::numTrainEpochs: how many training epochs in the training, this is current stop hook inside of TensorFlow training;
+* train::isContinuous: if continuous training, set it to true is helpful if some occasional failure, restart job will start from failure point.
+* train::params::LearningRate: Learning rate isn't like Native Shifu NN, recommendation value is much smaller like 0.002.
+* train::params::MiniBatchs: mini batch size, by default is 128;
+* train::params::RegularizedConstant: l2 regularization value in TensorFlow training, by default is 0.01;
+* train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features. 
+* train::params::Propagation: optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).       
 
 # Overview of Wide & Deep Learning in Shifu
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/blob/add_wdl_learning_rate/images/wiki/wideAndDeep.png)
 ## How does Wide & Deep Learning work
+As other models in shifu, we have leverage the guagua framework for the model training. 
+(Overview architecture picture)
+
+## Performance of Wide & Deep Learning Model
+We have trained a wide and deep learning model based on the CAM dataset, and reached to 80% catch rate.
+(Running the model and capture the performance graph.)
