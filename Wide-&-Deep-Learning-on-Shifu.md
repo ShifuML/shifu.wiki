@@ -50,7 +50,8 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 
 # Overview of Wide & Deep Learning in Shifu
 ## How does Wide & Deep Learning work
-As other models in shifu, we have leverage the guagua framework for the model training. 
+As other models in shifu, we have leverage the guagua framework for the model training.     
+(TODO: upload the below picture into github)
 ![Overview architecture](https://wx4.sinaimg.cn/mw690/9f44a833gy1g54emdtnpmj20jp0gtq40.jpg)
 The structure of WDL model see as below:    
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/blob/add_wdl_learning_rate/images/wiki/wideAndDeep.png)
@@ -58,5 +59,5 @@ The structure of WDL model see as below:
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model based on the CAM dataset, and reached to 80% catch rate.              
-(Running the model and capture the performance graph.)
+(TODO: Running the model and capture the performance graph.)
 ![performance](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-performance.png)
