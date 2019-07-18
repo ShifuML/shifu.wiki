@@ -57,5 +57,6 @@ The structure of WDL model see as below:
 
 
 ## Performance of Wide & Deep Learning Model
-We have trained a wide and deep learning model based on the CAM dataset, and reached to 80% catch rate.
+We have trained a wide and deep learning model based on the CAM dataset, and reached to 80% catch rate.              
 (Running the model and capture the performance graph.)
+![performance](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-performance.png)
