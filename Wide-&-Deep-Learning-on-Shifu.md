@@ -14,7 +14,7 @@ In our latest test, the performance of the WDL model have reached an accuracy of
 
 # How to use Wide & Deep model in Shifu? 
 Running WDL in SHIFU is very easy. The only change from Shifu NN is ModelConfig.json: "train"->"algorithm" to "WDL" and specify the "NumEmbededColumnIds".
-![WDL Configuration](https://github.com/wuhaifengdhu/shifu/raw/add_wdl_learning_rate/images/wiki/wdl-config.PNG)
+![WDL Configuration](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/wdl-config.png)
 
 Compared with Shifu native NN, more parameters can be tuned in train#params part if 'WDL' is selected in train#algorithm:
 ```json
