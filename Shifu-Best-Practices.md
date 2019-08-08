@@ -109,4 +109,7 @@ drwxr-xr-x 4 pengzhang users   82 Aug  8 01:39 ../
 3. If using bagging, please be careful of if model0.nn or model1.nn, here 0 or 1 is bagging number;
 4. When you download model from hdfs to local, probably you will see such error: Checksum Exception, please remove hdfs checksum file(.model0.nn.crc) in both local and hdfs model path.
 
+## How to Re-generate GBDT/RF Training Data?
 
+GBDT/RF in Shifu has no 'shifu norm' requirement because of GBDT using raw data. While there is filter logic supported inside of Shifu, before Shifu GBDT training, still need filter data to simplify training data input. As implicit step, sometimes if some changes on filter logic or raw data, need regenerate such training input. 'shifu.tree.regen' is one parameter for such case:
+```shifu train -Dshifu.tree.regeninput=true```
