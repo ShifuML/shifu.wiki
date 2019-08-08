@@ -73,22 +73,24 @@ https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Datas
 Two kinds of model checkpoint mechanism are supported native in Shifu training:
 ### 1. Temporal model per some epochs
 Temporal models are stored into hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn (which means it is models in 100 epochs of training).  
-
+```bash
+ModelSets/demo/tmp/modelsTmp/model0-100.nn
+ModelSets/demo/tmp/modelsTmp/model0-120.nn
+ModelSets/demo/tmp/modelsTmp/model0-140.nn
+ModelSets/demo/tmp/modelsTmp/model0-160.nn
+ModelSets/demo/tmp/modelsTmp/model0-180.nn
+ModelSets/demo/tmp/modelsTmp/model0-20.nn
+ModelSets/demo/tmp/modelsTmp/model0-200.nn
+ModelSets/demo/tmp/modelsTmp/model0-40.nn
+ModelSets/demo/tmp/modelsTmp/model0-60.nn
+```
 ### 2. Final model check pointed per some epochs
 Final models are stored into hdfs://<model sets folder>/<model set name>/models/model0.nn. 
 * For neural network training every (train#epochs)/25, model would be check-pointed in its final location hdfs://<model sets folder>/<model set name>/models/model0.nn.
-
 ```bash
--rw-r--r--   3 zhang supergroup       7047 2018-12-19 00:23 ModelSets/demo/tmp/modelsTmp/model0-100.nn
--rw-r--r--   3 zhang supergroup      13512 2018-03-16 01:48 ModelSets/demo/tmp/modelsTmp/model0-120.nn
--rw-r--r--   3 zhang supergroup      13501 2018-03-16 01:48 ModelSets/demo/tmp/modelsTmp/model0-140.nn
--rw-r--r--   3 zhang supergroup      13502 2018-03-16 01:48 ModelSets/demo/tmp/modelsTmp/model0-160.nn
--rw-r--r--   3 zhang supergroup      13486 2018-03-16 01:48 ModelSets/demo/tmp/modelsTmp/model0-180.nn
--rw-r--r--   3 zhang supergroup       7157 2019-05-14 02:57 ModelSets/demo/tmp/modelsTmp/model0-20.nn
--rw-r--r--   3 zhang supergroup      13509 2018-03-16 01:48 ModelSets/demo/tmp/modelsTmp/model0-200.nn
--rw-r--r--   3 zhang supergroup       7131 2019-05-14 02:57 ModelSets/demo/tmp/modelsTmp/model0-40.nn
--rw-r--r--   3 zhang supergroup       7049 2018-12-19 00:23 ModelSets/demo/tmp/modelsTmp/model0-60.nn
+ModelSets/demo/models/model0.nn
 ```
+
 
 * For GBDT, every (train#params#trees/10) to store final GBDT model in hdfs://<model sets folder>/<model set name>/models/model0.gbt.
 
