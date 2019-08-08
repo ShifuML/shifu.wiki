@@ -71,7 +71,7 @@ https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Datas
 ## Model Checkpoint in Training
 
 Two kinds of model checkpoint mechanism are supported native in Shifu training:
-### 1. Temporal model per some epochs
+### 1. Temporal model by epochs
 Temporal models are stored into ```hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn``` (which means it is models in 100 epochs of training).  
 ```bash
 hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-100.nn
@@ -84,7 +84,7 @@ hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-200.nn
 hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-40.nn
 hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-60.nn
 ```
-### 2. Final model check pointed per some epochs
+### 2. Final model check pointed by epochs
 Final models are stored into below final model location
 * For neural network training every (train#epochs)/25, model would be check-pointed in its final location ```hdfs://<model sets folder>/<model set name>/models/model0.nn```.
 * For GBDT, every (train#params#trees/10) to store final GBDT model in ```hdfs://<model sets folder>/<model set name>/models/model0.gbt```.
