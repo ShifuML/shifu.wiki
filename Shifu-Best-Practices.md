@@ -72,27 +72,26 @@ https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Datas
 
 Two kinds of model checkpoint mechanism are supported native in Shifu training:
 ### 1. Temporal model per some epochs
-Temporal models are stored into hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn (which means it is models in 100 epochs of training).  
+Temporal models are stored into ```hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn``` (which means it is models in 100 epochs of training).  
 ```bash
-ModelSets/demo/tmp/modelsTmp/model0-100.nn
-ModelSets/demo/tmp/modelsTmp/model0-120.nn
-ModelSets/demo/tmp/modelsTmp/model0-140.nn
-ModelSets/demo/tmp/modelsTmp/model0-160.nn
-ModelSets/demo/tmp/modelsTmp/model0-180.nn
-ModelSets/demo/tmp/modelsTmp/model0-20.nn
-ModelSets/demo/tmp/modelsTmp/model0-200.nn
-ModelSets/demo/tmp/modelsTmp/model0-40.nn
-ModelSets/demo/tmp/modelsTmp/model0-60.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-100.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-120.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-140.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-160.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-180.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-20.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-200.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-40.nn
+hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-60.nn
 ```
 ### 2. Final model check pointed per some epochs
-Final models are stored into hdfs://<model sets folder>/<model set name>/models/model0.nn. 
-* For neural network training every (train#epochs)/25, model would be check-pointed in its final location hdfs://<model sets folder>/<model set name>/models/model0.nn.
+Final models are stored into below final model location
+* For neural network training every (train#epochs)/25, model would be check-pointed in its final location ```hdfs://<model sets folder>/<model set name>/models/model0.nn```.
+* For GBDT, every (train#params#trees/10) to store final GBDT model in ```hdfs://<model sets folder>/<model set name>/models/model0.gbt```.
+
 ```bash
-ModelSets/demo/models/model0.nn
+hdfs://user/<id>/ModelSets/demo/models/model0.nn
 ```
-
-
-* For GBDT, every (train#params#trees/10) to store final GBDT model in hdfs://<model sets folder>/<model set name>/models/model0.gbt.
 
 Q: How to eval one temporal model or one check-pointed model?
 A: 
