@@ -94,6 +94,7 @@ hdfs://user/<id>/ModelSets/demo/models/model0.nn
 ```
 
 Q: How to eval one temporal model or one check-pointed model?
+
 A: Take demo data set as one example:
 1. Replace the final model in the one in ```hdfs://user/<id>/ModelSets/demo/models/model0.nn```
 with ```hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-180.nn```;
