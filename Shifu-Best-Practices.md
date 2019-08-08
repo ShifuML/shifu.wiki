@@ -94,9 +94,17 @@ hdfs://user/<id>/ModelSets/demo/models/model0.nn
 ```
 
 Q: How to eval one temporal model or one check-pointed model?
-A: 
-1. Replace the final model in the one in hdfs://<model sets folder>/<model set name>/models/ with hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-XXX.nn(gbt);
-2. Download such temporal model to local <data set>/models folder and rename it to model0.nn or model0.gbt;
+A: Take demo data set as one example:
+1. Replace the final model in the one in ```hdfs://user/<id>/ModelSets/demo/models/model0.nn```
+with ```hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-180.nn```;
+2. Download such temporal model to local <data set>/models folder and rename it to model0.nn;
+``` bash
+[/tmp/demo]$ ls -al models
+total 504K
+drwxr-xr-x 2 pengzhang users   22 Aug  8 01:38 ./
+drwxr-xr-x 4 pengzhang users   82 Aug  8 01:39 ../
+-rw-r--r-- 1 pengzhang users 502K Aug  8 01:38 model0.nn
+```
 3. If using bagging, please be careful of if model0.nn or model1.nn, here 0 or 1 is bagging number;
 4. When you download model from hdfs to local, probably you will see such error: Checksum Exception, please remove hdfs checksum file(.model0.nn.crc) in both local and hdfs model path.
 
