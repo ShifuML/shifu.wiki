@@ -68,3 +68,12 @@ hadoopJobQueue=<your queue>
 'filterExpression' is a very important feature for user to be flexible to operate their input data set, while as issues in it is not easy to debug, a new feature can be used to test if it works or not:
 https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Dataset-or-Eval-Dataset
 
+## Model Checkpoint in Training
+
+Two kinds of model checkpoint mechanism are supported native in Shifu training:
+### 1. Temporal model per some epochs
+ 
+
+### 2. Final model check pointed per some epochs
+
+ 
