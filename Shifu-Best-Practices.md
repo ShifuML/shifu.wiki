@@ -72,8 +72,18 @@ https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Datas
 
 Two kinds of model checkpoint mechanism are supported native in Shifu training:
 ### 1. Temporal model per some epochs
- 
+Temporal models are stored into hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn (which means it is models in 100 epochs of training).  
 
 ### 2. Final model check pointed per some epochs
+Final models are stored into hdfs://<model sets folder>/<model set name>/models/model0.nn. 
+* For neural network training every (train#epochs)/25, model would be check-pointed in its final location hdfs://<model sets folder>/<model set name>/models/model0.nn.
+* For GBDT, every (train#params#trees/10) to store final GBDT model in hdfs://<model sets folder>/<model set name>/models/model0.gbt.
 
- 
+Q: How to eval one temporal model or one check-pointed model?
+A: 
+1. Replace the final model in the one in hdfs://<model sets folder>/<model set name>/models/ with hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-XXX.nn(gbt);
+2. Download such temporal model to local <data set>/models folder and rename it to model0.nn or model0.gbt;
+3. If using bagging, please be careful of if model0.nn or model1.nn, here 0 or 1 is bagging number;
+4. When you download model from hdfs to local, probably you will see such error: Checksum Exception, please remove hdfs checksum file(.model0.nn.crc) in both local and hdfs model path.
+
+
