@@ -32,7 +32,7 @@ Such new features in ColumnConfig.json will be applied in norm, train, varselect
 
 Such configuration is used to support segment expansion on different tag column, here 'new_tag_column' is new tag instead of default tag column in ModelConfig.json. '1' and '0' are postive tag and negative tag. How to support multiple values in positive tag? Check below 1|2 means 1 and 2 are bothe positive tags.
 
-```driver_ctrl_is_cg=='1'|||driver_is_fp_bad||1|2||0```
+```column_a=='1'|||new_tag_column||1|2||0```
 
 ## PMML Support
 
