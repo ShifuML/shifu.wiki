@@ -26,6 +26,14 @@ Each line will be treated as one segment, detailed filter definition can be foun
 
 Such new features in ColumnConfig.json will be applied in norm, train, varselect, eval steps like a normal feature for further usage.
 
+## Do Stats in Different Tag Column
+
+```column_a=='1'|||new_tag_column||1||0```
+
+Such configuration is used to support segment expansion on different tag column, here 'new_tag_column' is new tag instead of default tag column in ModelConfig.json. '1' and '0' are postive tag and negative tag. How to support multiple values in positive tag? Check below 1|2 means 1 and 2 are bothe positive tags.
+
+```driver_ctrl_is_cg=='1'|||driver_is_fp_bad||1|2||0```
+
 ## PMML Support
 
 Such segment model in Neural Network of Shifu is also supported to be exported as PMML format. In PMML, transform logic will reference feature as input even in segment expansion features. Just use 'shifu export' without change segment.expansion.file definition. 
