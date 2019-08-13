@@ -16,6 +16,8 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 ## Documents
 * [Tutorial - Build Your First ML Model](Tutorial---Build-Your-First-ML-Model)
 * [Machine Learning Pipeline in Shifu](Machine-Learning-Pipeline-in-Shifu)
+* [Shifu Best Practices](Shifu-Best-Practices)
+* [Shifu Best Practices - FAQ](Shifu-Best-Practices)
 * [Distributed Neural Network Training in Shifu](Distributed-Neural-Network-Training-in-Shifu)
 * [Distributed Tree Ensemble Model Training in Shifu](Distributed-Tree-Ensemble-Model-Training-in-Shifu)
 * [Distributed TensorFlow Support on Shifu](Distributed-TensorFlow-On-Shifu)
@@ -31,7 +33,6 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Sampling & Filtering in Shifu Training Step](Sampling-&-Filtering-in-Shifu-Training-Step)
 * [Filter Expressions Testing for Train Dataset or Eval Dataset](Filter-Expressions-Testing-for-Train-Dataset-or-Eval-Dataset)
 * [Dropout Support in NN/GBDT](Dropout-Support-in-NN-and-GBDT)
-* [Shifu Best Practices](Shifu-Best-Practices)
 * [How to Deploy a Shifu Model to Production](How-to-Deploy-a-Shifu-Model-to-Production)
 * [System Optimization to Accelerate Distributed Model Training](System-Optimization-to-Accelerate-Distributed-Model-Training)
 * [How to Tune a Good GBT Model]
