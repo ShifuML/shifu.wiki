@@ -4,7 +4,7 @@ In shifu, we provided a feature for user to select variables based on files, whi
 shifu varsel -f file_name
 ``` 
 
-##Different file support 
+## Different file support 
 
 ### ColumnConfig.json
 ```
