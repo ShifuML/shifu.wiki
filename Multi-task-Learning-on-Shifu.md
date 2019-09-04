@@ -46,6 +46,7 @@ The change of training from Shifu NN is ModelConfig.json: "train"->"algorithm" t
 ```
 # How To Do Unit Tests of Multi-task Learning?
 You should use normalized data and the modelConfig accordingly. You should also prepare the ColumnConfigs for different tasks respectively. All ColumnConfigs are under the catalogue "mtl" which is at the same level as "ModelConfig.json". You may see the structure obviously in [structure of data and configs for unit tests of MTL](https://github.com/RoastEgg/shifu/tree/develop/src/test/resources/model/MultiTaskNN).
+Please don't forget to modify the method "loadConfigs" in MTLMaster and MTLWorker.
 ```java
     @Test
     public void testMultiTaskNN() {
