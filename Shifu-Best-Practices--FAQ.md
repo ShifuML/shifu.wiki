@@ -34,12 +34,23 @@ hadoopJobQueue=<your queue>
 
   By specifying  your ModelConfig.json #train customizedPaths, Input training path can be changed to a dedicated folder path. This is flexible if you have a data set run to train and you'd like to trigger another training job with different parameters, you can copy ModelConfig and ColumnConfig to other data set and specify the training input data to the same data path. Which can make new shifu running start from training.
 
+### LR/NN Customized Training Inputs
 ```json
     "customPaths" : { 
           "normalizedDataPath" : "/demo/tmp/NormalizedData/",
-          "cleanedDataPath" : "/tmp/CleanedData/",
+          "normalizedValidationDataPath" : "/demo/tmp/NormalizedValidationData/",
     }
 ```
+* If not set 'basic#validationDataPath', no need to set 'normalizedValidationDataPath'.
+
+### GBDT/RF Customized Training Inputs
+```json
+    "customPaths" : { 
+          "cleanedDataPath" : "/demo/tmp/CleanedData/",
+          "cleanedValidationDataPath" : "/demo/tmp/CleanedValidationData/",
+    }
+```
+* If not set 'basic#validationDataPath', no need to set 'cleanedValidationDataPath'.
 
 ## Can I Specify Different Validation Set and Not to Use Sampling to Get Validation Set?
 
