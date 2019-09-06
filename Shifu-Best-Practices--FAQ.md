@@ -41,7 +41,7 @@ hadoopJobQueue=<your queue>
           "normalizedValidationDataPath" : "/demo/tmp/NormalizedValidationData/",
     }
 ```
-* If not set 'basic#validationDataPath', no need to set 'normalizedValidationDataPath'.
+* If not set 'dataSet#validationDataPath', no need to set 'normalizedValidationDataPath'.
 
 ### GBDT/RF Customized Training Inputs
 ```json
@@ -50,7 +50,7 @@ hadoopJobQueue=<your queue>
           "cleanedValidationDataPath" : "/demo/tmp/CleanedValidationData/",
     }
 ```
-* If not set 'basic#validationDataPath', no need to set 'cleanedValidationDataPath'.
+* If not set 'dataSet#validationDataPath', no need to set 'cleanedValidationDataPath'.
 
 ## Can I Specify Different Validation Set and Not to Use Sampling to Get Validation Set?
 
