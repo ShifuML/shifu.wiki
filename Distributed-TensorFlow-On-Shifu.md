@@ -73,9 +73,9 @@ https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_ker
 
 ### Customize TensorFlow Native Graph Definition
 From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/distributed_tf_tensor.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py):
-1. Change parameter in ModelConfig.json train#params#TF_Type to 'tensor', by default is 'keras'
+1. Change parameter in ModelConfig.json 'train#params#TF_Type' to 'tensor', by default is 'keras'
 2. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py#L30
-3. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py#L30
+3. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py#L57-L95
 ![TensorFlow Graph Definition](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-graph-definition.png)
 
 Or change it directly if users are familiar with TensorFlow raw API and distributed TensorFlow API:
