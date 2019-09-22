@@ -68,10 +68,14 @@ Basic DNN feature is supported well in Shifu ModelConfig.json API while some oth
 Keras model definition is supported and it is flexible to change Keras model in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.pyy](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
 1. Keras Model override in get_model function: 
 https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py#L43-L73
+2. 'Inputs' and 'predictions' layer please don't changed it, it is linked with input and output;
+3. 'loss' now only supports string type of loss definition; optimizers only 'adam', 'adagrad', 'sgd' are supported.
 
-From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
-1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
-2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
+### Customize TensorFlow Native Graph Definition
+From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/distributed_tf_tensor.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py):
+1. Change parameter in ModelConfig.json train#params#TF_Type to 'tensor', by default is 'keras'
+2. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py#L30
+3. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py#L30
 ![TensorFlow Graph Definition](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-graph-definition.png)
 
 Or change it directly if users are familiar with TensorFlow raw API and distributed TensorFlow API:
@@ -93,3 +97,10 @@ We prepare a backup pool. When some worker dead, we use containers in backup poo
 ## Performance of distributed TensorFlow
 We did comparison with original Shifu NN model over same dataset. Model recall and precision are same, which means our solution is correct theoretically.
 ![D-TensorFlow Performance](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-performance.png)
+
+## How to debug/check runtime errors or logs?
+
+As YARN application, to check or debug it, all logs from TensorFlow python process is redirected to container syserr and sysout log files. Please check them in YARN web UI. Or you can log all exceptions by this command after job is done or failed:
+``` yarn logs -applicationId <app_id> > logs ```
+
+Please be noted, if your ps count is 4, the first container which is application master, the 2nd - 5th containers for ps job. The others are worker containers.
