@@ -62,7 +62,14 @@ Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/c
 8. If you want to use more workers, please split input data files into small pieces by this: "**shifu norm -shuffle -Dshifu.norm.shuffle.size=**(NUMBER OF WORKER YOUR WANT TO USE)"
 
 ## How to customize your own TensorFlow model?
-Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/ssgd_monitor.py](https://github.com/ShifuML/shifu/tree/develop):
+Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. 
+
+### Customize Keras based model
+Keras model definition is supported and it is flexible to change Keras model in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.pyy](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
+1. Keras Model override in get_model function: 
+https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py#L43-L73
+
+From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
 1. Update this line from True to False. https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L29
 2. Overwrite your own graph here: https://github.com/ShifuML/shifu/blob/develop/src/main/python/ssgd_monitor.py#L130
 ![TensorFlow Graph Definition](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-graph-definition.png)
