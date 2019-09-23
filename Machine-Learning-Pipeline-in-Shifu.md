@@ -7,7 +7,7 @@ One of Shifu's pros is an end-to-end modeling pipeline in machine learning. With
 Shifu is designed per each step in whole pipeline and commands are all step names. Configurations are in ModelConfig.json and ColumnConfig.json.
 
 Steps are built well in Shifu to support end-to-end machine learning model training.
-  * 'new': create a data set for specified model training; user can set data path, headers and data schema well
+  * 'new': create a model workspace for specified model training; user can set data path, headers and data schema well
   * 'init': basic check how many columns and generate template for ColumnConfig.json; set categorical columns in this step 
   * 'stats': do statistics on each column for mean, stddev, ks, iv, binning and other stats info.
   * 'norm': do normalization like zscore, maxmin or woe transform for further model training. Missing value and exceptional value processing are all in this step

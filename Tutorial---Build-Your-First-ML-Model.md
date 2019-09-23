@@ -2,11 +2,11 @@
 
 ![Shifu Pipeline](https://github.com/ShifuML/shifu/blob/develop/images/wiki/pipline.png)
 
-This picture shows Shifu's whole pipeline and just with some json configurations, whole pipeline will be executed and later you can get your first ML model and evaluation result.
+This picture shows Shifu's whole pipeline of building models. Just with some json configurations, the whole pipeline will be executed and later you can get your first ML model and evaluation result.
 
 ## How to Install Shifu
 
-* Get latest Shifu build from [shifu download page](http://www.shifu.ml/project/download/).
+* Get latest Shifu build from [here](https://github.com/ShifuML/shifu/wiki/shifu-0.12.0-hdp-yarn.tar.gz).
 
     Two versions are supported, one is shifu-*-cdh-20.tar.gz which is for Hadoop version 1. The other one is shifu-*-hdp-yarn.tar.gz which is for Hadoop version 2 which is YARN platform  and tested well from Hadoop 2.2.x to Hadoop 2.7.x.
 
@@ -28,9 +28,9 @@ This picture shows Shifu's whole pipeline and just with some json configurations
 
 Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu runtime. All logics are in bash ${SHIFU_HOME}/bin/shifu
 
-* `shifu new <dataset name>`
+* `shifu new <ModelName>`
 
-    This command will create a new dataset folder for training, in the new folder, You will find some auto-created files:
+    This command will create a new ModelName folder for training, in the new folder, You will find some auto-created files:
     1. ModelConfig.json: Some input and model pipeline configurations and they will be discussed more later.
        
        ```json
@@ -61,13 +61,13 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
           ...
        ```
        
-       * basic::name is the name of your data set and is the same as data set folder
+       * basic::name is the name of your Model and is the same as ModelName
        * basic::runMode can be 'local' or 'mapred'/'dist', by default is local which means run jobs on local machine; 'mapred'/'dist' means jobs are running in Hadoop platform
        * dataSet::source has two types: 'local' or 'hdfs' which means data in local or hadoop file system.
-       * dataSet::dataPath is the data path for model training. If 'hdfs' source, dataPath should be files or folders in HDFS; Regex expression is supported here, for example: you can use such dataPath: hdfs:/user/shifu/{2016/01,2016/02}/trainingdata; you can take our example data in ${SHIFU_HOME}/example/cancer-judgement/ and push it into your HDFS for testing.
+       * dataSet::dataPath is the data path for model training. If 'hdfs' source, dataPath should be files or folders in HDFS; HDFS glob expression is supported here, for example: you can use such dataPath: hdfs:/user/shifu/{2016/01,2016/02}/trainingdata; you can take our example data in ${SHIFU_HOME}/example/cancer-judgement/ and push it into your HDFS for testing.
        * dataSet::headerPath: which is a file for data header, if it is null, first line of your dataPath will be parsed as headers.
-       * dataSet::dataDelimiter & dataSet::headerDelimiter: how to parse headerPath and dataPath files
-       * dataSet::filterExpressions: User-specified expressions like ' columnA == '2' ' are supported to filter data in stats and training, compilcated one like " population=='NSF' or population=='eCHQ' ", more details can be found in http://commons.apache.org/proper/commons-jexl/reference/syntax.html.  
+       * dataSet::dataDelimiter & dataSet::headerDelimiter: the delimiter of data and data header
+       * dataSet::filterExpressions: User-specified expressions like ' columnA == '2' ' are supported to filter data in stats and training, compilcated one like " population=='NSF' or population=='eCHQ' ", more details can be found in http://commons.apache.org/proper/commons-jexl/reference/syntax.html. A new feature is to verify this parameter and details can be found in: https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Dataset-or-Eval-Dataset.  
        * dataSet::weightColumnName: if your training or stats are based on weighted columns. For example in our risk training, it should be dollar columns which means our target is to save dollar-wise loss. If not set, it is unit-wised.
        * dataSet::targetColumnName: which column is your target column, please make sure it is successfully configured.
        * dataSet::posTags: elements in such list will be treated as positive like 1 in binary classification.
@@ -76,25 +76,25 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
        * dataSet::metaColumnNameFile: meta column config file which is by default and created well in columns folder
        * dataSet::categoricalColumnNameFile: categorical column config files which list all categorical features and will be set in init step
 
-    2. columns/categorical.column.names: Empty file which specifies categorical columns
-    3. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
-    4. columns/forceremove.column.names: Empty file which specifies columns which will be forced to remove in model training
-    5. columns/forceselect.column.names: Empty file which specifies columns which will be forced to selected in model training
-    6. columns/meta.column.names: Empty file which specifies columns like ID column
+    2. columns/meta.column.names: Empty file which specifies columns like ID / date columns that couldn't be used for building models
+    3. columns/categorical.column.names: Empty file which specifies categorical columns 
+    4. columns/forceremove.column.names: Empty file which specifies columns which must be removed in model training
+    5. columns/forceselect.column.names: Empty file which specifies columns which must be selected in model training
+    6. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
 
     Mostly in this part, user should config basic and dataSet path well, then in next steps all running are based on successful data paths and modes.    
    
-* `cd <dataset name>;shifu init`
+* `cd <ModelName>;shifu init`
 
-     All next steps from init should be run in (data set folder), this design is to make sure your running in different data sets are doable. 
+     All next steps from init should be run in (ModelName folder), this design is to make sure user could build different models in different folder in parallel. 
 
-     Init step will create another important file which is ColumnConfig.json near ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
+     Init step will create another important file - ColumnConfig.json by ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
      
-     So far numerical or categorical columns must be specified by users in columns/categorical.column.names. This is very important to do the right column stats and transform. Please do make sure you configure categorical columns here well.
+     So far numerical or categorical columns must be specified by users in columns/categorical.column.names. This is very important to do the right column stats and transform. Please do make sure you configure categorical columns here well. Any variable that is not specified in columns/categorical.column.names will be treated as numerical variable by default.
 
 * `shifu stats`
    
-     Stats step is used to collect statistics like mean, stddev, KSand other info by using MapReduce/Pig/Spark jobs.
+     Stats step is used to collect statistics like mean, stddev, KS and other info by using MapReduce/Pig/Spark jobs.
 
      ```json
            "stats" : {
@@ -112,13 +112,13 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      * stats::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
      * stats::binningAlgorithm: By default it is 'SPDTI' which is histogram-based statistics. 
 
-     After stats running, you can find ColumnConfig.json updated in data set folder with mean, ks, binning and other stats info which can be used in next steps.
+     After stats running, you can find ColumnConfig.json updated in ModelName folder with mean, ks, binning and other stats info which can be used in next steps.
 
 * `shifu norm`
      
      For logistic regression or neural network models, training input data should be normalized like z-score normalization or max-min normalization or woe normalization. Such normalization methods are all supported in this step.
      
-     For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to cleaning data for further training. Start from shifu 0.10.0, by run norm which will generate both real normalization outputs and cleaned data outputs form tree model input.
+     For tree ensemble models like Random Forest or Gradient Boosted Trees, no need norm step after shifu 0.10.x. while in shifu 0.9.x, norm is still needed, actually norm is just to generate clean data for further training. Start from shifu 0.10.0, by run norm which will generate both real normalization outputs and cleaned data outputs for tree model input.
 
      ```json
         "normalize" : {
@@ -278,5 +278,11 @@ Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu
      Evaluation results can be found in console like AUC or Gain Chart, Precision-Recall chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance in json or html formats.
      Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
 
- 
+ * Shifu Configurations in ModelConfig.json
+
+## Where Can I Find All Configuration Supported in Shifu?
+
+1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
+
+2. System related properties in ${SHIFU_HOME}/conf/shifuConfig for you to tune/optimize but it won't impact final model result(Only for distributed performance). [Here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig) is the link.
      
