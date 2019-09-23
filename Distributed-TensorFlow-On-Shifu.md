@@ -70,7 +70,7 @@ Keras model definition is supported and it is flexible to change Keras model in 
 https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py#L43-L73
 2. 'Inputs' and 'predictions' layer please don't changed it, it is linked with input and output;
 3. 'loss' now only supports string type of loss definition; optimizers only 'adam', 'adagrad', 'sgd' are supported.
-![TensorFlow Keras Graph Definition](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/keras-graph-definition.png)
+![TensorFlow Keras Graph Definition](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-keras-graph-definition.png)
 
 ### Customize TensorFlow Native Graph Definition
 From user perspective, it is flexible to change TensorFlow graph definition in this python file: [SHIFU_HOME/scripts/distributed_tf_tensor.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_tensor.py):
