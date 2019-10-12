@@ -65,7 +65,7 @@ Basically, worker/ps timeouts, worker/ps memory could be changed in SHIFU_HOME/c
 Basic DNN feature is supported well in Shifu ModelConfig.json API while some other Deep Learning features like CNN/LSTM/WDL/DeepFM cannot be supported well in this API. 
 
 ### Customize Keras based model
-Keras model definition is supported and it is flexible to change Keras model in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.pyy](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
+Keras model definition is supported and it is flexible to change Keras model in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
 1. Keras Model override in get_model function: 
 https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py#L43-L73
 2. 'Inputs' and 'predictions' layer please don't changed it, it is linked with input and output;
