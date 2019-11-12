@@ -66,6 +66,8 @@ Basic DNN feature is supported well in Shifu ModelConfig.json API while some oth
 
 ### Customize Keras based model
 Keras model definition is supported and it is flexible to change Keras model in this python file: [SHIFU_HOME/scripts/distributed_tf_keras.py](https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py):
+
+To support such script can be customized in each model training, in each modelset folder, you can copy distributed_tf_keras.py to your modelset folder and this can make Keras edited model be independent in different modelset. 
 1. Keras Model override in get_model function: 
 https://github.com/ShifuML/shifu/blob/develop/src/main/python/distributed_tf_keras.py#L43-L73
 2. 'Inputs' and 'predictions' layer please don't changed it, it is linked with input and output;
