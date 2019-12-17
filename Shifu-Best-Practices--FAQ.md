@@ -135,7 +135,7 @@ https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConf
 By default max categories in categorical variable is 10000 to ensure stats not being skewed in computation. If any feature with categories larger than such max value, the stats will result in no stats result. In following norm, training, it will be ignored.
 
 Shifu side is better to support such feature to cut off to 10000 while there is also a config for user to config 
-``shifu stats -Dshifu.max.category.size=40000```
+```shifu stats -Dshifu.max.category.size=40000```
 
 Such max value you can reference distinctCount from the ColumnConfig.
 
