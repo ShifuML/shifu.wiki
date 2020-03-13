@@ -21,7 +21,7 @@
 ### Example of setting
 ```json
     "baggingNum" : 1,
-    **...**
+    ...
     "numTrainEpochs" : 200,
     "isContinuous" : true,
     "workerThreadCount" : 4,
@@ -33,6 +33,6 @@
       "NumHiddenLayers" : 2,
       "RegularizedConstant" : 0.0,
       "ActivationFunc" : [ "tanh", "tanh" ],
-      "FixedLayers" : [ 1 ]
+      _"FixedLayers" : [ 1 ]_
     },
 ```
