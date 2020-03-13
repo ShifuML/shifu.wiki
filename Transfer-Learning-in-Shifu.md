@@ -33,6 +33,7 @@
       "NumHiddenLayers" : 2,
       "RegularizedConstant" : 0.0,
       "ActivationFunc" : [ "tanh", "tanh" ],
-      _"FixedLayers" : [ 1 ]_
+      "FixedLayers" : [ 1 ],
+      "FixedBias" : false 
     },
 ```
