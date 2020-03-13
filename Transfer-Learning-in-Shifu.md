@@ -10,8 +10,9 @@
 * See: [How to do it in PyShifu](http://)
 ### Change ModelB model structure
 * First of all, change `train.isContinuous` to `true` in ModelConfig.json
-* Design the model structure - the ModelB's model structure should large than ModelA's
+* Design the model structure - the ModelB's model structure should be larger than ModelA's
   See ![model-structrue-expansion](https://github.com/ShifuML/shifu/blob/develop/images/wiki/model-structure-expansion.jpg)
+  The larger means wider , or deeper, or both wider and deeper.
 ### Fix layers that in older model structrue
 * Add `FixedLayers` in `train.params`, it is a list of layers that you want to freeze 
   Please note, the layers start from 1, 2..., the parameters between input layer and first hidden layer, is defined as layer 1, the parameters between first hidden layer and second hidden layer is defined as layer 2... Example `"FixedLayers" : [1, 2]`
