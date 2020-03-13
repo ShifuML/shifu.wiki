@@ -16,6 +16,7 @@
 ### Fix layers that in older model structrue
 * Add `FixedLayers` in `train.params`, it is a list of layers that you want to freeze 
   Please note, the layers start from 1, 2..., the parameters between input layer and first hidden layer, is defined as layer 1, the parameters between first hidden layer and second hidden layer is defined as layer 2... Example `"FixedLayers" : [1, 2]`
+  See ![Fixed_Layers_in_neural_network](https://github.com/ShifuML/shifu/blob/develop/images/wiki/fixed-layers-in-neural-network2.png)
 * Add `FixedBias` in `train.params`, if you want to freeze the bias also.
   Example `"FixedBias" : true`
 ### Train ModelB as usual
