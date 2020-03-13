@@ -19,7 +19,7 @@
   Example `"FixedBias" : true`
 ### Train ModelB as usual
 ### Example of setting
-```
+```json
     "baggingNum" : 1,
     ...
     "numTrainEpochs" : 200,
