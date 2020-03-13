@@ -21,7 +21,7 @@
 ### Example of setting
 ```json
     "baggingNum" : 1,
-    ...
+    **...**
     "numTrainEpochs" : 200,
     "isContinuous" : true,
     "workerThreadCount" : 4,
