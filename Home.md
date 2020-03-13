@@ -37,5 +37,6 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [How to Tune a Good GBT Model]
 * [Distributed Logistic Regression in Shifu](Distributed-Logistic-Regression-Training-in-Shifu)
 * [Segment Expansion for New Feature Generation](Segment-Expansion-for-New-Feature-Generation)
+* [Transfer Learning in Shifu](Transfer-Learning-in-Shifu)
 * [Shifu How-To](Shifu-How-To)
 * [Shifu 0.2.X (old documents) ](Shifu-0.2.X)
