@@ -67,8 +67,8 @@ This solution works well in neural network model variable selection.
 ## FAQ
 ### How To Do Feature Selection in GBT/RF Model Training?
 A: 
-Solution 1: By feature importance (FT)
-Solution 2: Set training parameters to NN and do feature selection  by Sensitivity Analysis and then change training parameters to GBT/RF related.
+Solution 1: By feature importance (FT)           
+Solution 2: Set training parameters to NN and do feature selection  by Sensitivity Analysis and then change training parameters to GBT/RF related.        
 ### How To Do Quick Feature Selection If # of Features >= 10000?
 A: 
 Do coarse feature selection by KS/IV at first keep to 2000 features and then use Sensitivity Analysis to filter out 0.05 feature in each round.
