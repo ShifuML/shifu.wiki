@@ -32,8 +32,9 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
         "NumHiddenNodes" : [ 50 ],
         "LearningRate" : 0.002,
         "MiniBatchs" : 128,
-        "NumEmbedColumnIds": [2, 3, 5, 6, 7, 19, 23],
-        "RegularizedConstant" : 0.01,
+        "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],
+        "L2Reg": 0,
+        "Loss": "squared",
         "Propagation": 'Adam'
     }
 },
