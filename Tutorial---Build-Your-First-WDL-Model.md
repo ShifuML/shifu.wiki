@@ -69,7 +69,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
     Mostly in this part, the user should config basic and dataSet path well, then in the next steps all running are based on successful data paths and modes.    
    
-* `cd <ModelName>;shifu init`
+* `cd <ModelName>;shifu init`                             
      `[18:05]:[wuhaifeng@host-name:bin]$ cd WDLSampleModel/
       [18:05]:[wuhaifeng@host-name:WDLSampleModel]$ ../shifu init
               SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as SHIFU_HOME
