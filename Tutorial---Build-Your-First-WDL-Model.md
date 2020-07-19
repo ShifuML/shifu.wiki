@@ -60,8 +60,8 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
             "headerPath" : "/user/pengzhang/cam2015/header",
             "headerDelimiter" : "|",
             "filterExpressions" : "",
-            "weightColumnName" : "cg_dol_wgt",
-            "targetColumnName" : "is_cc_bad",
+            "weightColumnName" : "wgt_column_name",
+            "targetColumnName" : "tagging_column_name",
             "posTags" : [ "1" ],
             "negTags" : [ "0" ],
             "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
@@ -82,7 +82,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
        * dataSet::targetColumnName: which column is your target column, please make sure it is successfully configured.
        * dataSet::posTags: elements in such list will be treated as positive like 1 in binary classification.
        * dataSet::negTags: elements in such list will be treated as negative like 0 in binary classification.
-       * dataSet::missingOrInvalidValues: values in such list will be treated as invalid.
+       * dataSet::missingOrInvalidValues: values in such a list will be treated as invalid.
        * dataSet::metaColumnNameFile: meta column config file which is by default and created well in columns folder
        * dataSet::categoricalColumnNameFile: categorical column config files which list all categorical features and will be set in init step
 
