@@ -71,9 +71,9 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
    
 * `cd <ModelName>;shifu init`                             
      `[18:05]:[wuhaifeng@host-name:bin]$ cd WDLSampleModel/          
-      [18:05]:[wuhaifeng@host-name:WDLSampleModel]$ ../shifu init               
-              SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as SHIFU_HOME               
-              2020-07-18 06:05:46: INFO InitModelProcessor [main] - Step Start: init`
+      [18:05]:[wuhaifeng@host-name:WDLSampleModel]$ ../shifu init                           
+              SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as SHIFU_HOME                            
+              2020-07-18 06:05:46: INFO InitModelProcessor [main] - Step Start: init                   `
 
      All next steps from init should be run in (ModelName folder), this design is to make sure user could build different models in different folder in parallel. 
 
