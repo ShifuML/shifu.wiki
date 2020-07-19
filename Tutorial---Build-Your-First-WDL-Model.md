@@ -108,11 +108,13 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
      ```json
            "stats" : {
-              "maxNumBin" : 10,
+              "maxNumBin" : 20,
+              "cateMaxNumBin" : 0,
               "binningMethod" : "EqualPositive",
-              "sampleRate" : 0.8,
+              "sampleRate" : 1.0,
               "sampleNegOnly" : false,
-              "binningAlgorithm" : "SPDTI"
+              "binningAlgorithm" : "SPDTI",
+              "psiColumnName" : ""
            },
      ```
      
@@ -132,17 +134,17 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
      ```json
         "normalize" : {
-           "stdDevCutOff" : 4.0,
+           "stdDevCutOff" : 9.0,
            "sampleRate" : 1.0,
            "sampleNegOnly" : false,
-           "normType" : "ZSCALE"
+           "normType" : "ZSCALE_INDEX"
         },
      ```
      
      * normalize::stdDevCutOff: stddev cut off for zscore, if abs value after zscore are still larger than this value, will be cut off to this value.
      * normalize::sampleRate: samplining data for next step training.
      * normalize::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
-     * normalize::normType: can be 'zscale'/'zscore', 'maxmin', 'woe', 'woe_zscale', case insensitive.
+     * normalize::normType: can be 'zscale'/'zscore', 'maxmin', 'woe', 'woe_zscale', case insensitive. For WDL model, we need 'ZSCALE_INDEX' here.
 
      'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model performance very well.
      
@@ -152,15 +154,20 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
   ```json
   "varSelect" : {
-    "forceEnable" : true,
-    "forceSelectColumnNameFile" : "columns/forceselect.column.names",
-    "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
-    "filterEnable" : true,
-    "filterNum" : 100,
-    "filterOutRatio" : 0.05,
-    "filterBy" : "FI",
-    "missingRateThreshold" : 0.98,
-    "params" : null
+           "forceEnable" : true,
+	    "candidateColumnNameFile" : null,
+	    "forceSelectColumnNameFile" : "columns/forceselect.column.names",
+	    "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
+	    "filterEnable" : true,
+	    "filterNum" : -1,
+	    "filterBy" : "SE",
+	    "filterOutRatio" : 0.05,
+	    "missingRateThreshold" : 0.98,
+	    "correlationThreshold" : 0.96,
+	    "minIvThreshold" : 0.0,
+	    "minKsThreshold" : 0.0,
+	    "postCorrelationMetric" : "SE",
+	    "params" : null
   }
   ```
      * varSelect::forceEnable: If enable force remove and force selection features
@@ -170,38 +177,6 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'ST', 'FI'
 
  Feature selection by 'KS' or 'IV' are coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature  selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
-
-* Old `shifu varsel` Before Shifu 0.10.0
-
-     After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
-     
-     TODO: KS IV 
-
-     ```json
-        "varSelect" : {
-           "forceEnable" : true,
-           "forceSelectColumnNameFile" : "columns/forceselect.column.names",
-           "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
-           "filterEnable" : true,
-           "filterNum" : 200,
-           "filterBy" : "KS",
-           "wrapperEnabled" : false,
-           "wrapperNum" : 50,
-           "wrapperRatio" : 0.05,
-           "wrapperBy" : "S",
-           "missingRateThreshold" : 0.98,
-           "filterBySE" : true,
-        },
-     ```
-    
-     * varSelect::forceEnable: If enable force remove and force selection features
-     * varSelect::filterEnable: If enable filter in variable selection
-     * varSelect::filterNum: How many features are selected including force selected features if forceEnable is tree
-     * varSelect::filterBy: Sorted by KS or IV 
-     * varSelect::wrapperEnabled: If wrapper is enabled for feature selection, wrapper related feature selection will be discuss later expecially for sensitivity analysis.
-     * varSelect::missingRateThreshold: If missing rate over such threshold, such feature will be dropped.
-
-     After this step finished, check 'finalSelect' = true in ColumnConfig.json to check the features selected in further training.
 
 * `shifu train`
     
@@ -213,24 +188,31 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * Bagging can based on different parameters and different bagging data which is enabled by just set baggingSampleRate.
 
      ```json
-        "train" : {
-           "baggingNum" : 5,
-           "baggingWithReplacement" : true,
-           "baggingSampleRate" : 1.0,
-           "validSetRate" : 0.2,
-           "numTrainEpochs" : 200,
-           "isContinuous" : false,
-           "workerThreadCount" : 4,
-           "algorithm" : "NN",
-           "params" : {
-              "NumHiddenLayers" : 1,
-              "ActivationFunc" : [ "tanh" ],
-              "NumHiddenNodes" : [ 50 ],
-              "RegularizedConstant" : 0.0,
-              "LearningRate" : 0.1,
-              "Propagation" : "R"
-            },
-        },
+            "baggingNum" : 1,
+	    "baggingWithReplacement" : false,
+	    "baggingSampleRate" : 1.0,
+	    "validSetRate" : 0.1,
+	    "numTrainEpochs" : 1000,
+	    "isContinuous" : false,
+	    "workerThreadCount" : 4,
+	    "algorithm" : "WDL",
+	    "params" : {
+	        "wideEnable" : true,
+	        "deepEnable" : true,
+	        "embedEnable" : true,
+	        "MiniBatchs": 1000,
+	        "Propagation" : "B",
+	        "LearningRate": 0.6,
+	        "NumHiddenLayers": 1,
+	        "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],
+	        "ActivationFunc": ["tanh"],
+	        "NumHiddenNodes": [40],
+	        "L2Reg": 0.002,
+	        "Loss": "squared"
+	    },
+	    "customPaths" : {
+	        "normalizedDataPath": "/user/${USER}/ModelSets/WDLSampleModel/tmp/NormalizedData"
+	    }
      ```
 
      * train::baggingNum: How many models will be trained. In DIST mode, this means how many training jobs, each job is to train one model.
@@ -245,6 +227,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * train::params::ActivationFunc: Activation functions in each hidden laryer. 
      * train::params::NumHiddenNodes: Hidden nodes in each layer.
      * train::params::LearningRate: Learning rate for neural network building
+     * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features.
      * train::params::Propagation: 'R', 'Q', 'B' are supported well, here 'B' is BackPropagation, 'Q' is QuickPropagation. 'R' is ResilentPropagation. By default it is 'Q'. 
 
      After training is finished, you can find models trained in local folder <data set>/models/. Which can be used in production or evaluation step.
@@ -255,24 +238,28 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
      ```json
       "evals" : [ {
-          "name" : "Eval1",
-          "dataSet" : {
-            "source" : "HDFS",
-            "dataPath" : "hdfs:/user/shifu/EvalSet1",
-            "validationDataPath" : null,
-            "dataDelimiter" : "|",
-            "headerPath" : "hdfs:/user/shifu/EvalSet1/.pig_header",
-            "headerDelimiter" : "|",
-            "filterExpressions" : "",
-            "weightColumnName" : "",
-            "targetColumnName" : "diagnosis",
-            "posTags" : [ "M" ],
-            "negTags" : [ "B" ],
-            "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
-            "metaColumnNameFile" : "columns/meta.column.names",
-            "categoricalColumnNameFile" : "columns/categorical.column.names"
+          "name" : "Eval-1",
+	    "dataSet" : {
+	      "source" : "HDFS",
+	      "dataPath" : "/user/${USER}/data.csv",
+	      "dataDelimiter" : "|",
+	      "headerPath" : "",
+	      "headerDelimiter" : "",
+	      "filterExpressions" : "",
+	      "weightColumnName" : "wgt_column_name",
+	      "targetColumnName" : "tagging_column_name",
+	      "posTags" : [ "1" ],
+	      "negTags" : [ "0" ],
+	      "missingOrInvalidValues" : [ "", "*", "#", "?", "null", "~" ],
+	      "metaColumnNameFile" : "columns/eval.meta.column.names",
+	      "categoricalColumnNameFile" : "columns/categorical.column.names"
+	    },
+	    "performanceBucketNum" : 100,
+	    "performanceScoreSelector" : "mean",
+	    "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
+	    "customPaths" : { }
          },
-       "performanceBucketNum" : 10,
+       "performanceBucketNum" : 100,
        "performanceScoreSelector" : "mean",
        "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
      }
