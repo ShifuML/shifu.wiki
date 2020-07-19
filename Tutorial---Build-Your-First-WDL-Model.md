@@ -276,10 +276,3 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
 
  * Shifu Configurations in ModelConfig.json
-
-## Where Can I Find All Configuration Supported in Shifu?
-
-1. User-specified properties in ModelConfig.json, please check this [Meta Configuration File](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/store/ModelConfigMeta.json)
-
-2. System related properties in ${SHIFU_HOME}/conf/shifuConfig for you to tune/optimize but it won't impact final model result(Only for distributed performance). [Here](https://github.com/ShifuML/shifu/blob/develop/src/main/resources/conf/shifuconfig) is the link.
-     
