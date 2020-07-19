@@ -70,6 +70,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
     Mostly in this part, the user should config basic and dataSet path well, then in the next steps all running are based on successful data paths and modes.    
    
 * `cd <ModelName>;shifu init`                             
+     
      All next steps from init should be run in (ModelName folder), this design is to make sure user could build different models in different folder in parallel. 
 
      Init step will create another important file - ColumnConfig.json by ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
