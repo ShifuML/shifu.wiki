@@ -123,13 +123,13 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
      'woe' norm type is very important, it leverages binning information to transform numerical values into discrete values. This norm type improves model performance very well.
      
-* New `shifu varsel` In Shifu 0.10.0
+* New `shifu varsel` 
 
-  After stats and norm, varsel step is used for feature selection according to some statistic information like KS or IV value. 
+  After stats and norm, varsel step is used for feature selection according to some statistical information like KS or IV value. For WDL model, you can select the embedded columns from the result after 'varsel' steps. Or if you want to force select some column as embeded columns, you need config these column names in file 'columns/forceselect.column.names'.
 
   ```json
   "varSelect" : {
-           "forceEnable" : true,
+	    "forceEnable" : true,
 	    "candidateColumnNameFile" : null,
 	    "forceSelectColumnNameFile" : "columns/forceselect.column.names",
 	    "forceRemoveColumnNameFile" : "columns/forceremove.column.names",
@@ -151,7 +151,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * varSelect::filterOutRatio: ratio of variables should be filtered out after running **shifu varselect**
      * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'ST', 'FI'
 
- Feature selection by 'KS' or 'IV' are coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature  selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
+ Feature selection by 'KS' or 'IV' is coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
 
 * `shifu train`
     
@@ -202,7 +202,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * train::params::ActivationFunc: Activation functions in each hidden laryer. 
      * train::params::NumHiddenNodes: Hidden nodes in each layer.
      * train::params::LearningRate: Learning rate for neural network building
-     * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features.
+     * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features. You can get these column ids from ColumnConfig.json which column type should be 'C' and finalSelect should be true.
      * train::params::Propagation: 'R', 'Q', 'B' are supported well, here 'B' is BackPropagation, 'Q' is QuickPropagation. 'R' is ResilentPropagation. By default it is 'Q'. 
 
      After training is finished, you can find models trained in local folder <data set>/models/. Which can be used in production or evaluation step.
