@@ -1,30 +1,5 @@
-## Pipeline in Shifu
-
-![Shifu Pipeline](https://github.com/ShifuML/shifu/blob/develop/images/wiki/pipline.png)
-
-This picture shows Shifu's whole pipeline of building models. Just with some json configurations, the whole pipeline will be executed and later you can get your first WDL model and evaluation result.
-
-## How to Install Shifu
-
-* Get the latest Shifu build from [here](https://github.com/ShifuML/shifu/wiki/shifu-0.12.0-hdp-yarn.tar.gz).
-
-    Two versions are supported, one is shifu-*-cdh-20.tar.gz which is for Hadoop version 1. The other one is shifu-*-hdp-yarn.tar.gz which is for Hadoop version 2 which is YARN platform  and tested well from Hadoop 2.2.x to Hadoop 2.7.x.
-
-* Or build new package by [source code] (https://github.com/ShifuML/shifu) (Use 'mvn clean install' after you download source code)
-
-* Unzip Shifu package and then configure env parameters
-
-    `SHIFU_HOME=<folder you unzip Shifu package>`
-
-    `PATH=${SHIFU_HOME}/bin:$PATH`
-
-* Validate Your Installation 
-
-   `shifu version`
-  
-   Shifu version and build messages will be displayed in console
-
-## How to Run Shifu Pipeline
+For shifu pipeline and how to install shifu: https://github.com/ShifuML/shifu/wiki/Tutorial---Build-Your-First-ML-Model
+## How to Run Shifu Pipeline with WDL Model
 
 Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu runtime. All logics are in bash ${SHIFU_HOME}/bin/shifu
 
@@ -86,13 +61,13 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
        * dataSet::metaColumnNameFile: meta column config file which is by default and created well in columns folder
        * dataSet::categoricalColumnNameFile: categorical column config files which list all categorical features and will be set in init step
 
-    2. columns/meta.column.names: Empty file which specifies columns like ID / date columns that couldn't be used for building models
+    2. columns/meta.column.names: Empty file which specifies columns like ID/date columns that couldn't be used for building models
     3. columns/categorical.column.names: Empty file which specifies categorical columns 
     4. columns/forceremove.column.names: Empty file which specifies columns which must be removed in model training
     5. columns/forceselect.column.names: Empty file which specifies columns which must be selected in model training
     6. columns/Eval1score.meta.column.names: Empty file which specifies evaluation meta columns
 
-    Mostly in this part, user should config basic and dataSet path well, then in next steps all running are based on successful data paths and modes.    
+    Mostly in this part, the user should config basic and dataSet path well, then in the next steps all running are based on successful data paths and modes.    
    
 * `cd <ModelName>;shifu init`
 
@@ -100,7 +75,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
 
      Init step will create another important file - ColumnConfig.json by ModelConfig.json. ColumnConfig.json is a json file includes all statistic info and mostly info will be filled later in 'stats' step.
      
-     So far numerical or categorical columns must be specified by users in columns/categorical.column.names. This is very important to do the right column stats and transform. Please do make sure you configure categorical columns here well. Any variable that is not specified in columns/categorical.column.names will be treated as numerical variable by default.
+     So far numerical or categorical columns must be specified by users in columns/categorical.column.names. This is very important to do the right column stats and transform. Please do make sure you configure categorical columns here well. Any variable that is not specified in columns/categorical.column.names will be treated as a numerical variable by default.
 
 * `shifu stats`
    
@@ -120,11 +95,11 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      
      * stats::maxNumBin: how many bins (buckets) in each numerical columns will be computed. The more the better results but more computations. Better in 10-50. For categorical features
      * stats::binningMethod: What kind of binning method: 'EqualPositive' in each bin the same positive number of records, others like 'EqualNegative', 'EqualTotal' and 'EqualInterval' ...
-     * stats::sampleRate: usually you can do sampling for stats to accelerate this steps
-     * stats::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more that positive records. 
-     * stats::binningAlgorithm: By default it is 'SPDTI' which is histogram-based statistics. 
+     * stats::sampleRate: usually you can do sampling for stats to accelerate these steps
+     * stats::sampleNegOnly: If only sample negative records, this is useful for some cases negative are much more than positive records. 
+     * stats::binningAlgorithm: By default, it is 'SPDTI' which is histogram-based statistics. 
 
-     After stats running, you can find ColumnConfig.json updated in ModelName folder with mean, ks, binning and other stats info which can be used in next steps.
+     After stats running, you can find ColumnConfig.json updated in the ModelName folder with mean, ks, binning, and other stats info which can be used in the next steps.
 
 * `shifu norm`
      
