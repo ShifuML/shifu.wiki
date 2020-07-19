@@ -237,7 +237,7 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
        "performanceBucketNum" : 100,
        "performanceScoreSelector" : "mean",
        "scoreMetaColumnNameFile" : "columns/Eval1score.meta.column.names",
-     }
+     }]
      ```
      
      * Evaluation supports multiple evaluation data set setting.
@@ -250,4 +250,3 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      Evaluation results can be found in console like AUC or Gain Chart, Precision-Recall chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance in json or html formats.
      Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
 
- * Shifu Configurations in ModelConfig.json
