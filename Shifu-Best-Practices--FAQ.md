@@ -38,7 +38,7 @@ hadoopJobQueue=<your queue>
 ```json
     "customPaths" : { 
           "normalizedDataPath" : "/demo/tmp/NormalizedData/",
-          "normalizedValidationDataPath" : "/demo/tmp/NormalizedValidationData/",
+          "normalizedValidationDataPath" : "/demo/tmp/NormalizedValidationData/"
     }
 ```
 * If not set 'dataSet#validationDataPath', no need to set 'normalizedValidationDataPath'.
@@ -47,7 +47,7 @@ hadoopJobQueue=<your queue>
 ```json
     "customPaths" : { 
           "cleanedDataPath" : "/demo/tmp/CleanedData/",
-          "cleanedValidationDataPath" : "/demo/tmp/CleanedValidationData/",
+          "cleanedValidationDataPath" : "/demo/tmp/CleanedValidationData/"
     }
 ```
 * If not set 'dataSet#validationDataPath', no need to set 'cleanedValidationDataPath'.
