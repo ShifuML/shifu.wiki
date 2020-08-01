@@ -2,7 +2,7 @@
 *Logo of Wide & Deep is copyright from [Google AI Blog](https://ai.googleblog.com/2016/06/wide-deep-learning-better-together-with.html).
 
 # Why Wide & Deep Learning? 
-Deep learning is widely used in the machine learning area for its stronger ability in generalization. But when considering memorization, it may not as efficient as wide models. So can we combine the wide and deep model together? That's a brilliant idea lead to the wide and deep model. A detailed introduction about the wide & Deep learning models you can see this [google blog](https://ai.googleblog.com/2016/06/wide-deep-learning-better-together-with.html).
+Deep learning is widely used in the machine learning area for its stronger ability in generalization. But when considering memorization, it may not as efficient as wide models. So can we combine the wide and deep model together? That's a brilliant idea that lead to the wide and deep model. A detailed introduction about the wide & Deep learning models you can see this [google blog](https://ai.googleblog.com/2016/06/wide-deep-learning-better-together-with.html).
 
 We have implemented the wide & deep learning model(WDL) in Shifu based on the following consideration: 
 1. Provide user ability to use a wide and deep learning model in Shifu with limited changes in the config file. 
@@ -48,14 +48,16 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features. 
 * train::params::Propagation: optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).       
 
+
 # Overview of Wide & Deep Learning in Shifu
 ## How does Wide & Deep Learning work
 Like other models in Shifu, we have leveraged the guagua framework for the model training.     
 (TODO: upload the below picture into GitHub)
 ![Overview architecture](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/WDL-in-Shifu.png)
 The structure of WDL model see as below:    
-![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)
-
+![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
+              
+More detail guide on step by step training a Wide and Deep model in Shifu see [Tutorial Build Your First WDL Model](https://github.com/ShifuML/shifu/wiki/Tutorial---Build-Your-First-WDL-Model)
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model and it reached to 80% catch rate.              
