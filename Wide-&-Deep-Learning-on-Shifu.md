@@ -53,8 +53,9 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 ## How does Wide & Deep Learning work
 Like other models in Shifu, we have leveraged the guagua framework for the model training.     
 
-<img src="https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/WDL-in-Shifu.png" alt="Overview architecture" width="200"/>
-The structure of the WDL model see as below:    
+<img src="https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/WDL-in-Shifu.png" alt="Overview architecture" width="700"/>     
+ 
+The structure of the WDL model see as below:            
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
               
 More detail guide on step by step training a Wide and Deep model in Shifu see [Tutorial Build Your First WDL Model](https://github.com/ShifuML/shifu/wiki/Tutorial---Build-Your-First-WDL-Model)
