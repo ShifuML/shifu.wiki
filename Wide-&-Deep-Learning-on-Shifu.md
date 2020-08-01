@@ -46,8 +46,9 @@ Compared with Shifu native NN, more parameters can be tuned in train#params part
 * train::params::MiniBatchs: mini batch size, by default is 128;
 * train::params::RegularizedConstant: l2 regularization value in TensorFlow training, by default is 0.01;
 * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features. 
-* train::params::Propagation: optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).       
-
+* train::params::Propagation: optimizer used in TensorFlow training, by default 'Adam' is AdamOptimizer, others can be specified 'B'(GradientDescentOptimizer), 'AdaGrad'(AdagradOptimizer).             
+                   
+More detail guide on step by step training a Wide and Deep model in Shifu see [Tutorial Build Your First WDL Model](https://github.com/ShifuML/shifu/wiki/Tutorial---Build-Your-First-WDL-Model)
 
 # Overview of Wide & Deep Learning in Shifu
 ## How does Wide & Deep Learning work
@@ -58,7 +59,10 @@ Like other models in Shifu, we have leveraged the guagua framework for the model
 The structure of the WDL model see as below:            
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
               
-More detail guide on step by step training a Wide and Deep model in Shifu see [Tutorial Build Your First WDL Model](https://github.com/ShifuML/shifu/wiki/Tutorial---Build-Your-First-WDL-Model)
+## Key Feature Support
+### 1. Sparse Embedding Support   
+ 
+### 2. MiniBatch Support       
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model and it reached to 80% catch rate.              
