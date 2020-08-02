@@ -151,39 +151,40 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * varSelect::filterOutRatio: ratio of variables should be filtered out after running **shifu varselect**
      * varSelect::filterBy: type of variable selection type, like 'KS', 'IV', 'SE', 'ST', 'FI'
 
- Feature selection by 'KS' or 'IV' is coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
+ Feature selection by 'KS' or 'IV' is the coarse level just by feature quality. 'SE', 'ST' and 'FI' are feature selection methods based on model training. For any detailed information, please check [https://github.com/ShifuML/shifu/wiki/Variable-Selection-in-Shifu](Variable Selection in Shifu)
 
 * `shifu train`
     
      One of Shifu's pros is that training in Shifu is very powerful:
      
      * Distributed Logistic Regression / Neural Network / Tree Ensemble training are supported if runMode is 'dist'
-     * Bagging and validation are native supported with just a configuration
-     * All distributed training are fault tolerance and tested well in a busy shared Hadoop cluster. Straggler issue is solved well to make sure training running smoothly in cluster.
-     * Bagging can based on different parameters and different bagging data which is enabled by just set baggingSampleRate.
+     * Bagging and validation are natively supported with just a configuration
+     * All distributed training is fault tolerance and tested well in a busy shared Hadoop cluster. Straggler issue is solved well to make sure training running smoothly in the cluster.
+     * Bagging can base on different parameters and different bagging data which is enabled by just set baggingSampleRate.
 
      ```json
- "train" : {
-    "baggingNum" : 1,
-    "baggingWithReplacement" : false,
-    "baggingSampleRate" : 1.0,
-    "validSetRate" : 0.1,
-    "numTrainEpochs" : 1000,
-    "isContinuous" : true,
-    "workerThreadCount" : 4,
-    "algorithm" : "WDL",
-    "params" : {
-        "wideEnable" : true,
-        "deepEnable" : true,
-        "embedEnable" : true,
-        "Propagation" : "B",
-        "LearningRate": 0.5,
-        "NumHiddenLayers": 1,
-        "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],        "ActivationFunc": ["tanh"],
-        "NumHiddenNodes": [30],
-        "WDLL2Reg": 0.01
-    }
-  },
+     "train" : {
+         "baggingNum" : 1,
+         "baggingWithReplacement" : false,
+         "baggingSampleRate" : 1.0,
+         "validSetRate" : 0.1,
+         "numTrainEpochs" : 1000,
+         "isContinuous" : true,
+         "workerThreadCount" : 4,
+         "algorithm" : "WDL",
+         "params" : {
+             "wideEnable" : true,
+             "deepEnable" : true,
+             "embedEnable" : true,
+             "Propagation" : "B",
+             "LearningRate": 0.5,
+             "NumHiddenLayers": 1,
+             "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],        
+             "ActivationFunc": ["tanh"],
+             "NumHiddenNodes": [30],
+             "WDLL2Reg": 0.01
+         }
+     },
      ```
 
      * train::baggingNum: How many models will be trained. In DIST mode, this means how many training jobs, each job is to train one model.
@@ -193,9 +194,9 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * train::numTrainEpochs: How many iterations are used to train NN/LR models
      * train::isContinuous: If existing models in models folder and such one is set to true, training will start from existing NN/LR/GBT models. Such feature is not supported in Random forest. 
      * train::workerThreadCount: Data are distributed in each Hadoop task, in each task, how many threads are used to training model in parallel. This can accelerate training. By default it is 4. In a shared cluster better set to 4-8. Set it higher sometimes may have CPU issues in a shared cluster without set CPU isolation well.
-     * train::algorithm: 'NN', 'LR', 'GBT', 'RF' are supported so far in Shifu. For different algorithm, different train::params should be set well.
+     * train::algorithm: 'NN', 'LR', 'GBT', 'RF' are supported so far in Shifu. For different algorithms, different train::params should be set well.
      * train::params::NumHiddenLayers: How many hidden layers in Neural network
-     * train::params::ActivationFunc: Activation functions in each hidden laryer. 
+     * train::params::ActivationFunc: Activation functions in each hidden layer. 
      * train::params::NumHiddenNodes: Hidden nodes in each layer.
      * train::params::LearningRate: Learning rate for neural network building
      * train::params::NumEmbedColumnIds: A list of embed column ids which are choosing from category features. You can get these column ids from ColumnConfig.json which column type should be 'C' and finalSelect should be true.
@@ -236,12 +237,12 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      }]
      ```
      
-     * Evaluation supports multiple evaluation data set setting.
-     * evals::dataSet: most time are the same as the ones in dataSet part, data path and schema can be specified in eval even different compared with training data set.
-     * evals::performanceBucketNum: Bucket number to check points in final report.
+     * Evaluation supports multiple evaluation data set settings.
+     * evals::dataSet: most time is the same as the ones in the dataSet part, data path and schema can be specified in eval even different compared with the training data set.
+     * evals::performanceBucketNum: Bucket number to checkpoints in the final report.
      * evals::performanceScoreSelector: By default it is mean value for all bagging models.
      * evals::scoreMetaColumnNameFile: this is a file name, such file specifies champion model score field name in eval data set and such performance will be set together in eval data set performance chart for comparison.
 
 
-     Evaluation results can be found in console like AUC or Gain Chart, Precision-Recall chart, and html format report can be found in evaluation local folder. Then you can get your models and model performance in json or html formats.
+     Evaluation results can be found in the console like AUC or Gain Chart, Precision-Recall chart, and HTML format report can be found in the evaluation local folder. Then you can get your models and model performance in JSON or HTML formats.
      Multiple evaluations can be supported by specifying multiple eval data sets by different data folder or different schema. Such eval data sets are run in parallel to speed eval performance.
