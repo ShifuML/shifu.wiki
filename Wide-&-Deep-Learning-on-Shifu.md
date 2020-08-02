@@ -94,6 +94,7 @@ Based on this structure, we can reduce the memory storage from 28 bytes to 8 byt
 
 ### 2. MiniBatch         
 Besides the full batch training, we also support miniBatch in the WDL training process. This can be enabled by a single configure change. 
+             
      ```json
      "train" : {
          "baggingNum" : 1,
@@ -118,8 +119,8 @@ Besides the full batch training, we also support miniBatch in the WDL training p
              "WDLL2Reg": 0.01
          }
      },
-     ```
-"MiniBatchs": configure how many records for one mini-batch in the training process.
+     ```                  
+"MiniBatchs": configure how many records for one mini-batch in the training process.             
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model and it reached to 80% catch rate.              
