@@ -58,13 +58,22 @@ Like other models in Shifu, we have leveraged the Guagua framework for the model
                        
 Based on the Guagua framework, to support the Wide & Deep learning algorithm in the distributed system, we have built the whole training system with one WDL master and multiple WDL workers.         
 WDL Master Functions:           
+
     1. Initial a new WDL model based on the config.           
     2. Retrieve gradients from all workers and aggregation gradients together.           
     3. Update weights in the WDL model and send out to all workers.           
 WDL Worker Functions:           
+
     1. Initial and load one part of all training data in memory.            
     2. Retrieve the latest WDL model and batch training on training set in memory.             
     3. Compute gradients and send out to master.           
+
+Sometimes you want numbered lists:
+
+1. One
+2. Two
+3. Three
+
 
 The structure of the WDL model see as below:            
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
