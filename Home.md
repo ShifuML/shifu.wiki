@@ -38,6 +38,7 @@ Shifu’s fast Hadoop-based, distributed neural network / logistic regression / 
 * [Distributed Logistic Regression in Shifu](Distributed-Logistic-Regression-Training-in-Shifu)
 * [Segment Expansion for New Feature Generation](Segment-Expansion-for-New-Feature-Generation)
 * [Transfer Learning in Shifu](Transfer-Learning-in-Shifu)
+* [Wide & Deep Learning on Shifu](https://github.com/ShifuML/shifu/wiki/Wide-&-Deep-Learning-on-Shifu)
 * [Train Regression Model in Shifu](Train-Regression-Model-in-Shifu)
 * [Shifu How-To](Shifu-How-To)
 * [Shifu 0.2.X (old documents) ](Shifu-0.2.X)
