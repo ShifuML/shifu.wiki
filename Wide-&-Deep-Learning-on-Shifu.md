@@ -82,11 +82,44 @@ The dense layer, it is a deep neural network with multi hidden layers and suppor
    
               
 ## Key Feature Support
-### 1. Sparse Embedding Support   
-In machine learning, it's a common case to adopt one-hot encoding for category feature. But it has two disadvantages. First, for a large dimension category, it may have more than a hundred inputs, but it only contains one non-zero value. So it was a waste of memory to store these inputs. Second, it also a waste of computing resources to update these zero fields.
-<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>  
+### 1. Sparse Embedding    
+In machine learning, it's a common case to adopt one-hot encoding for category feature. But it has two disadvantages. 
+1. For a large dimension category, it may have more than a hundred inputs, but it only contains one non-zero value. So it was a waste of memory to store these inputs.      
+2. It also a waste of computing resources to update these zero fields. See from below images, all grey line updates are a waste of computing resources as the input value are zeros.     
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>    
+As for the above case, we need to store 28 bytes (7 floats) for a single input and 7 * 4 float multiple for the update.  
+So we design a more memory saving and compute resource model called Sparse Input.
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/SparseInput.png" alt="Overview architecture" width="300"/>    
+Based on this structure, we can reduce the memory storage from 28 bytes to 8 bytes (2 ints). Also, the computing resources usage can reduce from 28 times multiplication to 4 times multiplication.    
 
-### 2. MiniBatch Support       
+### 2. MiniBatch         
+Besides the full batch training, we also support miniBatch in the WDL training process. This can be enabled by a single configure change. 
+     ```json
+     "train" : {
+         "baggingNum" : 1,
+         "baggingWithReplacement" : false,
+         "baggingSampleRate" : 1.0,
+         "validSetRate" : 0.1,
+         "numTrainEpochs" : 1000,
+         "isContinuous" : true,
+         "workerThreadCount" : 4,
+         "algorithm" : "WDL",
+         "params" : {
+             "wideEnable" : true,
+             "deepEnable" : true,
+             "embedEnable" : true,
+             "Propagation" : "B",
+             "LearningRate": 0.5,
+             "MiniBatchs": 4000,
+             "NumHiddenLayers": 1,
+             "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],        
+             "ActivationFunc": ["tanh"],
+             "NumHiddenNodes": [30],
+             "WDLL2Reg": 0.01
+         }
+     },
+     ```
+"MiniBatchs": configure how many records for one mini-batch in the training process.
 
 ## Performance of Wide & Deep Learning Model
 We have trained a wide and deep learning model and it reached to 80% catch rate.              
