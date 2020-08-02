@@ -163,31 +163,27 @@ SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as 
      * Bagging can based on different parameters and different bagging data which is enabled by just set baggingSampleRate.
 
      ```json
-            "baggingNum" : 1,
-	    "baggingWithReplacement" : false,
-	    "baggingSampleRate" : 1.0,
-	    "validSetRate" : 0.1,
-	    "numTrainEpochs" : 1000,
-	    "isContinuous" : false,
-	    "workerThreadCount" : 4,
-	    "algorithm" : "WDL",
-	    "params" : {
-	        "wideEnable" : true,
-	        "deepEnable" : true,
-	        "embedEnable" : true,
-	        "MiniBatchs": 1000,
-	        "Propagation" : "B",
-	        "LearningRate": 0.6,
-	        "NumHiddenLayers": 1,
-	        "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],
-	        "ActivationFunc": ["tanh"],
-	        "NumHiddenNodes": [40],
-	        "L2Reg": 0.002,
-	        "Loss": "squared"
-	    },
-	    "customPaths" : {
-	        "normalizedDataPath": "/user/${USER}/ModelSets/WDLSampleModel/tmp/NormalizedData"
-	    }
+ "train" : {
+    "baggingNum" : 1,
+    "baggingWithReplacement" : false,
+    "baggingSampleRate" : 1.0,
+    "validSetRate" : 0.1,
+    "numTrainEpochs" : 1000,
+    "isContinuous" : true,
+    "workerThreadCount" : 4,
+    "algorithm" : "WDL",
+    "params" : {
+        "wideEnable" : true,
+        "deepEnable" : true,
+        "embedEnable" : true,
+        "Propagation" : "B",
+        "LearningRate": 0.5,
+        "NumHiddenLayers": 1,
+        "NumEmbedColumnIds": [2,3,5,6,7,9,10,11,12,13,14,16,17,20,21,22,23,24,25,32,35,37,40,124,125,128,129,238,266,296,298,300,319,384,390,391,402,403,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,441,547,549,550,552,553,554,555,627,629],        "ActivationFunc": ["tanh"],
+        "NumHiddenNodes": [30],
+        "WDLL2Reg": 0.01
+    }
+  },
      ```
 
      * train::baggingNum: How many models will be trained. In DIST mode, this means how many training jobs, each job is to train one model.
