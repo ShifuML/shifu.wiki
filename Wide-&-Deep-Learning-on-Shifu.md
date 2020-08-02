@@ -72,7 +72,12 @@ WDL Worker Functions:
 
 
 The structure of the WDL model see as below:            
-![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
+![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png) 
+      
+From the top level of the Wide & Deep model, it combines a wide layer and a deep layer. We combine these two layers outputs with a linear regression function and generate the final output with sigmoid function (Configurable).          
+In the wide layer, it consists of multiple wide filed layers and one wide dense layer. Each wide layer stands for one category feature. Instead of using one-hot encoding, we support sparse input as the wide-field layer input. These can save both memory usage and compute resources. The wide dense layer is an LR model with all numerical features as input.            
+The dense layer, it is a deep neural network with multi hidden layers and support both numerical feature and embed category features as input.  
+   
               
 ## Key Feature Support
 ### 1. Sparse Embedding Support   
