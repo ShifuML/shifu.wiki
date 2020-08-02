@@ -52,18 +52,18 @@ More detail guide on step by step training a Wide and Deep model in Shifu see [T
 
 # Overview of Wide & Deep Learning in Shifu
 ## How does Wide & Deep Learning work
-Like other models in Shifu, we have leveraged the guagua framework for the model training.     
+Like other models in Shifu, we have leveraged the Guagua framework for the model training.     
 
 <img src="https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/WDL-in-Shifu.png" alt="Overview architecture" width="500"/>   
-Based on the Guagua framework, to support the Wide & Deep learning algorithm in the distribute system, we have built the whole training system with one WDL master and multiple WDL workers. 
-WDL Master Functions:
-1. Initial a new WDL model based on the config. 
-2. Retrieve gradients from all workers and aggregation gradients together.
-3. Update weights in the WDL model and send out to all workers.
-WDL Worker Functions:
-1. Initial and load one part of all training data in memory. 
-2. Retrieve the latest WDL model and batch training on training set in memory.  
-3. Compute gradients and send out to master.
+Based on the Guagua framework, to support the Wide & Deep learning algorithm in the distributed system, we have built the whole training system with one WDL master and multiple WDL workers. 
+WDL Master Functions:           
+1. Initial a new WDL model based on the config.           
+2. Retrieve gradients from all workers and aggregation gradients together.           
+3. Update weights in the WDL model and send out to all workers.           
+WDL Worker Functions:           
+1. Initial and load one part of all training data in memory.            
+2. Retrieve the latest WDL model and batch training on training set in memory.             
+3. Compute gradients and send out to master.           
 
 The structure of the WDL model see as below:            
 ![Wide & Deep](https://github.com/wuhaifengdhu/shifu/raw/hd/images/wiki/Wide-Inner-Structure.png)     
