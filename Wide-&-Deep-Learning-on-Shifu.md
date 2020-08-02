@@ -86,7 +86,9 @@ The dense layer, it is a deep neural network with multi hidden layers and suppor
 In machine learning, it's a common case to adopt one-hot encoding for category feature. But it has two disadvantages. 
 1. For a large dimension category, it may have more than a hundred inputs, but it only contains one non-zero value. So it was a waste of memory to store these inputs.      
 2. It also a waste of computing resources to update these zero fields. See from below images, all grey line updates are a waste of computing resources as the input value are zeros.     
-<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>    
+
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>   
+               
 As for the above case, we need to store 28 bytes (7 floats) for a single input and 7 * 4 float multiple for the update.  
 So we design a more memory saving and compute resource model called Sparse Input.
 <img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/SparseInput.png" alt="Overview architecture" width="300"/>    
