@@ -83,7 +83,9 @@ The dense layer, it is a deep neural network with multi hidden layers and suppor
               
 ## Key Feature Support
 ### 1. Sparse Embedding Support   
- 
+In machine learning, it's a common case to adopt one-hot encoding for category feature. But it has two disadvantages. First, for a large dimension category, it may have more than a hundred inputs, but it only contains one non-zero value. So it was a waste of memory to store these inputs. Second, it also a waste of computing resources to update these zero fields.
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>  
+
 ### 2. MiniBatch Support       
 
 ## Performance of Wide & Deep Learning Model
