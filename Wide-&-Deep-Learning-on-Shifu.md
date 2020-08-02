@@ -90,8 +90,10 @@ In machine learning, it's a common case to adopt one-hot encoding for category f
 <img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/Embedding.png" alt="Overview architecture" width="500"/>   
                
 As for the above case, we need to store 28 bytes (7 floats) for a single input and 7 * 4 float multiple for the update.  
-So we design a more memory saving and compute resource model called Sparse Input.
-<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/SparseInput.png" alt="Overview architecture" width="300"/>    
+So we design a more memory saving and compute resource model called Sparse Input.         
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/SparseInput.png" alt="SparseInput" width="300"/>   
+           
+[SparseInput Class](https://github.com/ShifuML/shifu/blob/develop/src/main/java/ml/shifu/shifu/core/dtrain/layer/SparseInput.java)     
 Based on this structure, we can reduce the memory storage from 28 bytes to 8 bytes (2 ints). Also, the computing resources usage can reduce from 28 times multiplication to 4 times multiplication.    
 
 ### 2. MiniBatch         
