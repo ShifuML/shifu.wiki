@@ -123,6 +123,5 @@ Besides the full batch training, we also support miniBatch in the WDL training p
 "MiniBatchs": configure how many records for one mini-batch in the training process.             
 
 ## Performance of Wide & Deep Learning Model
-We have trained a wide and deep learning model and it reached to 80% catch rate.              
-(TODO: Running the model and capture the performance graph.)
-![performance](https://raw.githubusercontent.com/wiki/ShifuML/shifu/images/tf-performance.png)
+We are continue to tuning and improve the model accuracy and performance. With the latest test, we have achived 81.2% catch rate and auc value 0.9529413011874155.                
+<img src="https://github.com/wuhaifengdhu/shifu/blob/wdl/images/wiki/wdl-performance.png" alt="Overview architecture" width="500"/>    
