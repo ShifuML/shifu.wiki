@@ -9,7 +9,7 @@ We have implemented the wide & deep learning model(WDL) in Shifu based on the fo
 2. Provide users a choice for large amounts of sparse features and category features. We have implemented the model with feature well support sparse inputs and embed inputs.
 3. The wide and deep learning model is the first step for this category of models. Based on this, we will adopt more models into Shifu, such as wide and GBDT models.        
 
-In our latest test, the performance of the WDL model has reached an accuracy of 80%. Compare with the WDL in the TensorFlow model, the Shifu version is faster for a large amount of training data. From our statistics, it usually 5~7 seconds for one iteration on 100GB training data set.
+In our latest test, the performance of the WDL model has reached an accuracy of 81.2%. Compare with the WDL in the TensorFlow model, the Shifu version is faster for a large amount of training data. From our statistics, it usually 5~7 seconds for one iteration on 100GB training data set.
 
 
 # How to use the Wide & Deep model in Shifu? 
