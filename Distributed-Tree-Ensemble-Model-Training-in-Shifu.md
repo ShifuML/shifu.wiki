@@ -110,3 +110,13 @@ mapreduce.map.java.opts=-Xms2G -Xmx2G -server -XX:MaxPermSize=128M -XX:PermSize=
 
 ```
 
+## Eval GBT Score Transform Strategies
+
+Score of GBT is usually not in [0,1]. While as 0-1 classification/regression, GBT raw score is better to be aligned in [0,1], below strategies are supported in shifu eval step (by setting evals#gbtScoreConvertStrategy in ModelConfig.json):
+
+* RAW: Raw score without transformed
+* OLD_SIGMOID: old sigmoid transform to [0, 1]
+* SIGMOID: default sigmoid transform to [0, 1]
+* CUTOFF: cutoff score > 1 to 1, score < 0 to 0
+* HALF_CUTOFF: cutoff score > 1 to 1, score < 0 to 0
+* MAXMIN: transform score to [0, 1] by (score -MIN)/(MAX-MIN) 
