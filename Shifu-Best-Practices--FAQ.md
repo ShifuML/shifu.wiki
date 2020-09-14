@@ -170,7 +170,7 @@ mapreduce.map.java.opts=-Xms3700m -Xmx3700m -server -XX:MaxPermSize=64m -XX:Perm
 Another issue, please be aware that such memory setting is better to only be applied in each step rather than global, you can try to use below command to limit to current step:
 
 ```bash
-shifu train -Dmapreduce.map.memory.mb=... -Dmapreduce.map.java.opts='mapreduce.map.java.opts'
+shifu train -Dmapreduce.map.memory.mb=... -Dmapreduce.map.java.opts='...'
 ```
 
 This means such memory settings only works in train step, other step you can tune accordingly. If not set, default ones in SHIFU_HOME/conf/shifuconfig will be applied.
