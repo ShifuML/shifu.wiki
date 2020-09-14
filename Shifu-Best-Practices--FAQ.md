@@ -160,14 +160,14 @@ mapreduce.map.java.opts=-Xms1700m -Xmx1700m -server -XX:MaxPermSize=64m -XX:Perm
 
 Most of time with memory issue we can directly increase the memory, while please be careful if increased too much, overall resources of train job may not be enough which causing container waiting, timing out and failures. 
 
-Another point, 'mapreduce.map.memory.mb' is container memory, '-Xms -Xmx' in 'mapreduce.map.java.opts' is for the JVM process in such container, it is better to keep 200MB-400MB for some non-heap usage of such container. Like below one:
+Another point, 'mapreduce.map.memory.mb' is container memory, '-Xms -Xmx' in 'mapreduce.map.java.opts' is for the JVM process in such container, it is better to keep 200MB-400MB diff(gap) for some non-heap usage of such container. Like below 4096M comparing with 3700M:
  
 ```json
 mapreduce.map.memory.mb=4096
 mapreduce.map.java.opts=-Xms3700m -Xmx3700m -server -XX:MaxPermSize=64m -XX:PermSize=64m -XX:+UseParallelGC -XX:+UseParallelOldGC -XX:ParallelGCThreads=8 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
 ```
 
-Another issue, please be aware that such memory setting is better to only be applied in each step rather than global, you can try to use below command to limit to current step:
+Please be aware that such memory setting is better to only be applied in each step rather than global, you can try to use below command to limit to current step:
 
 ```bash
 shifu train -Dmapreduce.map.memory.mb=... -Dmapreduce.map.java.opts='...'
