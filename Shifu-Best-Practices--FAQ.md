@@ -150,4 +150,29 @@ mapreduce.reduce.memory.mb=2048
 mapreduce.reduce.java.opts=-Xms1700m -Xmx1700m -server -XX:MaxPermSize=64m -XX:PermSize=64m
 ```
 
-For any big data in Shifu pipeline, norm and eval steps are usually good with default memory settings
+Reducer memory is well tuned for most of big data scenarios except skewed data set. Memory tuning is needed more in mapper memory.
+In Shifu pipeline, 'norm' and 'eval' steps are usually good with default memory settings. 'stats' and 'train' ('varsel' included sometimes calling train step) can be tuned by increasing or decreasing such two:
+
+```json
+mapreduce.map.memory.mb=2048
+mapreduce.map.java.opts=-Xms1700m -Xmx1700m -server -XX:MaxPermSize=64m -XX:PermSize=64m -XX:+UseParallelGC -XX:+UseParallelOldGC -XX:ParallelGCThreads=8 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
+```
+
+Most of time with memory issue we can directly increase the memory, while please be careful if increased too much, overall resources of train job may not be enough which causing container waiting, timing out and failures. 
+
+Another point, 'mapreduce.map.memory.mb' is container memory, '-Xms -Xmx' in 'mapreduce.map.java.opts' is for the JVM process in such container, it is better to keep 200MB-400MB for some non-heap usage of such container. Like below one:
+ 
+```json
+mapreduce.map.memory.mb=4096
+mapreduce.map.java.opts=-Xms3700m -Xmx3700m -server -XX:MaxPermSize=64m -XX:PermSize=64m -XX:+UseParallelGC -XX:+UseParallelOldGC -XX:ParallelGCThreads=8 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
+```
+
+Another issue, please be aware that such memory setting is better to only be applied in each step rather than global, you can try to use below command to limit to current step:
+
+```bash
+shifu train -Dmapreduce.map.memory.mb=... -Dmapreduce.map.java.opts='mapreduce.map.java.opts'
+```
+
+This means such memory settings only works in train step, other step you can tune accordingly. If not set, default ones in SHIFU_HOME/conf/shifuconfig will be applied.
+
+
