@@ -139,4 +139,15 @@ Shifu side is better to support such feature to cut off to 10000 while there is 
 
 Such max value you can reference distinctCount from the ColumnConfig.
 
+## Memory Tuning in Each Step
 
+Below are default memory settings in SHIFU_HOME/conf/shifuconfig
+
+```json
+mapreduce.map.memory.mb=2048
+mapreduce.map.java.opts=-Xms1700m -Xmx1700m -server -XX:MaxPermSize=64m -XX:PermSize=64m -XX:+UseParallelGC -XX:+UseParallelOldGC -XX:ParallelGCThreads=8 -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCTimeStamps
+mapreduce.reduce.memory.mb=2048
+mapreduce.reduce.java.opts=-Xms1700m -Xmx1700m -server -XX:MaxPermSize=64m -XX:PermSize=64m
+```
+
+For any big data in Shifu pipeline, norm and eval steps are usually good with default memory settings
