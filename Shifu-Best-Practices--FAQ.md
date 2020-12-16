@@ -125,6 +125,8 @@ drwxr-xr-x 4 pengzhang users   82 Aug  8 01:39 ../
 GBDT/RF in Shifu has no 'shifu norm' requirement because of GBDT using raw data. While there is filter logic supported inside of Shifu, before Shifu GBDT training, still need filter data to simplify training data input. As implicit step, sometimes if some changes on filter logic or raw data, need regenerate such training input. 'shifu.tree.regen' is one parameter for such case:
 ```shifu train -Dshifu.tree.regeninput=true```
 
+And another implicit functionality for GBDT/TF clean (training) data generation, if GBDT/TF model configured, just run 'shifu norm' to get both norm data and clean data.
+
 ## How to Check All Properties in ModelConfig.json?
 
 Please check ModelConfig.json metadata file:
