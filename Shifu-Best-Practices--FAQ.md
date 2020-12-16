@@ -5,7 +5,6 @@
 ```json
  "dataPath" : "/a/b/{2016/02,2016/03,2016/04}"
 ```
-  
 
 ## Use specific queue instead of default queue. Resource in default queue is small and try another one.
 
