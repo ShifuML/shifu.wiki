@@ -1,6 +1,6 @@
 ## Multiple Folders as Input
 
-  Sometimes, data are organized like monthly folder /a/b/2016/02. If user would like to user 3 months of data to do training and later 2 months of data to do testing. Shifu supports such feature well by regex expression in dataPath:
+  Sometimes, data are organized like monthly folder /a/b/2016/02. If user would like to customize 3 months of data to do training and later 2 months of data to do testing. Shifu supports such feature well by regex expression in dataPath:
 
 ```json
  "dataPath" : "/a/b/{2016/02,2016/03,2016/04}"
