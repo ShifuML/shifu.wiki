@@ -16,3 +16,18 @@ There are two ways to train regression model in Shifu.
 - Since IV/KS are all zeros, you can use `SE` to do variable selection. Or you can use `shifu varsel -f <variables.names.file>` to select variables manually
 - Add `OutputActivationFunc` to ModelConfig.json -> train -> params. The value of `OutputActivationFunc` could be `Linear|ReLU|LeakyReLU|Swish`. Depends on what you need.
 - Rerun `shifu norm` and `shifu train` step to build model
+
+### GBDT Regression Support
+
+Natively GBDT supports regression if impurity set to variance, please follow the steps above to prepare well before training and then run GBDT 'shifu train' to train a regression model. In 'eval' step, one parameter need to set to avoid sigmoid of final output:
+
+```json
+ "evals" : [ {
+    "name" : "Eval1",
+    "dataSet" : {
+      ...
+    },
+    "gbtScoreConvertStrategy" : 'RAW',
+    ...
+  } ]
+```
