@@ -25,6 +25,26 @@ hadoopJobQueue=<your queue>
 
   In File: $SHIFU_HOME/conf/shifuconfig; If many workers in your training jobs, bagging num is also high. Sometimes you may cannot get enough workers in a busy cluster. Please try to increase this value to 536870912 to decrease workers to half.
 
+## Shuffle Input Data Source 
+
+In production scenario, data is generated in timestamp. Most of times, shuffle dataset is a good practice for better model generalization. Shuffle feature can be called like：
+
+```bash
+  shifu norm -shuffle -Dshifu.norm.shuffle.size=150
+```
+
+Parameter 'shifu.norm.shuffle.size' is the final number of shuffle part files. It could be tuned according to file size of each part. If gzip file it is better to be 256MB-512MB for each file, considering compression ratio of 1:5. 
+
+Sometimes if input is very large gzip files like 5G in each raw input file, as gzip format after norm still very large norm part file. Leveraging shuffle could also help to tune each norm output file to be in rational size. 
+
+Each worker in Shifu by default is set to 2G in training, if each norm output file size like 1GB gzip file, usually 2G memory is not enough. Of course worker memory can be increased in below tips. While if fewer works like dozens, shuffle can also be used to increase # of workers to the one you want, say original number of files in norm output is 15 but each one is as large as 2GB. below can help to reduce to 150 output files with about 200MB per file. Then By default 150 workers will be enabled in Shifu training to accererate training.
+
+```bash
+  shifu norm -shuffle -Dshifu.norm.shuffle.size=150
+```
+
+This is tradeoff and please be noticed. If you set to 1500 output files with 1500 workers finally, you need 1500*2G = 3T memory available at that time. So sometimes if no enough memory in your cluster, you can also decrease of workers by set a smaller shuffle number with 'shifu.norm.shuffle.size'. 
+
 ## Continuous training: isContinuous
 
   In File: your ModelConfig.json #train part; If you’d like to train 1000 iterations, whole job may be 2 hours, for stability, you can train 500 iterations firstly and then start train step again to do continuous training if isContinuous is set to true.
