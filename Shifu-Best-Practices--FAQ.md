@@ -204,4 +204,4 @@ Default mode in Shifu distributed training memory is set by 'mapreduce.map.memor
 
 ## (Non-TensorFlow) Training Job Failure Because of Worker OOM
 
-Worker OOM you may see message like Java OOM exception or GuaguaRuntimeException("List over size limit."). All because of data is too much to load into worker memory. Solution could be reshuffle worker data or tune worker size in: 
+Worker OOM you may see message like Java OOM exception or GuaguaRuntimeException("List over size limit."). All because of data is too much to load into worker memory. Solution could be [reshuffle worker data](https://github.com/ShifuML/shifu/wiki/Shifu-Best-Practices--FAQ#shuffle-input-data-source) or [tune worker size](https://github.com/ShifuML/shifu/wiki/Shifu-Best-Practices--FAQ#increase-guaguasplitmaxcombinedsplitsize-by-default-268435456).
