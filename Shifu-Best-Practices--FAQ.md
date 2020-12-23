@@ -102,7 +102,7 @@ https://github.com/ShifuML/shifu/wiki/Filter-Expressions-Testing-for-Train-Datas
 
 Two kinds of model checkpoint mechanism are supported native in Shifu training:
 ### 1. Temporal model by epochs
-Temporal models are stored into ```hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn``` (which means it is models in 100 epochs of training).  
+Temporal models are stored into ```hdfs://<model sets folder>/<model set name>/tmp/modelsTmp/model0-100.nn``` (which means it is models in 100 epochs of training).
 ```bash
 hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-100.nn
 hdfs://user/<id>/ModelSets/demo/tmp/modelsTmp/model0-120.nn
@@ -195,5 +195,7 @@ shifu train -Dmapreduce.map.memory.mb=... -Dmapreduce.map.java.opts='...'
 ```
 
 This means such memory settings only works in train step, other step you can tune accordingly. If not set, default ones in SHIFU_HOME/conf/shifuconfig will be applied.
+
+Please be noticed Shifu default mode is to leverage guagua mapreduce mode to run distributed master-workers (mapper only jobs) model training. Default mode mapreduce.map.memory.mb is the total memory set for master or worker containers, for example 2G which means maximal 2G physical memory. 'mapreduce.map.java.opts' means the memory used by JVM process, as some other additional memory consumption by JVM, better to have 300M-500M memory buffer between such two parameters like -Xmx=1700m if container set to 2G. Sometimes if container set to 4G while -Xmx only 1700G, about 2G memory may be wasted.
 
 
