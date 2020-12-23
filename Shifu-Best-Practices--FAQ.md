@@ -198,4 +198,10 @@ This means such memory settings only works in train step, other step you can tun
 
 Please be noticed Shifu default mode is to leverage guagua mapreduce mode to run distributed master-workers (mapper only jobs) model training. Default mode mapreduce.map.memory.mb is the total memory set for master or worker containers, for example 2G which means maximal 2G physical memory. 'mapreduce.map.java.opts' means the memory used by JVM process, as some other additional memory consumption by JVM, better to have 300M-500M memory buffer between such two parameters like -Xmx=1700m if container set to 2G. Sometimes if container set to 4G while -Xmx only 1700G, about 2G memory may be wasted.
 
+## (Non-TensorFlow) Training Job Failure Because of Master OOM
 
+Default mode in Shifu distributed training memory is set by 'mapreduce.map.memory.mb' and 'mapreduce.map.java.opts', the limit is that master and workers are set to the same memory, sometimes because of huge workers like 1000+ and not a small message like (10G), you will see master OOM issue reported because of consuming worker messages at the same time. Such issue has been fixed in recent https://github.com/ShifuML/guagua/tree/develop. For a temporary solution, manual guagua-core-0.8.0-SNAPSHO.jar can be built to replace the one guagua-core-*.jar in SHIFU_HOME/lib to solve such OOM issue.
+
+## (Non-TensorFlow) Training Job Failure Because of Worker OOM
+
+Worker OOM you may see message like Java OOM exception or GuaguaRuntimeException("List over size limit."). All because of data is too much to load into worker memory. Solution could be reshuffle worker data or tune worker size in: 
