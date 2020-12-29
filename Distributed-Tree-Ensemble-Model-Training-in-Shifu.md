@@ -84,7 +84,6 @@ Compared with our production models in H2O GBT, our model with 800 trees is bett
 For GBT, better to set more trees and smaller learning rate, max depth per tree should not be two deep as each learning is a weak learner.
 
 
-
 ## Good RF Parameters in Shifu
 
 For RF, each tree should be a better-predictive model compared with GBT, max depth should be set larger to 12-15. Over 15 depth which will cause some memory issues.
@@ -120,3 +119,16 @@ Score of GBT is usually not in [0,1]. While as 0-1 classification/regression, GB
 * CUTOFF: cutoff score > 1 to 1, score < 0 to 0
 * HALF_CUTOFF: cutoff score > 1 to 1, score < 0 to 0
 * MAXMIN: transform score to [0, 1] by (score -MIN)/(MAX-MIN) 
+
+## Categorical Feature Split Mode in Split
+
+Categorical feature, say one feature including categories 'A', 'B', 'C', 'D'; by default to split them is based on positive values descending sort like to 'B', 'D', 'C', 'A', then to group one by one from 'B' to 'A'. There is a new parameter:
+
+```json
+    "baggingNum": 20,
+    "params" : {
+        "CateSortMode": "SORT",                  
+    },
+```
+
+Another mode 'SHUFFLE' can also be set to leverage shuffle at first and then group according to the new seqence. 
