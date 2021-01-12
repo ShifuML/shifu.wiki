@@ -4,16 +4,16 @@ For shifu pipeline and how to install shifu: https://github.com/ShifuML/shifu/wi
 Shifu will parse your Hadoop platform settings and set all Hadoop conf for Shifu runtime. All logics are in bash ${SHIFU_HOME}/bin/shifu
 
 * `shifu new <ModelName>`
-```
-[15:50]:[wuhaifeng@sample-host:bin]$ ./shifu new WDLSampleModel
-SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as SHIFU_HOME
-2020-07-18 03:50:24: INFO CreateModelProcessor [main] - Creating ModelSet Folder: /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/WDLSampleModel...
-2020-07-18 03:50:24: INFO CreateModelProcessor [main] - Creating Initial ModelConfig.json ...
-2020-07-18 03:50:25: INFO CreateModelProcessor [main] - Enable DIST/MAPRED mode because Hadoop cluster is detected.
-2020-07-18 03:50:28: INFO CreateModelProcessor [main] - Step Finished: new
-2020-07-18 03:50:28: INFO ShifuCLI [main] - ModelSet WDLSampleModel is created successfully with ModelConfig.json in WDLSampleModel folder.
-2020-07-18 03:50:28: INFO ShifuCLI [main] - Please change your folder to WDLSampleModel and then configure your ModelConfig.json or directly do initialization step by 'shifu init.'
-```
+    ```
+    [15:50]:[wuhaifeng@sample-host:bin]$ ./shifu new WDLSampleModel
+    SHIFU_HOME is not set. Using /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/.. as SHIFU_HOME
+    2020-07-18 03:50:24: INFO CreateModelProcessor [main] - Creating ModelSet Folder: /home/haifwu/shifu/shifu-0.13.0-SNAPSHOT/bin/WDLSampleModel...
+    2020-07-18 03:50:24: INFO CreateModelProcessor [main] - Creating Initial ModelConfig.json ...
+    2020-07-18 03:50:25: INFO CreateModelProcessor [main] - Enable DIST/MAPRED mode because Hadoop cluster is detected.
+    2020-07-18 03:50:28: INFO CreateModelProcessor [main] - Step Finished: new
+    2020-07-18 03:50:28: INFO ShifuCLI [main] - ModelSet WDLSampleModel is created successfully with ModelConfig.json in WDLSampleModel folder.
+    2020-07-18 03:50:28: INFO ShifuCLI [main] - Please change your folder to WDLSampleModel and then configure your ModelConfig.json or directly do initialization step by 'shifu init.'
+    ```
     This command will create a new ModelName folder for training, in the new folder, You will find some auto-created files:
     1. ModelConfig.json: Some input and model pipeline configurations and will be discussed more later.
        
