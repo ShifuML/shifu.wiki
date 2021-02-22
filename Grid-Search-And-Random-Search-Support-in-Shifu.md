@@ -14,6 +14,38 @@ If you set parameters in train#params to list, training in Shifu will be treated
     },
 ```
 
+The hyper parameters (parameters that has multiple possible values) will be sorted in alphabetic order, and then apply index of each hyper parameter list in numeric order to get the final training parameters. Take above `params` as an example, the for hyper parameters will be sorted as below.
+
+```
+"ActivationFunc" :  [ ["tanh"], [ "Sigmoid", "Sigmoid" ] ]
+"LearningRate" : [0.1, 0.2]
+"NumHiddenLayers" : [1, 2]
+"NumHiddenNodes" : [ [50], [45, 45 ] ]
+``` 
+
+For the four hyper parameters, the configured parameter value list sizes are 2, 2, 2 and 2. 
+Using list index to represent parameter value, the training parameter combinations will be 0000, 0001, 0010, 0011...
+The final effective training combinations will be as below.
+
+```
+{"ActivationFunc": ["tanh"], "LearningRate": 0.1, "NumHiddenLayers": 1, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.1, "NumHiddenLayers": 1, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.1, "NumHiddenLayers": 2, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.1, "NumHiddenLayers": 2, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.2, "NumHiddenLayers": 1, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.2, "NumHiddenLayers": 1, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.2, "NumHiddenLayers": 2, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["tanh"], "LearningRate": 0.2, "NumHiddenLayers": 2, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.1, "NumHiddenLayers": 1, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.1, "NumHiddenLayers": 1, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.1, "NumHiddenLayers": 2, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.1, "NumHiddenLayers": 2, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.2, "NumHiddenLayers": 1, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.2, "NumHiddenLayers": 1, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.2, "NumHiddenLayers": 2, "NumHiddenNodes": [50], "Propagation" : "Q"}
+{"ActivationFunc": ["Sigmoid", "Sigmoid"], "LearningRate": 0.2, "NumHiddenLayers": 2, "NumHiddenNodes": [45, 45], "Propagation" : "Q"}
+```
+
 #### Configure through file (since version 0.11.0)
 
 You can also use an external file to set Grid Search params. In this case, you need to set train#gridConfigFile to a local file path, relative or absolute. Each line in the configuration file should be <param name>:<param value> pairs delimited by ';'. And now, only param combinations you list in file will be treated as model training parameters.
