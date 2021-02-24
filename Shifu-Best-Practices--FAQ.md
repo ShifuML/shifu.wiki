@@ -205,3 +205,41 @@ Default mode in Shifu distributed training memory is set by 'mapreduce.map.memor
 ## (Non-TensorFlow) Training Job Failure Because of Worker OOM
 
 Worker OOM you may see message like Java OOM exception or GuaguaRuntimeException("List over size limit."). All because of data is too much to load into worker memory. Solution could be [reshuffle worker data](https://github.com/ShifuML/shifu/wiki/Shifu-Best-Practices--FAQ#shuffle-input-data-source) or [tune worker size](https://github.com/ShifuML/shifu/wiki/Shifu-Best-Practices--FAQ#increase-guaguasplitmaxcombinedsplitsize-by-default-268435456).
+
+## How to Run Correlation Computation?
+
+Correlation compute between each two columns has been supported by
+
+```bash
+shifu stats -c
+```
+
+Please be noticed a prerequisite of such feature is to run
+
+```bash
+shifu stats
+```
+
+And you can find correlation.csv in your local folder, by default it would be used in variable selection to remove some correlated column, by default correlation threshold set in variable selection is 0.99, while you can change it to enable correlation based variable selection.
+
+## How to Run PSI Computation?
+
+PSI is a very important metric about variable stability. By configurating psiColumnName in ModelConfig.json, it will be enabled:
+
+```json
+  "dataSet" : {
+    ...
+    "psiColumnName" : "daily_column"
+    ...
+  }
+```
+
+'psiColumnName' should be one column in your dataset to identify based on date/month or other flags like 'dev,oot' ... If you don't have such column, you need pre-generate one column for PSI computation. Then PSI values would be computed by 
+
+```bash
+shifu stats
+shifu stats -psi
+```
+
+'shifu stats' must be called before 'shifu stats -psi' to fulfill some basic stats metrics. Final result can be found in ColumnConfig.json for all columns.
+
