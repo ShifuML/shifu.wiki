@@ -10,7 +10,7 @@ There are two ways to train regression model in Shifu.
 - Rerun `shifu norm` and `shifu train` step to build model
 
 ### Method 2: Native 
-- Keep `posTags` and `negTags` empty in ModelConfig.json
+- Keep `posTags` and `negTags` empty in ModelConfig.json. (Attention: "" is not empty.)
 - Use `EqualTotal` to do binning when run `shifu stats`
 - Use `ONEHOT` or `ZSCALE_ONEHOT` to do data normalization 
 - Since IV/KS are all zeros, you can use `SE` to do variable selection. Or you can use `shifu varsel -f <variables.names.file>` to select variables manually
